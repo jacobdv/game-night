@@ -205,13 +205,13 @@ const CID=clientId();
 
 /* ---------- theme ---------- */
 function setTheme(t){
-  if(t)document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme;
-  const dark=t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+  t=t||"dark";document.documentElement.dataset.theme=t;
+  const dark=t==="dark";
   themeBtn.classList.toggle("dark",dark);
   const l=dark?"Switch To Light Mode":"Switch To Dark Mode";themeBtn.setAttribute("aria-label",l);themeBtn.title=l;
 }
-setTheme(ls.get("brkTheme"));
-themeBtn.onclick=()=>{const t=themeBtn.classList.contains("dark")?"light":"dark";ls.set("brkTheme",t);setTheme(t)};
+setTheme(ls.get("gnTheme"));
+themeBtn.onclick=()=>{const t=themeBtn.classList.contains("dark")?"light":"dark";ls.set("gnTheme",t);setTheme(t)};
 function toast(t){toastEl.textContent=t;toastEl.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>toastEl.classList.remove("on"),3400)}
 
 /* ---------- bracket math ---------- */
