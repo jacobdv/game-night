@@ -201,9 +201,9 @@ function tickClock(){
     p.classList.toggle("done",r===0);
     $("timerLbl").textContent=r===null?"Ready When You Are":on?(r<=10000?"Final Seconds":"Pencils Up"):"Time's Up";
   }
-  const on=live();
-  if(wasLive&&!on){chime();onTimeUp()}
+  const on=live(),ended=wasLive&&!on;
   wasLive=on;
+  if(ended){chime();onTimeUp()}
 }
 setInterval(()=>{tickClock();roleTick()},250);
 let onTimeUp=()=>{},roleTick=()=>{};
@@ -253,6 +253,7 @@ function startHost(fresh){
   roleTick=hostTick;onTimeUp=()=>{renderTVBits()};
   renderTV();
   host("scat",H.code,{
+    beat:()=>stateMsg(),
     onStatus(s){netStatus=s;renderNet()},
     onJoin(cid,d){
       const nm=String(d.nm||"Player").trim().slice(0,16)||"Player";
@@ -347,8 +348,15 @@ function startPhone(code){
       if(d.t==="closed"){toast("The Host Closed The Room.");pnet&&pnet.stop();ls.set("scatRole",null);ls.del("scatJoin");history.replaceState(null,"",location.pathname);setTimeout(renderHome,600);return}
       if(d.t!=="state"||!d.g)return;
       const g=d.g,cats=Array.isArray(g.cats)?g.cats.slice(0,N).map(c=>String(c).slice(0,60)):[];
-      G={seed:+g.seed||0,cats,round:+g.round||0,letter:/^[A-Z]$/.test(g.letter||"")?g.letter:null,endsAt:g.left==null?null:Date.now()+Math.max(0,+g.left-150)};
-      wasLive=live();renderPhone();
+      const nG={seed:+g.seed||0,cats,round:+g.round||0,letter:/^[A-Z]$/.test(g.letter||"")?g.letter:null,endsAt:g.left==null?null:Date.now()+Math.max(0,+g.left-300)};
+      const same=G&&G.seed===nG.seed&&G.round===nG.round&&G.letter===nG.letter&&G.cats.join("|")===nG.cats.join("|")&&(G.endsAt===null)===(nG.endsAt===null);
+      if(same){
+        // Heartbeat with nothing new: only nudge the clock if it drifted, never redraw (keeps typing smooth).
+        if(G.endsAt&&Math.abs(G.endsAt-nG.endsAt)>1500){G.endsAt=nG.endsAt;tickClock()}
+        if(G.endsAt&&nG.endsAt<=Date.now()&&G.endsAt>Date.now()){G.endsAt=nG.endsAt;tickClock()}
+        return;
+      }
+      G=nG;wasLive=live();renderPhone();
     }
   }).then(n=>{pnet=n;if(!n){pStatus="failed";renderConn()}});
 }
@@ -388,7 +396,7 @@ function renderHome(){
       <button class="choice" type="button" id="hostBtn"><b>Host On This Screen</b><span>Put this on the TV. Friends scan the code to play. No accounts needed.</span></button>
       <button class="choice" type="button" id="joinBtn"><b>Join A Game</b><span>Type the four-letter code from the TV.</span></button>
     </div>
-    <p class="note">Phones and the TV should be on the same Wi-Fi.</p>
+    <p class="note">Works on any Wi-Fi or cellular.</p>
   </section>`;
   $("hostBtn").onclick=()=>startHost(true);
   $("joinBtn").onclick=()=>renderJoinForm("");

@@ -1,17 +1,21 @@
 // Game Night networking. The TV page hosts a room; phones join it with a 4-letter code.
-// Uses PeerJS (WebRTC) and its free public signaling server: no accounts, no backend.
-// Data flows phone <-> TV directly once connected, so phones should be on the same Wi-Fi.
+// Every device connects OUT to free public MQTT relays over secure WebSockets, so it works on any
+// network (home Wi-Fi with strict routers, guest Wi-Fi, cellular). No accounts, no backend of our own.
+// Messages go to two relays at once and are de-duplicated, so one relay being down doesn't stop a game.
 
 const BASE = new URL(".", import.meta.url).href;
-const PEER_SRC = BASE + "vendor/peerjs.min.js";
+const MQTT_SRC = BASE + "vendor/mqtt.min.js";
 const LET = "BCDFGHJKLMNPQRSTVWXZ";
+// window.GN_MQTT can override the relay list (used for local testing).
+const RELAYS = () => window.GN_MQTT || ["wss://broker.hivemq.com:8884/mqtt", "wss://broker.emqx.io:8084/mqtt"];
+const BEAT = 4000, GONE = 14000;
 
 let loading = null;
-function loadPeer() {
-  if (window.Peer) return Promise.resolve();
+function loadMqtt() {
+  if (window.mqtt) return Promise.resolve();
   if (!loading) loading = new Promise((res, rej) => {
     const s = document.createElement("script");
-    s.src = PEER_SRC; s.onload = res; s.onerror = () => { loading = null; rej(new Error("Could not load PeerJS")); };
+    s.src = MQTT_SRC; s.onload = res; s.onerror = () => { loading = null; rej(new Error("Could not load MQTT")); };
     document.head.appendChild(s);
   });
   return loading;
@@ -19,133 +23,103 @@ function loadPeer() {
 
 export const newCode = () => Array.from({ length: 4 }, () => LET[Math.floor(Math.random() * LET.length)]).join("");
 export const validCode = c => new RegExp(`^[${LET}]{4}$`).test(c || "");
-const roomId = (game, code) => `jdv-gamenight-${game}-${code}`.toLowerCase();
+const rid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+const roomTopic = (game, code) => `jdv-gamenight/v2/${game}/${code}`.toLowerCase();
 
 // A stable id for this phone, so a reconnect is the same player.
 export function clientId() {
   let id = null;
   try { id = localStorage.getItem("gnClient"); } catch (e) {}
-  if (!id) {
-    id = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
-    try { localStorage.setItem("gnClient", id); } catch (e) {}
-  }
+  if (!id) { id = rid(); try { localStorage.setItem("gnClient", id); } catch (e) {} }
   return id;
 }
 
-// window.GN_PEER can point at a self-hosted PeerServer ({host, port, path, secure}) for testing.
-const OPTS = { debug: 0, ...(window.GN_PEER || {}), config: { iceServers: [
-  { urls: "stun:stun.l.google.com:19302" },
-  { urls: "stun:stun1.l.google.com:19302" },
-  { urls: "stun:global.stun.twilio.com:3478" }
-] } };
+// One logical connection over several relays. onUp(count) fires when the number of connected relays changes.
+function bus(subs, will, onMsg, onUp) {
+  const seen = new Set(), order = [];
+  const fresh = i => { if (!i || seen.has(i)) return false; seen.add(i); order.push(i); if (order.length > 600) seen.delete(order.shift()); return true; };
+  const count = () => clients.filter(c => c.connected).length;
+  const clients = RELAYS().map(url => {
+    const c = mqtt.connect(url, {
+      clientId: "gn-" + rid(), clean: true, keepalive: 20, reconnectPeriod: 2500, connectTimeout: 9000,
+      will: will ? { topic: will.topic, payload: JSON.stringify({ ...will.msg, i: rid() }), qos: 0, retain: false } : undefined
+    });
+    c.on("connect", () => { c.subscribe(subs, { qos: 0 }); onUp(count()); });
+    c.on("close", () => onUp(count()));
+    c.on("offline", () => onUp(count()));
+    c.on("error", () => {});
+    c.on("message", (topic, payload) => {
+      let d; try { d = JSON.parse(payload.toString()); } catch (e) { return; }
+      if (d && typeof d === "object" && fresh(d.i)) onMsg(topic, d);
+    });
+    return c;
+  });
+  return {
+    pub(topic, obj) { const m = JSON.stringify({ ...obj, i: rid() }); let ok = false; for (const c of clients) if (c.connected) { c.publish(topic, m, { qos: 0 }); ok = true; } return ok; },
+    count,
+    end() { for (const c of clients) try { c.end(true); } catch (e) {} }
+  };
+}
 
 /* ---------- TV side ---------- */
-// handlers: onJoin(cid, hello), onMsg(cid, msg), onLeave(cid), onStatus("live"|"claiming"|"reconnecting"|"taken"|"failed")
+// handlers: onJoin(cid, hello), onMsg(cid, msg), onLeave(cid), onStatus("live"|"claiming"|"reconnecting"|"failed"),
+// beat(): optional message re-sent to every phone every few seconds (keeps late or flaky phones in sync).
 export async function host(game, code, h) {
-  const conns = new Map(); // peerjs conn id -> {conn, cid}
-  let peer = null, stopped = false, tries = 0;
-  try { await loadPeer(); } catch (e) { h.onStatus("failed"); return null; }
-
-  const live = cid => [...conns.values()].some(x => x.cid === cid && x.conn.open);
-  function open() {
-    if (stopped) return;
-    peer = new Peer(roomId(game, code), OPTS);
-    peer.on("open", () => { tries = 0; h.onStatus("live"); });
-    peer.on("connection", c => {
-      const key = c.connectionId;
-      conns.set(key, { conn: c, cid: null });
-      c.on("data", d => {
-        if (!d || typeof d !== "object") return;
-        const e = conns.get(key); if (!e) return;
-        if (d.t === "hello") {
-          e.cid = String(d.cid || "").slice(0, 40);
-          if (e.cid) h.onJoin(e.cid, d);
-        } else if (e.cid) h.onMsg(e.cid, d);
-      });
-      const gone = () => {
-        const e = conns.get(key); conns.delete(key);
-        if (e && e.cid && !live(e.cid)) h.onLeave(e.cid);
-      };
-      c.on("close", gone); c.on("error", gone);
-    });
-    peer.on("disconnected", () => {
-      if (stopped) return;
-      h.onStatus("reconnecting");
-      setTimeout(() => { try { if (!stopped && peer.disconnected && !peer.destroyed) peer.reconnect(); } catch (e) {} }, 1500);
-    });
-    peer.on("error", err => {
-      if (stopped) return;
-      if (err.type === "unavailable-id") {
-        // After a refresh the server can hold the old registration for a bit; keep trying.
-        h.onStatus("claiming"); try { peer.destroy(); } catch (e) {}
-        if (++tries < 40) setTimeout(open, 2500); else h.onStatus("taken");
-      } else if (["network", "server-error", "socket-error", "socket-closed"].includes(err.type)) {
-        h.onStatus("reconnecting");
-        setTimeout(() => {
-          if (stopped) return;
-          if (peer.destroyed) open(); else if (peer.disconnected) { try { peer.reconnect(); } catch (e) {} }
-        }, 2500);
-      }
-    });
-  }
-  open();
+  try { await loadMqtt(); } catch (e) { h.onStatus("failed"); return null; }
+  const T = roomTopic(game, code), seen = new Map(); // cid -> last heard
+  let stopped = false;
+  h.onStatus("claiming");
+  const b = bus([T + "/host"], null, (topic, d) => {
+    const cid = String(d.cid || "").slice(0, 40); if (!cid) return;
+    if (d.t === "bye") { if (seen.delete(cid)) h.onLeave(cid); return; }
+    const was = seen.has(cid); seen.set(cid, Date.now());
+    if (d.t === "hello") h.onJoin(cid, d);
+    else if (d.t === "ping") { if (!was) b.pub(T + "/c/" + cid, { t: "who" }); }
+    else if (was) h.onMsg(cid, d);
+  }, n => { if (!stopped) h.onStatus(n ? "live" : "reconnecting"); });
+  const timer = setInterval(() => {
+    const now = Date.now();
+    for (const [cid, t] of seen) if (now - t > GONE) { seen.delete(cid); h.onLeave(cid); }
+    b.pub(T + "/all", h.beat ? h.beat() : { t: "hb" });
+  }, BEAT);
   return {
-    send(cid, msg) { for (const e of conns.values()) if (e.cid === cid && e.conn.open) try { e.conn.send(msg); } catch (x) {} },
-    broadcast(msg) { for (const e of conns.values()) if (e.cid && e.conn.open) try { e.conn.send(msg); } catch (x) {} },
-    isLive: live,
-    stop() { stopped = true; try { peer && peer.destroy(); } catch (e) {} }
+    send(cid, msg) { b.pub(T + "/c/" + cid, msg); },
+    broadcast(msg) { b.pub(T + "/all", msg); },
+    isLive: cid => seen.has(cid),
+    stop() { stopped = true; clearInterval(timer); b.end(); }
   };
 }
 
 /* ---------- Phone side ---------- */
-// hello(): extra fields sent on every (re)connect. handlers: onMsg(msg), onStatus("connecting"|"live"|"nohost"|"offline"|"failed")
+// hello(): extra fields sent whenever the phone (re)introduces itself. handlers: onMsg(msg), onStatus("connecting"|"live"|"nohost"|"offline"|"failed")
 export async function join(game, code, cid, hello, h) {
-  let peer = null, conn = null, stopped = false, timer = null;
-  try { await loadPeer(); } catch (e) { h.onStatus("failed"); return null; }
-  const target = roomId(game, code);
-
-  function retry(ms) {
-    clearTimeout(timer);
-    timer = setTimeout(() => { if (!stopped && !(conn && conn.open)) start(); }, ms);
-  }
-  function start() {
+  try { await loadMqtt(); } catch (e) { h.onStatus("failed"); return null; }
+  const T = roomTopic(game, code);
+  let lastHost = 0, up = 0, status = "", stopped = false, started = Date.now();
+  const set = s => { if (s !== status) { status = s; h.onStatus(s); } };
+  const sayHello = () => b.pub(T + "/host", { t: "hello", cid, ...hello() });
+  const b = bus([T + "/all", T + "/c/" + cid], { topic: T + "/host", msg: { t: "bye", cid } }, (topic, d) => {
+    const fromHost = Date.now() - lastHost > GONE;
+    lastHost = Date.now(); set("live");
+    if (d.t === "who" || fromHost) sayHello();
+    if (d.t !== "hb" && d.t !== "who") h.onMsg(d);
+  }, n => {
+    const was = up; up = n;
+    if (n && !was) { started = Date.now(); sayHello(); }
+    if (!n) set("offline");
+  });
+  set("connecting");
+  const timer = setInterval(() => {
     if (stopped) return;
-    if (!peer || peer.destroyed) {
-      peer = new Peer(OPTS);
-      peer.on("open", dial);
-      peer.on("error", err => {
-        if (stopped) return;
-        if (err.type === "peer-unavailable") { h.onStatus("nohost"); retry(3000); }
-        else if (["network", "server-error", "socket-error", "socket-closed", "browser-incompatible"].includes(err.type)) {
-          h.onStatus("offline"); try { peer.destroy(); } catch (e) {} peer = null; retry(3000);
-        }
-      });
-      peer.on("disconnected", () => { if (!stopped) try { peer.reconnect(); } catch (e) {} });
-    } else if (peer.open) dial();
-    else if (peer.disconnected) { try { peer.reconnect(); } catch (e) {} retry(3000); }
-  }
-  function dial() {
-    if (stopped || (conn && conn.open)) return;
-    h.onStatus("connecting");
-    const c = peer.connect(target, { reliable: true, serialization: "json" });
-    conn = c;
-    let opened = false;
-    const to = setTimeout(() => { if (!opened) { try { c.close(); } catch (e) {} if (conn === c) conn = null; retry(500); } }, 9000);
-    c.on("open", () => {
-      opened = true; clearTimeout(to); h.onStatus("live");
-      try { c.send({ t: "hello", cid, ...hello() }); } catch (e) {}
-    });
-    c.on("data", d => { if (d && typeof d === "object") h.onMsg(d); });
-    const closed = () => { clearTimeout(to); if (conn === c) { conn = null; if (!stopped) { h.onStatus("offline"); retry(1500); } } };
-    c.on("close", closed); c.on("error", closed);
-  }
-  start();
-  const wake = () => { if (!document.hidden && !(conn && conn.open)) retry(50); };
+    if (!up) { set("offline"); return; }
+    if (Date.now() - lastHost > GONE) { set(Date.now() - started > 9000 ? "nohost" : "connecting"); sayHello(); }
+    else b.pub(T + "/host", { t: "ping", cid });
+  }, 3000);
+  const wake = () => { if (!document.hidden && up) sayHello(); };
   document.addEventListener("visibilitychange", wake);
-  addEventListener("online", wake);
   return {
-    send(m) { if (conn && conn.open) { try { conn.send(m); return true; } catch (e) {} } return false; },
-    stop() { stopped = true; clearTimeout(timer); document.removeEventListener("visibilitychange", wake); try { peer && peer.destroy(); } catch (e) {} }
+    send(m) { return b.pub(T + "/host", { ...m, cid }); },
+    stop() { stopped = true; clearInterval(timer); document.removeEventListener("visibilitychange", wake); try { b.pub(T + "/host", { t: "bye", cid }); } catch (e) {} setTimeout(() => b.end(), 200); }
   };
 }
 

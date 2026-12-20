@@ -294,6 +294,7 @@ function openHostRoom(c,g,saved){
   players=new Map((saved||[]).map(p=>[p.k,{k:p.k,nm:String(p.nm||"Player").slice(0,16),v:p.v||null,ready:!!p.ready,it:Array.isArray(p.it)?p.it:[],on:false}]));
   ls.set("brkView","host");saveHost();netSt="claiming";
   host("brk",c,{
+    beat:()=>publicState(),
     onStatus(s){netSt=s;render()},
     onJoin(k,d){
       const p=players.get(k)||{k,v:null,ready:false,it:[]};
@@ -420,7 +421,7 @@ function renderHome(){
       <button class="choice" type="button" data-go="host">${ICON_TV}<b>Host On This Screen</b><span>Put it on the TV, pick a bracket or have everyone bring their own, and share the code.</span></button>
       <button class="choice" type="button" data-go="join">${ICON_PH}<b>Join A Game</b><span>Got a code from the TV? Vote on every matchup from here. No account needed.</span></button>
     </div>
-    <p class="note" style="margin-top:16px">Phones and the TV should be on the same Wi-Fi.</p>
+    <p class="note" style="margin-top:16px">Works on any Wi-Fi or cellular.</p>
   </section>`;
 }
 function renderSetup(){
@@ -546,7 +547,7 @@ function renderJoin(){
     <label class="fld">Your Name<input id="jn" maxlength="16" autocomplete="nickname" placeholder="What The TV Calls You" value="${esc(me.nm)}"></label>
     <p class="err" id="jerr" role="alert">${esc(joinErr)}</p>
     <button class="btn big" type="submit">Join</button>
-  </form><p class="note">No account needed. Stay on the same Wi-Fi as the TV.</p></section>`;
+  </form><p class="note">No account needed.</p></section>`;
   const f=joinCode&&!me.nm?$("jn"):!joinCode?$("jc"):null;f&&f.focus();
 }
 function startPhone(c){

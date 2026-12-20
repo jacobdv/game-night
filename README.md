@@ -7,13 +7,14 @@ Room games for the TV. The host opens a game on the TV, and everyone else scans 
 
 ## How the connection works
 
-`shared/net.js` connects phones straight to the TV's browser over WebRTC using [PeerJS](https://peerjs.com). It relies on PeerJS's free public server only to introduce devices to each other. After that, game data goes directly between devices. Notes:
+`shared/net.js` has the TV and every phone connect out to two free public MQTT relays (HiveMQ and EMQX) over secure WebSockets. Messages go to both relays and duplicates are filtered out, so a game keeps going if one relay is down. Nothing has to connect device to device, so this works on any network: strict home routers, guest Wi-Fi, cellular.
 
-- Phones should be on the same Wi-Fi as the TV.
-- The TV page holds the game. Refreshing it resumes the same room and code. Closing the room ends the game for everyone.
+- The TV page holds the game and re-sends it every few seconds, so late or flaky phones catch up on their own.
+- Refreshing the TV resumes the same room and code. Closing the room ends the game for everyone.
 - Phones that sleep or refresh rejoin on their own and keep their answers or votes.
+- The relays are public. Anyone who guessed a room's code could read that game's messages. That's fine for party games, but don't put anything private in them.
 
-PeerJS and the QR library are bundled in `shared/vendor/`, so the site has no other runtime dependencies besides Google Fonts.
+The MQTT and QR libraries are bundled in `shared/vendor/`.
 
 ## Adding a bracket to the library
 
