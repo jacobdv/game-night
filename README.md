@@ -2,7 +2,7 @@
 
 Room games for the TV. The host opens a game on the TV, and everyone else scans the QR code (or types the 4-letter code) on their phone. Nobody needs an account or an app.
 
-- `scattergories/`: the TV shows the categories, letter and timer. Each phone gets an answer sheet that locks when time runs out. Answers stay private on each phone.
+- `scattergories/`: the TV shows the categories, letter and timer. Each phone gets an answer sheet that locks when time runs out. When time runs out, each phone sends its sheet to the TV, and the host reveals the answers one category at a time. Matching answers, wrong letters and blanks are caught automatically, the host can overrule any call, and scores carry across rounds.
 - `brackets/`: the TV shows the live bracket. Phones vote on each matchup. Also includes bring-your-own picks and an Advisor tiebreak.
 
 ## How the connection works

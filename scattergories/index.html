@@ -115,6 +115,55 @@ body.tv main{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;m
  .cats{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}.cats li{padding:8px 0}
 }
 
+.pl .ct.in{color:var(--ok)}
+
+/* ---------- scoring (TV) ---------- */
+.rvbar{display:flex;align-items:center;gap:14px;padding-bottom:10px;border-bottom:3px double var(--red);flex:none}
+.rvbar .num{width:clamp(42px,6.4vh,58px);height:clamp(42px,6.4vh,58px);font-size:clamp(18px,3vh,26px)}
+.rvt{flex:1;display:flex;flex-direction:column}
+.rvt h2{font-size:clamp(26px,4.4vh,44px)}
+.rvt span{color:var(--mut);font-weight:700;font-size:15px}
+.nav{display:flex;gap:8px;flex:none}
+.rgrid{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(190px,15vw,250px),1fr));align-content:start;gap:clamp(10px,1.4vh,14px);padding:clamp(12px,2vh,18px) 2px 6px;perspective:900px}
+.acard{position:relative;text-align:left;border:0;background:var(--bg);box-shadow:inset 0 0 0 2px var(--line);padding:12px 14px;display:flex;flex-direction:column;gap:4px;cursor:pointer;min-height:clamp(104px,15vh,140px);border-radius:10px 10px 0 10px;clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%)}
+.rgrid.few{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.rgrid.few .acard{min-height:clamp(150px,26vh,240px);padding:16px 18px}
+.rgrid.few .ans{font-size:clamp(26px,4.6vh,44px)}
+.acard .who{font-weight:700;color:var(--mut);font-size:14px;padding-right:46px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acard .ans{flex:1;font-weight:800;font-size:clamp(20px,3.1vh,30px);line-height:1.15;overflow-wrap:anywhere}
+.acard .why{font-weight:700;font-size:13px;color:var(--mut)}
+.acard .pts{position:absolute;top:10px;right:10px;min-width:38px;height:38px;padding:0 6px;display:grid;place-items:center;font:800 18px Figtree,sans-serif;border-radius:19px;background:var(--line);color:var(--mut)}
+.acard.good{box-shadow:inset 0 0 0 2.5px var(--ok)}
+.acard.good .pts{background:var(--ok);color:var(--card)}
+.acard.good .why{color:var(--ok)}
+.acard.bad .ans{text-decoration:line-through;text-decoration-thickness:2px;color:var(--mut)}
+.acard.bad .why{color:var(--red)}
+.acard.blank{cursor:default;box-shadow:inset 0 0 0 2px var(--line);opacity:.75}
+.acard.blank .ans{font-style:italic;font-weight:600;color:var(--mut);font-size:18px}
+.acard:not(.blank):hover{box-shadow:inset 0 0 0 3px var(--red)}
+.acard:focus-visible,.dot:focus-visible{outline:none;box-shadow:inset 0 0 0 4px var(--navy)}
+.acard.in{animation:flip .5s cubic-bezier(.3,1.3,.6,1) both;animation-delay:var(--d)}
+@keyframes flip{0%{transform:rotateX(75deg) translateY(12px);opacity:0}100%{transform:none;opacity:1}}
+.rvfoot{flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding-top:10px;border-top:1px solid var(--line)}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dot{width:32px;height:32px;border:0;padding:0;display:grid;place-items:center;font:800 13px Figtree,sans-serif;cursor:pointer;background:transparent;color:var(--mut);box-shadow:inset 0 0 0 1.5px var(--line);border-radius:6px 6px 0 6px}
+.dot.seen{color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red)}
+.dot.cur{background:var(--red);color:#fff8ec;box-shadow:none}
+.hint{color:var(--mut);font-size:14px;font-weight:600}
+.btn.sm{height:40px;padding:0 14px;font-size:15px}
+.stand{list-style:none;margin:0;padding:clamp(10px,1.6vh,16px) 2px 6px;flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:clamp(8px,1.2vh,12px)}
+.stand li{display:grid;grid-template-columns:clamp(54px,7vh,72px) minmax(0,1fr) auto auto;align-items:center;gap:16px;padding:clamp(8px,1.3vh,12px) 18px;background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--line);border-radius:10px 10px 0 10px;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%)}
+.stand li.top{box-shadow:inset 0 0 0 3px var(--red)}
+.stand li.in{animation:rise .5s cubic-bezier(.3,1.3,.6,1) both;animation-delay:var(--d)}
+@keyframes rise{0%{transform:translateY(18px);opacity:0}100%{transform:none;opacity:1}}
+.stand .rk{font:400 clamp(24px,4vh,36px)/1 Rye,Georgia,serif;color:var(--red);text-align:center}
+.stand .sw{display:flex;flex-direction:column;gap:6px}
+.stand .sw b{font-weight:800;font-size:clamp(18px,3vh,28px);line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stand .bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.stand .bar i{display:block;height:100%;background:var(--red);width:var(--w);transition:width .6s}
+.stand .rd{font-weight:800;font-size:clamp(15px,2.2vh,20px);color:var(--ok)}
+.stand .tot{font:800 clamp(26px,4.4vh,42px)/1 Figtree,sans-serif;color:var(--red);min-width:2em;text-align:right;font-variant-numeric:tabular-nums}
+
 /* ---------- phone ---------- */
 .ph{max-width:620px;margin:0 auto;padding:0 14px 30px;display:flex;flex-direction:column;gap:12px}
 .ptop{display:flex;align-items:center;gap:10px;padding:12px 0 2px}.ptop h1{margin-right:auto}
@@ -129,7 +178,7 @@ body.tv main{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;m
 .prow .cap b{font-size:17px}
 .pnote{margin:0;padding:12px 14px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);border-radius:9px 9px 0 9px;font-weight:600}
 .alist{list-style:none;margin:0;padding:6px 14px;background:var(--card);box-shadow:0 0 0 1.5px var(--line);border-radius:12px 12px 0 12px}
-.alist li{display:grid;grid-template-columns:30px minmax(0,1fr) 22px;align-items:center;gap:2px 10px;padding:10px 0 6px;border-bottom:1px solid var(--line)}
+.alist li{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(22px,auto);align-items:center;gap:2px 10px;padding:10px 0 6px;border-bottom:1px solid var(--line)}
 .alist li:last-child{border-bottom:0}
 .alist .num{grid-row:span 2;width:30px;height:30px;font-size:14px}
 .alist .cat{grid-column:2/4;font-weight:700;font-size:15px;line-height:1.25}
@@ -138,6 +187,21 @@ body.tv main{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;m
 .alist input:disabled{color:var(--ink);opacity:.8}
 .mk{width:22px;height:22px;color:var(--ok)}.mk.no{color:var(--red);opacity:.7}
 .leave{align-self:center}
+.alist li.now{background:color-mix(in srgb,var(--red) 9%,transparent);margin:0 -14px;padding-inline:14px;box-shadow:inset 4px 0 0 var(--red)}
+.alist .why{grid-column:2/4;font-size:13px;font-weight:700;color:var(--red)}
+.alist .why.ok{color:var(--ok)}
+.pt{min-width:34px;height:26px;padding:0 6px;display:grid;place-items:center;font:800 15px Figtree,sans-serif;border-radius:13px;background:var(--line);color:var(--mut)}
+.pt.ok{background:var(--ok);color:var(--card)}
+.pscore{background:var(--card);box-shadow:0 0 0 1.5px var(--line);padding:12px 14px;border-radius:12px 12px 0 12px;display:flex;flex-direction:column;gap:10px}
+.pscore[hidden]{display:none}
+.pme{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.pme b{font:400 30px/1 Rye,Georgia,serif;color:var(--red)}
+.pme span{font-weight:700}.pme strong{font-size:22px}
+.pme em{font-style:normal;font-weight:800;color:var(--ok);margin-left:auto}
+.pstand{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.pstand li{display:grid;grid-template-columns:44px 1fr auto;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-weight:700}
+.pstand li.me{color:var(--red)}
+.pstand .rk{color:var(--mut)}.pstand .tot{font-weight:800;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -183,6 +247,13 @@ const live=()=>{const r=remaining();return r!==null&&r>0};
 const fmt=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
 const endsCat=c=>/\bend(s|ing)? (with|in) the letter\b/i.test(c||"");
 const strip=s=>s.trim().replace(/^(the|a|an)\s+/i,"");
+/* does an answer fit the letter (start, or end for "ends with" categories) */
+const fits=(v,cat,L)=>{const a=strip(v).toUpperCase().replace(/[^A-Z0-9]+$/,"");return endsCat(cat)?a.endsWith(L):a.startsWith(L)};
+/* answers that count as the same: case, articles, punctuation, spaces and a trailing s don't matter */
+const norm=v=>{let k=strip(v||"").toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"");if(k.length>3&&k.endsWith("s"))k=k.slice(0,-1);return k};
+/* alliteration: a point per word that starts with the letter, when two or more do */
+const allit=(v,cat,L)=>{if(endsCat(cat))return 1;const n=strip(v).split(/[\s\-\/]+/).filter(w=>w.replace(/[^A-Za-z0-9]/g,"").toUpperCase().startsWith(L)).length;return n>1?n:1};
+const ordinal=n=>{const s=["th","st","nd","rd"],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])};
 function paintLetter(){
   const t=$("letterTxt");if(!t)return;
   const L=G&&G.letter,k=G?G.seed+"-"+G.round:"";
@@ -214,20 +285,25 @@ function chime(){
 document.addEventListener("pointerdown",()=>{if(!audio){try{audio=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}else if(audio.state==="suspended")audio.resume().catch(()=>{})},{passive:true});
 
 /* ================= TV / HOST ================= */
-let net=null,H=null,players=new Map(),netStatus="claiming";
+/* Round flow on the TV: idle → play (clock running) → collect (time's up, sheets arrive) → review (one category at a time) → summary (standings).
+   Scores: bank = totals from finished rounds. This round's points come from the answer sheets plus any host calls, and only count for categories the host has revealed. */
+let net=null,H=null,players=new Map(),netStatus="claiming",lastRvKey="",lastStandKey="";
+const CLEAR={ans:{},ov:{},phase:null,rv:0,shown:[],cleared:false};
 function startHost(fresh){
   document.body.className="tv";
   H=(!fresh&&ls.get("scatHost"))||null;
   if(!H||!validCode(H.code)){const seed=1000+Math.floor(Math.random()*9000);H={code:newCode(),seed,cats:catsFor(seed),round:0,letter:null,endsAt:null,used:[]}}
+  H={...CLEAR,bank:{},allit:true,...H};
+  if(!Array.isArray(H.shown))H.shown=[];
   players=new Map((ls.get("scatPlayers:"+H.code)||[]).map(p=>[p.cid,{...p,on:false}]));
   G=H;saveHost();
   app.innerHTML=`<header>
       <div><h1>Scattergories</h1><p class="sub" id="sub">Twelve Categories, One Letter, Three Minutes.</p></div>
-      <div class="tools"><button class="btn sec" id="newBtn" type="button">New Categories</button><button class="btn" id="rollBtn" type="button">Roll Letter</button><button class="btn sec" id="endRoundBtn" type="button" hidden>End Round</button><button class="btn sec" id="closeBtn" type="button">Close Room</button>${THEME_BTN}</div>
+      <div class="tools"><button class="btn sec" id="newBtn" type="button">New Categories</button><button class="btn" id="scoreBtn" type="button" hidden>Start Scoring</button><button class="btn" id="rollBtn" type="button">Roll Letter</button><button class="btn sec" id="endRoundBtn" type="button" hidden>End Round</button><button class="btn sec" id="closeBtn" type="button">Close Room</button>${THEME_BTN}</div>
     </header>
     <div class="tvgrid">
       <section class="stage">${crestHTML()}${timerHTML()}</section>
-      <section class="sheet cut"><div class="shead"><h2>Categories</h2><p id="catNote"></p></div><ol class="cats" id="cats"></ol></section>
+      <section class="sheet cut" id="sheet"></section>
       <aside class="joincol">
         <div class="qrcard cut"><div class="qr" id="qr" role="img" aria-label="QR code to join this game"></div><span class="lbl">Scan To Play, Or Enter Code</span><b class="bigcode">${esc(H.code)}</b><span class="status" id="netSt"></span></div>
         <div class="players cut"><h3 id="pHead">Players</h3><div class="plist" id="plist"></div></div>
@@ -235,22 +311,26 @@ function startHost(fresh){
     </div>`;
   qrSvg(joinUrl(H.code),"#2b1416").then(s=>{const q=$("qr");if(q)q.innerHTML=s}).catch(()=>{$("qr").textContent="QR Unavailable"});
   $("newBtn").onclick=()=>{
-    if(live()&&!$("newBtn").dataset.sure){$("newBtn").dataset.sure=1;$("newBtn").textContent="Tap Again To Replace";setTimeout(()=>{const b=$("newBtn");if(b){delete b.dataset.sure;b.textContent="New Categories"}},3000);return}
-    const seed=1000+Math.floor(Math.random()*9000);setHost({seed,cats:catsFor(seed),round:0,letter:null,endsAt:null,used:[]});
+    const b=$("newBtn");
+    if((live()||phase()==="review")&&!b.dataset.sure){b.dataset.sure=1;b.textContent="Tap Again To Replace";setTimeout(()=>{const x=$("newBtn");if(x){delete x.dataset.sure;x.textContent="New Categories"}},3000);return}
+    delete b.dataset.sure;b.textContent="New Categories";
+    const seed=1000+Math.floor(Math.random()*9000);setHost({bank:commitRound(),...CLEAR,seed,cats:catsFor(seed),round:0,letter:null,endsAt:null,used:[]});
   };
   $("rollBtn").onclick=()=>{
-    if(live())return;
+    if(live()||H.phase==="review")return;
     let pool=DIE.filter(l=>!H.used.includes(l));if(!pool.length)pool=DIE.slice();
     const L=pool[Math.floor(Math.random()*pool.length)];
     for(const p of players.values())p.n=0;
-    setHost({round:H.round+1,letter:L,endsAt:Date.now()+DUR,used:[...H.used,L]});
+    setHost({bank:commitRound(),...CLEAR,round:H.round+1,letter:L,endsAt:Date.now()+DUR,used:[...H.used,L]});
   };
+  $("scoreBtn").onclick=()=>{if(phase()==="collect"&&roster().length){setHost({phase:"review",rv:0,shown:[0]});const n=$("rvNext");n&&n.focus()}};
   $("endRoundBtn").onclick=()=>{if(live())setHost({endsAt:Date.now()})};
   $("closeBtn").onclick=()=>{
     const b=$("closeBtn");if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Tap Again To Close";setTimeout(()=>{if($("closeBtn")){delete b.dataset.sure;b.textContent="Close Room"}},3000);return}
     net&&net.broadcast({t:"closed"});setTimeout(()=>{net&&net.stop();ls.del("scatHost");ls.set("scatRole",null);location.href=location.pathname},300);
   };
-  roleTick=hostTick;onTimeUp=()=>{renderTVBits()};
+  $("sheet").addEventListener("click",onSheet);
+  roleTick=hostTick;onTimeUp=()=>renderTV();
   renderTV();
   host("scat",H.code,{
     beat:()=>stateMsg(),
@@ -259,40 +339,174 @@ function startHost(fresh){
       const nm=String(d.nm||"Player").trim().slice(0,16)||"Player";
       const p=players.get(cid)||{cid,n:0,rd:0};p.nm=nm;p.on=true;
       if(d.rd===stateKey())p.n=Math.max(0,Math.min(N,+d.n||0));
-      players.set(cid,p);savePlayers();net&&net.send(cid,stateMsg());renderPlayers();
+      players.set(cid,p);takeAnswers(cid,d);savePlayers();net&&net.send(cid,stateMsg());renderPlayers();
+      if(phase()==="collect")renderTVBits();
     },
     onMsg(cid,d){
       const p=players.get(cid);if(!p)return;
-      if(d.t==="prog"&&d.rd===stateKey()){p.n=Math.max(0,Math.min(N,+d.n||0));savePlayers();renderPlayers()}
+      if(d.t==="prog"&&d.rd===stateKey()){
+        p.n=Math.max(0,Math.min(N,+d.n||0));takeAnswers(cid,d);savePlayers();renderPlayers();
+        if(phase()==="collect")renderTVBits();
+        if(d.fin)net&&net.send(cid,{t:"ack",rd:d.rd,ok:!!H.ans[cid]});
+      }
     },
     onLeave(cid){const p=players.get(cid);if(p){p.on=false;renderPlayers()}}
   }).then(n=>{net=n;if(!n){netStatus="failed";renderNet()}});
 }
+document.addEventListener("keydown",e=>{
+  if(!H||document.body.className!=="tv"||H.phase!=="review"||live()||e.target.closest("input"))return;
+  if(e.key==="ArrowRight"){e.preventDefault();goRv(H.rv+1)}
+  else if(e.key==="ArrowLeft"){e.preventDefault();goRv(H.rv-1)}
+});
 const stateKey=()=>H?H.seed+"-"+H.round:"";
-const stateMsg=()=>({t:"state",g:{seed:H.seed,cats:H.cats,round:H.round,letter:H.letter,left:H.endsAt?Math.max(0,H.endsAt-Date.now()):null}});
+function phase(){if(!H||!H.letter)return"idle";if(live())return"play";return H.phase||"collect"}
+/* answer sheets are accepted until scoring starts */
+function takeAnswers(cid,d){
+  if(d.rd!==stateKey()||H.phase||H.cleared||!H.letter||!Array.isArray(d.a))return false;
+  const a=Array.from({length:N},(_,i)=>String(d.a[i]??"").slice(0,80));
+  H.ans={...H.ans,[cid]:a};saveHost();return true;
+}
+const nameOf=cid=>(players.get(cid)||{}).nm||"Player";
+const roster=()=>Object.keys(H.ans||{}).sort((a,b)=>nameOf(a).localeCompare(nameOf(b)));
+function judge(i){
+  const L=H.letter,cat=H.cats[i];
+  const rows=roster().map(cid=>{const a=String((H.ans[cid]||[])[i]||"").trim();return{cid,nm:nameOf(cid),a,k:norm(a)}});
+  const groups={};rows.forEach(r=>{if(r.a&&r.k)(groups[r.k]=groups[r.k]||[]).push(r.nm)});
+  return rows.map(r=>{
+    const why=!r.a||!r.k?"blank":!fits(r.a,cat,L)?"letter":groups[r.k].length>1?"dup":"ok";
+    const ov=why==="blank"?undefined:((H.ov[r.cid]||{})[i]);
+    const good=ov===1?true:ov===-1?false:why==="ok";
+    const p=good?(H.allit?allit(r.a,cat,L):1):0;
+    return{...r,why,ov,good,p,same:why==="dup"?groups[r.k].filter(n=>n!==r.nm):[]};
+  });
+}
+const judgeAll=()=>H.cats.map((_,i)=>judge(i));
+function roundTotals(J){
+  const t={};if(!J||H.cleared)return t;
+  roster().forEach(cid=>t[cid]=0);
+  H.shown.forEach(i=>(J[i]||[]).forEach(r=>{t[r.cid]=(t[r.cid]||0)+r.p}));
+  return t;
+}
+function commitRound(){
+  if(!H.shown.length||H.cleared)return H.bank;
+  const b={...H.bank},t=roundTotals(judgeAll());
+  for(const c in t)b[c]=(b[c]||0)+t[c];
+  return b;
+}
+function standings(J){
+  if(J===undefined)J=H.phase?judgeAll():null;
+  const rt=J?roundTotals(J):{},ids=new Set([...Object.keys(H.bank),...Object.keys(rt)]);
+  const rows=[...ids].map(cid=>({cid,nm:nameOf(cid),round:rt[cid]||0,total:(H.bank[cid]||0)+(rt[cid]||0)}));
+  rows.sort((a,b)=>b.total-a.total||b.round-a.round||a.nm.localeCompare(b.nm));
+  let rk=0;rows.forEach((r,i)=>{if(!i||r.total!==rows[i-1].total)rk=i+1;r.rk=rk});
+  return rows;
+}
+const CODE=r=>r.why==="blank"?"b":r.ov===1?"y":r.ov===-1?"n":r.why==="letter"?"l":r.why==="dup"?"d":"ok";
+function stateMsg(){
+  const J=H.phase?judgeAll():null,g={seed:H.seed,cats:H.cats,round:H.round,letter:H.letter,left:H.endsAt?Math.max(0,H.endsAt-Date.now()):null,ph:H.phase,rv:H.rv};
+  if(J){g.sc={};roster().forEach(cid=>{g.sc[cid]=J.map((col,i)=>{if(!H.shown.includes(i))return 0;const r=col.find(x=>x.cid===cid);return r?[r.p,CODE(r)]:0})})}
+  if(H.phase||Object.keys(H.bank).length)g.bd=standings(J).map(r=>[r.cid,r.nm,r.round,r.total,r.rk]);
+  return{t:"state",g};
+}
 function saveHost(){ls.set("scatHost",H);ls.set("scatRole","host")}
 function savePlayers(){ls.set("scatPlayers:"+H.code,[...players.values()].map(({cid,nm,n})=>({cid,nm,n})))}
 function setHost(patch){H={...H,...patch};G=H;saveHost();savePlayers();net&&net.broadcast(stateMsg());wasLive=live();renderTV()}
-function renderTV(){
-  paintLetter();tickClock();
-  const on=live();
-  $("cats").innerHTML=H.cats.map((c,i)=>`<li><span class="num">${i+1}</span><span class="cat">${esc(c)}</span></li>`).join("");
-  $("catNote").textContent=H.letter?(on?"Answers Start With "+H.letter:"Round "+H.round+" Is Over"):"Roll A Letter To Start";
-  renderTVBits();renderPlayers();renderNet();
-}
+function renderTV(){paintLetter();tickClock();renderSheet();renderTVBits();renderPlayers();renderNet()}
 function renderTVBits(){
-  const on=live();
-  $("rollBtn").disabled=on;$("endRoundBtn").hidden=!on;
-  $("rollBtn").textContent=H.round?"Roll Next Letter":"Roll Letter";
-  if(H.letter&&!on)$("catNote").textContent="Time's Up. Read Your Answers Out!";
+  const ph=phase(),rb=$("rollBtn"),sb=$("scoreBtn"),got=roster().length;
+  rb.disabled=ph==="play";rb.hidden=ph==="review";
+  rb.textContent=H.round?"Roll Next Letter":"Roll Letter";
+  rb.classList.toggle("sec",ph==="collect"&&got>0);
+  sb.hidden=!(ph==="collect"&&got>0);
+  $("endRoundBtn").hidden=ph!=="play";
+  paintCatNote();
+}
+function paintCatNote(){
+  const el=$("catNote");if(!el)return;
+  const ph=phase(),got=roster().length;
+  el.textContent=ph==="idle"?"Roll A Letter To Start":ph==="play"?"Answers Start With "+H.letter:H.cleared?"Scores Are Clear. Roll When Ready.":got?`Time's Up. ${got} Answer ${got===1?"Sheet":"Sheets"} In.`:"Time's Up. Waiting For Answer Sheets…";
+}
+function renderSheet(){
+  const el=$("sheet");if(!el)return;
+  const ph=phase();
+  if(ph==="review")return renderReview(el);
+  if(ph==="summary")return renderSummary(el);
+  lastRvKey="";lastStandKey="";
+  el.innerHTML=`<div class="shead"><h2>Categories</h2><p id="catNote"></p></div><ol class="cats" id="cats">${H.cats.map((c,i)=>`<li><span class="num">${i+1}</span><span class="cat">${esc(c)}</span></li>`).join("")}</ol>`;
+  paintCatNote();
+}
+function cardLabel(r,L,ends){
+  if(r.why==="blank")return"Left Blank";
+  if(r.ov===1)return r.p>1?"Allowed By Host · Alliteration":"Allowed By Host";
+  if(r.ov===-1)return"Ruled Out By Host";
+  if(r.why==="letter")return(ends?"Doesn't End With ":"Doesn't Start With ")+L;
+  if(r.why==="dup")return"Same As "+r.same.join(" & ");
+  return r.p>1?`Alliteration · ${r.p} Words`:"Unique Answer";
+}
+function renderReview(el){
+  const i=H.rv,cat=H.cats[i],L=H.letter,ends=endsCat(cat),rows=judge(i);
+  const key=H.seed+"-"+H.round+"-"+i,anim=key!==lastRvKey;lastRvKey=key;
+  const cards=rows.length?rows.map((r,k)=>{
+    const blank=r.why==="blank",lab=cardLabel(r,L,ends),cls=blank?"blank":r.good?"good":"bad";
+    return`<button class="acard ${cls}${anim?" in":""}" type="button" style="--d:${Math.min(k,14)*90}ms" data-cid="${esc(r.cid)}" ${blank?"disabled":""} aria-label="${esc(r.nm)}: ${esc(blank?"No Answer":r.a)}. ${esc(lab)}. ${r.p} ${r.p===1?"Point":"Points"}.${blank?"":" Select To Overrule."}"><span class="who">${esc(r.nm)}</span><span class="ans">${blank?"No Answer":esc(r.a)}</span><span class="why">${esc(lab)}</span><span class="pts">${r.p?"+"+r.p:"0"}</span></button>`;
+  }).join(""):`<p class="note">No answer sheets came in this round.</p>`;
+  el.innerHTML=`<div class="rvbar"><span class="num">${i+1}</span><div class="rvt"><h2>${esc(cat)}</h2><span>Category ${i+1} Of ${N} · ${ends?"Ends With":"Starts With"} ${esc(L)}</span></div>
+      <div class="nav"><button class="btn sec" id="rvPrev" type="button" ${i?"":"disabled"}>Back</button><button class="btn" id="rvNext" type="button">${i===N-1?"See Standings":"Next Category"}</button></div></div>
+    <div class="rgrid${rows.length&&rows.length<=4?" few":""}" id="rgrid">${cards}</div>
+    <div class="rvfoot"><div class="dots" role="group" aria-label="Jump To A Category">${H.cats.map((c,j)=>`<button class="dot${j===i?" cur":H.shown.includes(j)?" seen":""}" type="button" data-go="${j}" title="${esc(c)}" aria-label="Category ${j+1}: ${esc(c)}"${j===i?' aria-current="true"':""}>${j+1}</button>`).join("")}</div>
+      <span class="hint">Tap An Answer To Overrule It · ← → To Move</span>
+      <button class="btn sec sm" id="allitBtn" type="button" aria-pressed="${H.allit}">Alliteration Bonus: ${H.allit?"On":"Off"}</button></div>`;
+}
+function renderSummary(el){
+  const rows=standings(),key=H.seed+"-"+H.round,anim=key!==lastStandKey;lastStandKey=key;
+  const max=Math.max(1,...rows.map(r=>r.total)),lead=rows.filter(r=>r.rk===1);
+  el.innerHTML=`<div class="shead"><h2>Round ${H.round} Standings</h2><p>${rows.length?(lead.length>1?"Tied At The Top":esc(lead[0].nm)+" Leads"):""}</p></div>
+    <ol class="stand">${rows.map((r,k)=>`<li class="${r.rk===1?"top":""}${anim?" in":""}" style="--d:${Math.min(k,12)*110}ms"><span class="rk">${ordinal(r.rk)}</span><div class="sw"><b>${esc(r.nm)}</b><span class="bar" aria-hidden="true"><i style="--w:${Math.round(r.total/max*100)}%"></i></span></div><span class="rd">+${r.round}</span><span class="tot">${r.total}</span></li>`).join("")||`<li><span></span><div class="sw"><b>No Scores Yet</b></div></li>`}</ol>
+    <div class="rvfoot"><button class="btn sec sm" id="rvBack" type="button">Back To Scoring</button><button class="btn sec sm" id="resetBtn" type="button">Reset Scores</button><button class="btn" id="sumRoll" type="button">Roll Next Letter</button></div>`;
+}
+function goRv(i){
+  if(i<0||H.phase!=="review")return;
+  if(i>=N){setHost({phase:"summary",shown:H.cats.map((_,j)=>j)});const r=$("sumRoll");r&&r.focus();return}
+  setHost({rv:i,shown:H.shown.includes(i)?H.shown:[...H.shown,i]});
+}
+function toggleCard(cid){
+  const r=judge(H.rv).find(x=>x.cid===cid);if(!r||r.why==="blank")return;
+  const want=!r.good,auto=r.why==="ok",mine={...(H.ov[cid]||{})};
+  if(want===auto)delete mine[H.rv];else mine[H.rv]=want?1:-1;
+  setHost({ov:{...H.ov,[cid]:mine}});
+  const c=document.querySelector(`.acard[data-cid="${CSS.escape(cid)}"]`);c&&c.focus();
+}
+function onSheet(e){
+  const t=e.target.closest("button");if(!t||t.disabled)return;
+  if(t.classList.contains("acard"))return toggleCard(t.dataset.cid);
+  if(t.dataset.go!=null){goRv(+t.dataset.go);const d=document.querySelector(`.dot[data-go="${t.dataset.go}"]`);d&&d.focus();return}
+  const id=t.id;
+  if(id==="rvPrev")goRv(H.rv-1);
+  else if(id==="rvNext")goRv(H.rv+1);
+  else if(id==="allitBtn")setHost({allit:!H.allit});
+  else if(id==="rvBack")setHost({phase:"review",rv:N-1});
+  else if(id==="sumRoll"){$("rollBtn").click();return}
+  else if(id==="resetBtn"){
+    if(!t.dataset.sure){t.dataset.sure=1;t.textContent="Tap Again To Reset";setTimeout(()=>{const b=$("resetBtn");if(b){delete b.dataset.sure;b.textContent="Reset Scores"}},3000);return}
+    setHost({...CLEAR,bank:{},cleared:true});toast("Scores Reset");return;
+  }
+  const again=id&&$(id);if(again&&!again.disabled)again.focus();
 }
 function hostTick(){}
 function renderPlayers(){
   const el=$("plist");if(!el)return;
-  const ps=[...players.values()].sort((a,b)=>(b.on-a.on)||a.nm.localeCompare(b.nm));
+  const ph=phase(),scoring=ph==="review"||ph==="summary",sc=(scoring||Object.keys(H.bank).length)?Object.fromEntries(standings().map(r=>[r.cid,r])):null;
+  const ps=[...players.values()].sort((a,b)=>sc&&ph!=="play"?((sc[b.cid]||{}).total||0)-((sc[a.cid]||{}).total||0)||a.nm.localeCompare(b.nm):(b.on-a.on)||a.nm.localeCompare(b.nm));
   const n=ps.filter(p=>p.on).length;
-  $("pHead").textContent=n?`${n} ${n===1?"Player":"Players"} In`:"Waiting For Players";
-  el.innerHTML=ps.length?ps.map(p=>`<div class="pl${p.on?"":" off"}"><span class="nm">${esc(p.nm)}</span>${H.letter?`<span class="bar" aria-hidden="true"><i style="--w:${Math.round((p.n||0)/N*100)}%"></i></span><span class="ct">${p.n||0}/${N}</span>`:`<span class="ct">${p.on?"Ready":"Away"}</span>`}</div>`).join(""):`<p class="note">Phones show up here as people join.</p>`;
+  $("pHead").textContent=sc&&ph!=="play"?"Scoreboard":n?`${n} ${n===1?"Player":"Players"} In`:"Waiting For Players";
+  el.innerHTML=ps.length?ps.map(p=>{
+    let right;
+    if(ph==="play")right=`<span class="bar" aria-hidden="true"><i style="--w:${Math.round((p.n||0)/N*100)}%"></i></span><span class="ct">${p.n||0}/${N}</span>`;
+    else if(ph==="collect"&&!H.cleared)right=H.ans[p.cid]?`<span class="ct in">Sent</span>`:`<span class="ct">${p.on?"Waiting":"Away"}</span>`;
+    else if(sc){const s=sc[p.cid]||{round:0,total:0};right=`<span class="ct">${scoring?`<span style="color:var(--ok)">+${s.round}</span> · `:""}${s.total}</span>`}
+    else right=`<span class="ct">${p.on?"Ready":"Away"}</span>`;
+    return`<div class="pl${p.on?"":" off"}"><span class="nm">${esc(p.nm)}</span>${right}</div>`;
+  }).join(""):`<p class="note">Phones show up here as people join.</p>`;
 }
 function renderNet(){
   const el=$("netSt");if(!el)return;
@@ -301,7 +515,9 @@ function renderNet(){
 }
 
 /* ================= PHONE ================= */
-let pnet=null,me={nm:String(ls.get("scatName")||""),code:""},answers=Array(N).fill(""),ansKey="",pStatus="connecting",lastSentN=-1;
+const CID=clientId();
+let pnet=null,me={nm:String(ls.get("scatName")||""),code:""},answers=Array(N).fill(""),ansKey="",pStatus="connecting",sendT=0,acked="",ackOk=true,lastPRv=-1;
+const WHY={ok:"Unique",y:"Allowed By The Host",n:"Ruled Out By The Host",l:"Wrong Letter",d:"Someone Else Had It",b:"Left Blank"};
 function renderJoinForm(code,err){
   document.body.className="";
   app.innerHTML=`<header><div><h1>Scattergories</h1></div>${THEME_BTN}</header><section class="home" style="max-width:520px;margin-top:0"><form class="form" id="jf"><h2>Join The Game</h2>
@@ -321,6 +537,7 @@ function renderJoinForm(code,err){
     me.nm=nm;ls.set("scatName",nm);startPhone(c);
   };
 }
+const rdKey=()=>G?G.seed+"-"+G.round:"";
 function startPhone(code){
   document.body.className="";
   me.code=code;ls.set("scatRole","phone");ls.set("scatJoin",code);
@@ -331,37 +548,49 @@ function startPhone(code){
     <span class="conn" id="conn"><i></i><span>Connecting…</span></span>
     <div class="prow">${crestHTML()}${timerHTML()}</div>
     <p class="pnote" id="pnote">Waiting For The TV…</p>
+    <div class="pscore" id="pscore" hidden></div>
     <ol class="alist" id="alist"></ol>
     <button class="btn sec leave" id="leaveBtn" type="button">Leave Game</button>
   </section>`;
   $("leaveBtn").onclick=()=>{pnet&&pnet.stop();ls.set("scatRole",null);ls.del("scatJoin");history.replaceState(null,"",location.pathname);renderHome()};
   $("alist").addEventListener("input",e=>{
     const el=e.target.closest("input");if(!el||!live())return;
-    const i=+el.dataset.i;answers[i]=el.value.slice(0,80);mark(i);ls.set(ansKey,answers);sendProg();
+    const i=+el.dataset.i;answers[i]=el.value.slice(0,80);mark(i);ls.set(ansKey,answers);queueSend();
   });
   $("alist").addEventListener("keydown",e=>{if(e.key!=="Enter")return;const el=e.target.closest("input");if(!el)return;e.preventDefault();const nx=$("a"+(+el.dataset.i+1));nx?nx.focus():el.blur()});
-  roleTick=()=>{};onTimeUp=()=>{renderPhone();sendProg(true)};
+  roleTick=()=>{};onTimeUp=()=>{renderPhone();sendNow(true)};
   renderPhone();
-  join("scat",code,clientId(),()=>({nm:me.nm,rd:G?G.seed+"-"+G.round:"",n:filled()}),{
+  join("scat",code,CID,()=>({nm:me.nm,rd:rdKey(),n:filled(),a:answers}),{
     onStatus(s){pStatus=s;renderConn()},
     onMsg(d){
       if(d.t==="closed"){toast("The Host Closed The Room.");pnet&&pnet.stop();ls.set("scatRole",null);ls.del("scatJoin");history.replaceState(null,"",location.pathname);setTimeout(renderHome,600);return}
+      if(d.t==="ack"){if(G&&d.rd===rdKey()&&acked!==d.rd){acked=d.rd;ackOk=d.ok!==false;renderPhone()}return}
       if(d.t!=="state"||!d.g)return;
       const g=d.g,cats=Array.isArray(g.cats)?g.cats.slice(0,N).map(c=>String(c).slice(0,60)):[];
       const nG={seed:+g.seed||0,cats,round:+g.round||0,letter:/^[A-Z]$/.test(g.letter||"")?g.letter:null,endsAt:g.left==null?null:Date.now()+Math.max(0,+g.left-300)};
+      const mine=g.sc&&Array.isArray(g.sc[CID])?g.sc[CID]:null;
+      nG.ph=["review","summary"].includes(g.ph)?g.ph:null;
+      nG.rv=Math.max(0,Math.min(N-1,+g.rv||0));
+      nG.sc=mine?Array.from({length:N},(_,i)=>Array.isArray(mine[i])?[Math.max(0,Math.min(20,+mine[i][0]||0)),String(mine[i][1]||"")]:null):null;
+      nG.bd=Array.isArray(g.bd)?g.bd.slice(0,40).filter(Array.isArray).map(r=>({cid:String(r[0]),nm:String(r[1]||"Player").slice(0,16),round:+r[2]||0,total:+r[3]||0,rk:Math.max(1,+r[4]||1)})):null;
+      nG.sig=JSON.stringify([nG.ph,nG.rv,nG.sc,nG.bd]);
       const same=G&&G.seed===nG.seed&&G.round===nG.round&&G.letter===nG.letter&&G.cats.join("|")===nG.cats.join("|")&&(G.endsAt===null)===(nG.endsAt===null);
       if(same){
         // Heartbeat with nothing new: only nudge the clock if it drifted, never redraw (keeps typing smooth).
         if(G.endsAt&&Math.abs(G.endsAt-nG.endsAt)>1500){G.endsAt=nG.endsAt;tickClock()}
         if(G.endsAt&&nG.endsAt<=Date.now()&&G.endsAt>Date.now()){G.endsAt=nG.endsAt;tickClock()}
-        return;
+        if(G.sig!==nG.sig){Object.assign(G,{ph:nG.ph,rv:nG.rv,sc:nG.sc,bd:nG.bd,sig:nG.sig});renderPhone()}
+        maybeResend();return;
       }
-      G=nG;wasLive=live();renderPhone();
+      G=nG;wasLive=live();renderPhone();maybeResend();
     }
   }).then(n=>{pnet=n;if(!n){pStatus="failed";renderConn()}});
 }
 const filled=()=>answers.filter(a=>a.trim()).length;
-function sendProg(force){const n=filled();if(!force&&n===lastSentN)return;lastSentN=n;pnet&&pnet.send({t:"prog",rd:G?G.seed+"-"+G.round:"",n})}
+function queueSend(){clearTimeout(sendT);sendT=setTimeout(()=>sendNow(false),400)}
+function sendNow(fin){clearTimeout(sendT);if(!pnet||!G||!G.letter)return;pnet.send({t:"prog",rd:rdKey(),n:filled(),a:answers,...(fin?{fin:1}:{})})}
+/* after time's up, keep offering the sheet with each TV heartbeat until the TV confirms it */
+function maybeResend(){if(G&&G.letter&&!live()&&acked!==rdKey())sendNow(true)}
 function renderConn(){
   const el=$("conn");if(!el)return;
   const m={connecting:"Connecting…",live:"Connected To The TV",nohost:"Can't Find That Game. Is The TV Open?",offline:"Reconnecting…",failed:"Couldn't Load. Check Your Connection."};
@@ -371,18 +600,38 @@ function renderPhone(){
   renderConn();paintLetter();tickClock();
   const list=$("alist"),note=$("pnote");if(!list)return;
   const k=G?`scatAns:${me.code}:${G.seed}:${G.round}`:"";
-  if(k!==ansKey){ansKey=k;const a=k&&ls.get(k);answers=Array.isArray(a)?a.slice(0,N).map(v=>String(v||"")):Array(N).fill("");lastSentN=-1}
-  if(!G){note.textContent="Waiting For The TV…";list.innerHTML="";list.hidden=true;return}
-  const on=live();list.hidden=false;
-  note.textContent=!G.letter?"Categories Are Up. Wait For The Letter, Then Go!":on?"Every Answer Starts With "+G.letter+". Go!":"Time's Up. Read Your Answers Out!";
-  list.innerHTML=G.cats.map((c,i)=>`<li><span class="num">${i+1}</span><span class="cat">${esc(c)}</span><input id="a${i}" data-i="${i}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="next" aria-label="Answer ${i+1}: ${esc(c)}" placeholder="${G.letter?(on?(endsCat(c)?"…"+esc(G.letter):esc(G.letter)+"…"):""):"Waiting For A Letter"}" ${on?"":"disabled"}><svg class="mk" id="m${i}" viewBox="0 0 24 24" aria-hidden="true"></svg></li>`).join("");
+  if(k!==ansKey){ansKey=k;const a=k&&ls.get(k);answers=Array.isArray(a)?a.slice(0,N).map(v=>String(v||"")):Array(N).fill("");acked="";ackOk=true}
+  while(answers.length<N)answers.push("");
+  if(!G){note.textContent="Waiting For The TV…";list.innerHTML="";list.hidden=true;$("pscore").hidden=true;return}
+  const on=live(),ph=on?null:G.ph,sc=(ph&&G.sc)||[];list.hidden=false;
+  note.textContent=!G.letter?"Categories Are Up. Wait For The Letter, Then Go!"
+    :on?"Every Answer Starts With "+G.letter+". Go!"
+    :ph==="review"?`Scoring ${G.rv+1}. ${G.cats[G.rv]||""}`
+    :ph==="summary"?"Round Scored. Here's Where Everyone Stands."
+    :acked===rdKey()?(ackOk?"Answers Sent. Waiting For The Host To Start Scoring.":"Your Answers Didn't Reach The TV Before Scoring Started.")
+    :"Time's Up. Sending Your Answers To The TV…";
+  list.innerHTML=G.cats.map((c,i)=>{
+    const s=sc[i],res=s?`<span class="pt${s[0]?" ok":""}">${s[0]?"+"+s[0]:"0"}</span><span class="why${s[0]?" ok":""}">${esc(s[1]==="ok"&&s[0]>1?"Alliteration Bonus":WHY[s[1]]||"")}</span>`:`<svg class="mk" id="m${i}" viewBox="0 0 24 24" aria-hidden="true"></svg>`;
+    return`<li${ph==="review"&&i===G.rv?' class="now"':""}><span class="num">${i+1}</span><span class="cat">${esc(c)}</span><input id="a${i}" data-i="${i}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="next" aria-label="Answer ${i+1}: ${esc(c)}" placeholder="${G.letter?(on?(endsCat(c)?"…"+esc(G.letter):esc(G.letter)+"…"):""):"Waiting For A Letter"}" ${on?"":"disabled"}>${res}</li>`;
+  }).join("");
   for(let i=0;i<N;i++){$("a"+i).value=answers[i]||"";mark(i)}
-  sendProg();
+  renderPScore(ph);
+  if(ph==="review"&&G.rv!==lastPRv){const li=$("a"+G.rv);li&&li.closest("li").scrollIntoView({block:"center",behavior:"smooth"})}
+  lastPRv=ph==="review"?G.rv:-1;
+  if(G.letter&&on)queueSend();
+}
+function renderPScore(ph){
+  const ps=$("pscore"),bd=G&&G.bd;
+  if(!bd||!bd.length||live()){ps.hidden=true;return}
+  const mine=bd.find(r=>r.cid===CID);
+  ps.hidden=false;
+  ps.innerHTML=(mine?`<div class="pme"><b>${ordinal(mine.rk)}</b><span><strong>${mine.total}</strong> ${mine.total===1?"Point":"Points"}</span>${ph?`<em>+${mine.round} This Round</em>`:""}</div>`:"")
+    +(ph==="summary"||!mine?`<ol class="pstand">${bd.map(r=>`<li${r.cid===CID?' class="me"':""}><span class="rk">${ordinal(r.rk)}</span><span>${esc(r.nm)}</span><span class="tot">${r.total}</span></li>`).join("")}</ol>`:"");
 }
 function mark(i){
   const m=$("m"+i),v=answers[i]||"";if(!m)return;
   if(!v.trim()||!G||!G.letter){m.innerHTML="";return}
-  const a=strip(v).toUpperCase(),ok=endsCat(G.cats[i])?a.endsWith(G.letter):a.startsWith(G.letter);m.classList.toggle("no",!ok);
+  const ok=fits(v,G.cats[i],G.letter);m.classList.toggle("no",!ok);
   m.innerHTML=ok?'<path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>':'<circle cx="12" cy="12" r="3.5" fill="currentColor"/>';
 }
 
