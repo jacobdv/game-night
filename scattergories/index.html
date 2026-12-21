@@ -66,6 +66,7 @@ h1{margin:0;font:400 clamp(32px,5vw,46px)/1.05 Rye,Georgia,serif;color:var(--red
 .panel::after{content:"";position:absolute;inset:8px;border:1.5px dashed rgba(245,237,220,.55);border-radius:6px 6px 0 6px;pointer-events:none}
 .panel.navy{background:var(--navyP)}
 .panel.done{background:var(--redD)}
+.panel.paused .clock{animation:pulse 1.6s ease-in-out infinite}
 .dial{height:min(calc(100cqh - 70px),calc(100cqw - 24px));aspect-ratio:1}
 .dial svg{width:100%;height:100%;display:block}
 .cap{display:flex;flex-direction:column;gap:0}
@@ -90,6 +91,9 @@ body.tv main{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;m
 .cats li{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
 .num{flex:none;width:clamp(30px,4.4vh,40px);height:clamp(30px,4.4vh,40px);display:grid;place-items:center;background:var(--red);color:#fff8ec;font:800 clamp(14px,2vh,18px) Figtree,sans-serif;border-radius:7px 7px 0 7px;clip-path:polygon(0 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%)}
 .cats .cat{font-weight:700;font-size:clamp(17px,2.9vh,30px);line-height:1.2}
+.cats .rr{margin-left:auto;flex:none;width:38px;height:38px;display:grid;place-items:center;border:0;background:transparent;color:var(--mut);cursor:pointer;opacity:.55;border-radius:8px 8px 0 8px}
+.cats .rr svg{width:20px;height:20px}
+.cats .rr:hover,.cats .rr:focus-visible{opacity:1;color:var(--red);background:color-mix(in srgb,var(--red) 10%,transparent);outline:none}
 .cats .hid{color:var(--mut);font-weight:600;font-style:italic}
 .joincol{display:flex;flex-direction:column;gap:clamp(10px,1.6vh,16px);min-height:0}
 .qrcard{background:var(--card);box-shadow:0 0 0 1.5px var(--line);padding:clamp(12px,2vh,20px);display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
@@ -161,7 +165,11 @@ body.tv main{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;m
 .stand .sw b{font-weight:800;font-size:clamp(18px,3vh,28px);line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stand .bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
 .stand .bar i{display:block;height:100%;background:var(--red);width:var(--w);transition:width .6s}
-.stand .rd{font-weight:800;font-size:clamp(15px,2.2vh,20px);color:var(--ok)}
+.stand .adj{display:flex;align-items:center;gap:8px}
+.ab{width:36px;height:36px;border:0;padding:0;display:grid;place-items:center;font:800 20px/1 Figtree,sans-serif;background:transparent;color:var(--red);box-shadow:inset 0 0 0 2px var(--red);cursor:pointer;border-radius:7px 7px 0 7px}
+.ab:hover{background:color-mix(in srgb,var(--red) 12%,transparent)}.ab:disabled{opacity:.3;cursor:default}.ab:focus-visible{outline:none;box-shadow:inset 0 0 0 4px var(--navy)}
+.stand .rd.edited{text-decoration:underline dotted;text-underline-offset:4px}
+.stand .rd{min-width:2.4em;text-align:center;font-weight:800;font-size:clamp(15px,2.2vh,20px);color:var(--ok)}
 .stand .tot{font:800 clamp(26px,4.4vh,42px)/1 Figtree,sans-serif;color:var(--red);min-width:2em;text-align:right;font-variant-numeric:tabular-nums}
 
 /* ---------- phone ---------- */
@@ -212,7 +220,7 @@ body.tv main{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;m
 <script type="module">
 import { host, join, newCode, validCode, clientId, qrSvg, joinUrl, esc, ls } from "../shared/net.js";
 
-const CATS=["Professional Athletes","Dog Breeds","Cities","Plants","Video Games","Street Names","Book Titles","Cartoon Characters","Articles Of Clothing","Cars","Colors","Song Titles","Boy's Names","U.S. Cities","Cold Things","School Supplies","Pro Sports Teams","Insects","Breakfast Foods","Furniture","TV Shows","Things In The Ocean","Presidents","Product Names","Vegetables","States","Things You Throw Away","Occupations","Appliances","Types Of Drinks","Musical Groups","Store Names","Things At A Football Game","Trees","Personality Traits","Desserts","Car Parts","Things On A Map","4-Letter Words","Items In A Fridge","Farm Animals","Things At The Beach","Tools","Sports","Parts Of The Body","Foods","5-Letter Words","Birds","Girl's Names","Ways To Get From Here To There","Items In A Kitchen","Villains And Monsters","Flowers","Sandwiches","Models Of Car","World Leaders/Politicians","School Subjects","Bodies Of Water","Ice Cream Flavors","Things That Bounce Or Jump","TV Stars","Things In A Park","Foreign Cities","Stones/Gems/Minerals","Musical Instruments","Cocktails","Elements","Plays Or Musicals","Celebrities","Genres","Card Or Board Games","Herbs And Spices","Names That End With The Letter","Things That Fly","Movies","-Ologies","Actors And Actresses","Geographical Names (By Name)","Games","Snack Brands","Countries Or States","Aquatic Animals","Nicknames","Fictional Characters","Sports Mascots","Geographical Features","Things Within Eyesight","Non-English Words"];
+const CATS=["Professional Athletes","Dog Breeds","Cities","Plants","Video Games","Street Names","Book Titles","Cartoon Characters","Articles Of Clothing","Cars","Colors","Song Titles","Boy's Names","U.S. Cities","Cold Things","School Supplies","Pro Sports Teams","Insects","Breakfast Foods","Furniture","TV Shows","Things In The Ocean","Presidents","Brand Names","Vegetables","States","Things You Throw Away","Occupations","Types Of Drinks","Musical Groups","Store Names","Things At A Football Game","Trees","Personality Traits","Desserts","Car Parts","Things On A Map","4-Letter Words","Items In A Fridge","Farm Animals","Things At The Beach","Tools","Sports","Parts Of The Body","Foods","5-Letter Words","Birds","Girl's Names","Ways To Get From Here To There","Items In A Kitchen","Villains And Monsters","Flowers","Sandwiches","Models Of Car","World Leaders/Politicians","School Subjects","Bodies Of Water","Ice Cream Flavors","Things That Bounce Or Jump","TV Stars","Things In A Park","Foreign Cities","Stones/Gems/Minerals","Musical Instruments","Cocktails","Elements","Plays Or Musicals","Celebrities","Genres","Card Or Board Games","Herbs And Spices","Names That End With The Letter","Things That Fly","Movies","-Ologies","Actors And Actresses","Geographical Names (By Name)","Games","Snack Brands","Countries Or States","Aquatic Animals","Nicknames","Fictional Characters","Sports Mascots","Geographical Features","Things Within Eyesight","Non-English Words"];
 const DIE="ABCDEFGHIJKLMNOPRSTW".split(""),DUR=180000,N=12,C=578.05;
 const app=document.getElementById("app"),$=id=>document.getElementById(id);
 const THEME_BTN=`<button class="icon themeBtn" type="button" aria-label="Switch Theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`;
@@ -242,7 +250,8 @@ const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t
 const ALIKE=[["Cities","U.S. Cities","Foreign Cities"],["States","Countries Or States"],["Games","Video Games","Card Or Board Games"],["Cars","Models Of Car"],["TV Stars","Actors And Actresses","Celebrities"],["Cartoon Characters","Fictional Characters"],["Things In The Ocean","Aquatic Animals"],["Geographical Names (By Name)","Geographical Features","Bodies Of Water","Things On A Map"]];
 function catsFor(seed){const r=rng(seed),a=CATS.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}const seen=new Set();return a.filter(c=>{const g=ALIKE.findIndex(x=>x.includes(c));if(g<0)return true;if(seen.has(g))return false;seen.add(g);return true}).slice(0,N)}
 let G=null,lastLetterKey="",audio=null,wasLive=false;
-const remaining=()=>G&&G.endsAt?Math.max(0,G.endsAt-Date.now()):null;
+const remaining=()=>!G?null:G.pause!=null?G.pause:G.endsAt?Math.max(0,G.endsAt-Date.now()):null;
+const paused=()=>!!G&&G.pause!=null&&G.pause>0;
 const live=()=>{const r=remaining();return r!==null&&r>0};
 const fmt=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
 const endsCat=c=>/\bend(s|ing)? (with|in) the letter\b/i.test(c||"");
@@ -261,7 +270,7 @@ function paintLetter(){
   if(L&&k!==lastLetterKey&&lastLetterKey!==""){t.classList.remove("rolled");void t.getBBox();t.classList.add("rolled")}
   lastLetterKey=k;
   $("letterLbl").textContent=L?"The Letter "+L:"Not Rolled Yet";
-  $("roundLbl").textContent=!G?"":G.round?"Round "+G.round:"Roll When Everyone's Ready";
+  $("roundLbl").textContent=!G?"":G.round?"Round "+(G.played||G.round):"Roll When Everyone's Ready";
 }
 function tickClock(){
   const r=remaining(),p=$("timerPanel");
@@ -270,7 +279,8 @@ function tickClock(){
     $("clockTxt").textContent=fmt(shown);
     $("ring").style.strokeDashoffset=(C*(1-shown/DUR)).toFixed(2);
     p.classList.toggle("done",r===0);
-    $("timerLbl").textContent=r===null?"Ready When You Are":on?(r<=10000?"Final Seconds":"Pencils Up"):"Time's Up";
+    $("timerLbl").textContent=r===null?"Ready When You Are":paused()?"Paused":on?(r<=10000?"Final Seconds":"Pencils Up"):"Time's Up";
+    p.classList.toggle("paused",paused());
   }
   const on=live(),ended=wasLive&&!on;
   wasLive=on;
@@ -288,18 +298,19 @@ document.addEventListener("pointerdown",()=>{if(!audio){try{audio=new (window.Au
 /* Round flow on the TV: idle → play (clock running) → collect (time's up, sheets arrive) → review (one category at a time) → summary (standings).
    Scores: bank = totals from finished rounds. This round's points come from the answer sheets plus any host calls, and only count for categories the host has revealed. */
 let net=null,H=null,players=new Map(),netStatus="claiming",lastRvKey="",lastStandKey="";
-const CLEAR={ans:{},ov:{},phase:null,rv:0,shown:[],cleared:false};
+const CLEAR={ans:{},ov:{},adj:{},phase:null,rv:0,shown:[],cleared:false,pause:null};
 function startHost(fresh){
   document.body.className="tv";
   H=(!fresh&&ls.get("scatHost"))||null;
   if(!H||!validCode(H.code)){const seed=1000+Math.floor(Math.random()*9000);H={code:newCode(),seed,cats:catsFor(seed),round:0,letter:null,endsAt:null,used:[]}}
   H={...CLEAR,bank:{},allit:true,...H};
+  if(H.played==null)H.played=H.round;if(!H.adj)H.adj={};
   if(!Array.isArray(H.shown))H.shown=[];
   players=new Map((ls.get("scatPlayers:"+H.code)||[]).map(p=>[p.cid,{...p,on:false}]));
   G=H;saveHost();
   app.innerHTML=`<header>
       <div><h1>Scattergories</h1><p class="sub" id="sub">Twelve Categories, One Letter, Three Minutes.</p></div>
-      <div class="tools"><button class="btn sec" id="newBtn" type="button">New Categories</button><button class="btn" id="scoreBtn" type="button" hidden>Start Scoring</button><button class="btn" id="rollBtn" type="button">Roll Letter</button><button class="btn sec" id="endRoundBtn" type="button" hidden>End Round</button><button class="btn sec" id="closeBtn" type="button">Close Room</button>${THEME_BTN}</div>
+      <div class="tools"><button class="btn sec" id="newBtn" type="button">New Categories</button><button class="btn" id="scoreBtn" type="button" hidden>Start Scoring</button><button class="btn" id="rollBtn" type="button">Roll Letter</button><button class="btn sec" id="pauseBtn" type="button" hidden>Pause</button><button class="btn sec" id="endRoundBtn" type="button" hidden>End Round</button><button class="btn sec" id="closeBtn" type="button">Close Room</button>${THEME_BTN}</div>
     </header>
     <div class="tvgrid">
       <section class="stage">${crestHTML()}${timerHTML()}</section>
@@ -314,17 +325,20 @@ function startHost(fresh){
     const b=$("newBtn");
     if((live()||phase()==="review")&&!b.dataset.sure){b.dataset.sure=1;b.textContent="Tap Again To Replace";setTimeout(()=>{const x=$("newBtn");if(x){delete x.dataset.sure;x.textContent="New Categories"}},3000);return}
     delete b.dataset.sure;b.textContent="New Categories";
-    const seed=1000+Math.floor(Math.random()*9000);setHost({bank:commitRound(),...CLEAR,seed,cats:catsFor(seed),round:0,letter:null,endsAt:null,used:[]});
+    const seed=1000+Math.floor(Math.random()*9000);setHost({bank:commitRound(),...CLEAR,seed,cats:catsFor(seed),round:0,letter:null,endsAt:null});
   };
   $("rollBtn").onclick=()=>{
     if(live()||H.phase==="review")return;
-    let pool=DIE.filter(l=>!H.used.includes(l));if(!pool.length)pool=DIE.slice();
+    // no repeats in this room until every letter has come up, then start a fresh cycle (never the same letter twice in a row)
+    let used=(H.used||[]).filter(l=>DIE.includes(l)),pool=DIE.filter(l=>!used.includes(l));
+    if(!pool.length){pool=DIE.filter(l=>l!==H.letter);used=[]}
     const L=pool[Math.floor(Math.random()*pool.length)];
     for(const p of players.values())p.n=0;
-    setHost({bank:commitRound(),...CLEAR,round:H.round+1,letter:L,endsAt:Date.now()+DUR,used:[...H.used,L]});
+    setHost({bank:commitRound(),...CLEAR,round:H.round+1,played:(H.played||0)+1,letter:L,endsAt:Date.now()+DUR,used:[...used,L]});
   };
   $("scoreBtn").onclick=()=>{if(phase()==="collect"&&roster().length){setHost({phase:"review",rv:0,shown:[0]});const n=$("rvNext");n&&n.focus()}};
-  $("endRoundBtn").onclick=()=>{if(live())setHost({endsAt:Date.now()})};
+  $("endRoundBtn").onclick=()=>{if(live())setHost({endsAt:Date.now(),pause:null})};
+  $("pauseBtn").onclick=()=>{if(!live())return;if(paused())setHost({endsAt:Date.now()+H.pause,pause:null});else setHost({pause:Math.max(1,H.endsAt-Date.now())})};
   $("closeBtn").onclick=()=>{
     const b=$("closeBtn");if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Tap Again To Close";setTimeout(()=>{if($("closeBtn")){delete b.dataset.sure;b.textContent="Close Room"}},3000);return}
     net&&net.broadcast({t:"closed"});setTimeout(()=>{net&&net.stop();ls.del("scatHost");ls.set("scatRole",null);location.href=location.pathname},300);
@@ -385,6 +399,7 @@ function roundTotals(J){
   const t={};if(!J||H.cleared)return t;
   roster().forEach(cid=>t[cid]=0);
   H.shown.forEach(i=>(J[i]||[]).forEach(r=>{t[r.cid]=(t[r.cid]||0)+r.p}));
+  for(const c in H.adj||{})if(H.adj[c])t[c]=Math.max(0,(t[c]||0)+H.adj[c]);
   return t;
 }
 function commitRound(){
@@ -403,7 +418,7 @@ function standings(J){
 }
 const CODE=r=>r.why==="blank"?"b":r.ov===1?"y":r.ov===-1?"n":r.why==="letter"?"l":r.why==="dup"?"d":"ok";
 function stateMsg(){
-  const J=H.phase?judgeAll():null,g={seed:H.seed,cats:H.cats,round:H.round,letter:H.letter,left:H.endsAt?Math.max(0,H.endsAt-Date.now()):null,ph:H.phase,rv:H.rv};
+  const J=H.phase?judgeAll():null,g={seed:H.seed,cats:H.cats,round:H.round,letter:H.letter,left:remaining(),pz:paused()?1:0,played:H.played||H.round,ph:H.phase,rv:H.rv};
   if(J){g.sc={};roster().forEach(cid=>{g.sc[cid]=J.map((col,i)=>{if(!H.shown.includes(i))return 0;const r=col.find(x=>x.cid===cid);return r?[r.p,CODE(r)]:0})})}
   if(H.phase||Object.keys(H.bank).length)g.bd=standings(J).map(r=>[r.cid,r.nm,r.round,r.total,r.rk]);
   return{t:"state",g};
@@ -419,6 +434,7 @@ function renderTVBits(){
   rb.classList.toggle("sec",ph==="collect"&&got>0);
   sb.hidden=!(ph==="collect"&&got>0);
   $("endRoundBtn").hidden=ph!=="play";
+  const pb=$("pauseBtn");pb.hidden=ph!=="play";pb.textContent=paused()?"Resume":"Pause";pb.classList.toggle("sec",!paused());
   paintCatNote();
 }
 function paintCatNote(){
@@ -432,7 +448,7 @@ function renderSheet(){
   if(ph==="review")return renderReview(el);
   if(ph==="summary")return renderSummary(el);
   lastRvKey="";lastStandKey="";
-  el.innerHTML=`<div class="shead"><h2>Categories</h2><p id="catNote"></p></div><ol class="cats" id="cats">${H.cats.map((c,i)=>`<li><span class="num">${i+1}</span><span class="cat">${esc(c)}</span></li>`).join("")}</ol>`;
+  el.innerHTML=`<div class="shead"><h2>Categories</h2><p id="catNote"></p></div><ol class="cats" id="cats">${H.cats.map((c,i)=>`<li><span class="num">${i+1}</span><span class="cat">${esc(c)}</span>${ph==="idle"||ph==="play"?`<button class="rr" type="button" data-rr="${i}" title="Reroll This Category" aria-label="Reroll Category ${i+1}: ${esc(c)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4.5M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5M20 20v-4h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`:""}</li>`).join("")}</ol>`;
   paintCatNote();
 }
 function cardLabel(r,L,ends){
@@ -460,9 +476,18 @@ function renderReview(el){
 function renderSummary(el){
   const rows=standings(),key=H.seed+"-"+H.round,anim=key!==lastStandKey;lastStandKey=key;
   const max=Math.max(1,...rows.map(r=>r.total)),lead=rows.filter(r=>r.rk===1);
-  el.innerHTML=`<div class="shead"><h2>Round ${H.round} Standings</h2><p>${rows.length?(lead.length>1?"Tied At The Top":esc(lead[0].nm)+" Leads"):""}</p></div>
-    <ol class="stand">${rows.map((r,k)=>`<li class="${r.rk===1?"top":""}${anim?" in":""}" style="--d:${Math.min(k,12)*110}ms"><span class="rk">${ordinal(r.rk)}</span><div class="sw"><b>${esc(r.nm)}</b><span class="bar" aria-hidden="true"><i style="--w:${Math.round(r.total/max*100)}%"></i></span></div><span class="rd">+${r.round}</span><span class="tot">${r.total}</span></li>`).join("")||`<li><span></span><div class="sw"><b>No Scores Yet</b></div></li>`}</ol>
+  el.innerHTML=`<div class="shead"><h2>Round ${H.played||H.round} Standings</h2><p>${rows.length?(lead.length>1?"Tied At The Top":esc(lead[0].nm)+" Leads"):""}</p></div>
+    <ol class="stand">${rows.map((r,k)=>`<li class="${r.rk===1?"top":""}${anim?" in":""}" style="--d:${Math.min(k,12)*110}ms"><span class="rk">${ordinal(r.rk)}</span><div class="sw"><b>${esc(r.nm)}</b><span class="bar" aria-hidden="true"><i style="--w:${Math.round(r.total/max*100)}%"></i></span></div><span class="adj"><button class="ab" type="button" data-adj="${esc(r.cid)}" data-d="-1" aria-label="Take A Point From ${esc(r.nm)}" ${r.round>0?"":"disabled"}>−</button><span class="rd${(H.adj||{})[r.cid]?" edited":""}" title="${(H.adj||{})[r.cid]?"Adjusted By Host":"This Round"}">+${r.round}</span><button class="ab" type="button" data-adj="${esc(r.cid)}" data-d="1" aria-label="Give ${esc(r.nm)} A Point">+</button></span><span class="tot">${r.total}</span></li>`).join("")||`<li><span></span><div class="sw"><b>No Scores Yet</b></div></li>`}</ol>
     <div class="rvfoot"><button class="btn sec sm" id="rvBack" type="button">Back To Scoring</button><button class="btn sec sm" id="resetBtn" type="button">Reset Scores</button><button class="btn" id="sumRoll" type="button">Roll Next Letter</button></div>`;
+}
+function rerollCat(i){
+  const ph=phase();if(ph!=="idle"&&ph!=="play")return;
+  const others=H.cats.filter((_,j)=>j!==i),grp=c=>ALIKE.findIndex(x=>x.includes(c)),taken=new Set(others.map(grp).filter(g=>g>=0));
+  const pool=CATS.filter(c=>!H.cats.includes(c)&&!(grp(c)>=0&&taken.has(grp(c))));if(!pool.length)return;
+  const c=pool[Math.floor(Math.random()*pool.length)],cats=H.cats.slice();cats[i]=c;
+  const ans={};for(const k in H.ans){ans[k]=H.ans[k].slice();ans[k][i]=""}
+  setHost({cats,ans});toast(`${i+1}. Is Now ${c}`);
+  const b=document.querySelector(`.rr[data-rr="${i}"]`);b&&b.focus();
 }
 function goRv(i){
   if(i<0||H.phase!=="review")return;
@@ -479,6 +504,12 @@ function toggleCard(cid){
 function onSheet(e){
   const t=e.target.closest("button");if(!t||t.disabled)return;
   if(t.classList.contains("acard"))return toggleCard(t.dataset.cid);
+  if(t.dataset.rr!=null)return rerollCat(+t.dataset.rr);
+  if(t.dataset.adj!=null){
+    const cid=t.dataset.adj,d=+t.dataset.d,row=standings().find(r=>r.cid===cid);if(!row||(d<0&&row.round<=0))return;
+    setHost({adj:{...H.adj,[cid]:((H.adj||{})[cid]||0)+d}});
+    const b=document.querySelector(`.ab[data-adj="${CSS.escape(cid)}"][data-d="${d}"]`);b&&!b.disabled&&b.focus();return;
+  }
   if(t.dataset.go!=null){goRv(+t.dataset.go);const d=document.querySelector(`.dot[data-go="${t.dataset.go}"]`);d&&d.focus();return}
   const id=t.id;
   if(id==="rvPrev")goRv(H.rv-1);
@@ -554,7 +585,7 @@ function startPhone(code){
   </section>`;
   $("leaveBtn").onclick=()=>{pnet&&pnet.stop();ls.set("scatRole",null);ls.del("scatJoin");history.replaceState(null,"",location.pathname);renderHome()};
   $("alist").addEventListener("input",e=>{
-    const el=e.target.closest("input");if(!el||!live())return;
+    const el=e.target.closest("input");if(!el||!live()||paused())return;
     const i=+el.dataset.i;answers[i]=el.value.slice(0,80);mark(i);ls.set(ansKey,answers);queueSend();
   });
   $("alist").addEventListener("keydown",e=>{if(e.key!=="Enter")return;const el=e.target.closest("input");if(!el)return;e.preventDefault();const nx=$("a"+(+el.dataset.i+1));nx?nx.focus():el.blur()});
@@ -567,14 +598,16 @@ function startPhone(code){
       if(d.t==="ack"){if(G&&d.rd===rdKey()&&acked!==d.rd){acked=d.rd;ackOk=d.ok!==false;renderPhone()}return}
       if(d.t!=="state"||!d.g)return;
       const g=d.g,cats=Array.isArray(g.cats)?g.cats.slice(0,N).map(c=>String(c).slice(0,60)):[];
-      const nG={seed:+g.seed||0,cats,round:+g.round||0,letter:/^[A-Z]$/.test(g.letter||"")?g.letter:null,endsAt:g.left==null?null:Date.now()+Math.max(0,+g.left-300)};
+      const nG={seed:+g.seed||0,cats,round:+g.round||0,letter:/^[A-Z]$/.test(g.letter||"")?g.letter:null,endsAt:g.left==null?null:Date.now()+Math.max(0,+g.left-300),pause:g.pz&&g.left!=null?Math.max(1,+g.left):null,played:+g.played||0};
       const mine=g.sc&&Array.isArray(g.sc[CID])?g.sc[CID]:null;
       nG.ph=["review","summary"].includes(g.ph)?g.ph:null;
       nG.rv=Math.max(0,Math.min(N-1,+g.rv||0));
       nG.sc=mine?Array.from({length:N},(_,i)=>Array.isArray(mine[i])?[Math.max(0,Math.min(20,+mine[i][0]||0)),String(mine[i][1]||"")]:null):null;
       nG.bd=Array.isArray(g.bd)?g.bd.slice(0,40).filter(Array.isArray).map(r=>({cid:String(r[0]),nm:String(r[1]||"Player").slice(0,16),round:+r[2]||0,total:+r[3]||0,rk:Math.max(1,+r[4]||1)})):null;
       nG.sig=JSON.stringify([nG.ph,nG.rv,nG.sc,nG.bd]);
-      const same=G&&G.seed===nG.seed&&G.round===nG.round&&G.letter===nG.letter&&G.cats.join("|")===nG.cats.join("|")&&(G.endsAt===null)===(nG.endsAt===null);
+      const core=G&&G.seed===nG.seed&&G.round===nG.round&&G.letter===nG.letter&&G.cats.length===nG.cats.length&&(G.endsAt===null)===(nG.endsAt===null)&&(G.pause==null)===(nG.pause==null);
+      if(core&&G.cats.join("|")!==nG.cats.join("|")){swapCats(nG.cats);return}
+      const same=core&&G.played===nG.played;
       if(same){
         // Heartbeat with nothing new: only nudge the clock if it drifted, never redraw (keeps typing smooth).
         if(G.endsAt&&Math.abs(G.endsAt-nG.endsAt)>1500){G.endsAt=nG.endsAt;tickClock()}
@@ -582,9 +615,22 @@ function startPhone(code){
         if(G.sig!==nG.sig){Object.assign(G,{ph:nG.ph,rv:nG.rv,sc:nG.sc,bd:nG.bd,sig:nG.sig});renderPhone()}
         maybeResend();return;
       }
-      G=nG;wasLive=live();renderPhone();maybeResend();
+      if(G&&G.seed===nG.seed&&G.round===nG.round&&G.letter===nG.letter)G.cats.forEach((c,i)=>{if(nG.cats[i]!==c)answers[i]=""});
+      G=nG;wasLive=live();if(ansKey)ls.set(ansKey,answers);renderPhone();maybeResend();
     }
   }).then(n=>{pnet=n;if(!n){pStatus="failed";renderConn()}});
+}
+/* the host rerolled a category: swap just that row so typing elsewhere isn't interrupted */
+function swapCats(cats){
+  cats.forEach((c,i)=>{
+    if(G.cats[i]===c)return;
+    G.cats[i]=c;answers[i]="";const inp=$("a"+i);if(!inp)return;
+    const li=inp.closest("li");li.querySelector(".cat").textContent=c;
+    inp.value="";inp.setAttribute("aria-label",`Answer ${i+1}: ${c}`);
+    if(G.letter&&live())inp.placeholder=endsCat(c)?"…"+G.letter:G.letter+"…";mark(i);
+    li.animate&&li.animate([{background:"color-mix(in srgb,var(--red) 18%,transparent)"},{background:"transparent"}],{duration:1400});
+  });
+  if(ansKey)ls.set(ansKey,answers);toast("The Host Swapped A Category");queueSend();
 }
 const filled=()=>answers.filter(a=>a.trim()).length;
 function queueSend(){clearTimeout(sendT);sendT=setTimeout(()=>sendNow(false),400)}
@@ -603,8 +649,9 @@ function renderPhone(){
   if(k!==ansKey){ansKey=k;const a=k&&ls.get(k);answers=Array.isArray(a)?a.slice(0,N).map(v=>String(v||"")):Array(N).fill("");acked="";ackOk=true}
   while(answers.length<N)answers.push("");
   if(!G){note.textContent="Waiting For The TV…";list.innerHTML="";list.hidden=true;$("pscore").hidden=true;return}
-  const on=live(),ph=on?null:G.ph,sc=(ph&&G.sc)||[];list.hidden=false;
+  const on=live(),pz=paused(),ph=on?null:G.ph,sc=(ph&&G.sc)||[];list.hidden=false;
   note.textContent=!G.letter?"Categories Are Up. Wait For The Letter, Then Go!"
+    :pz?"Paused. Pencils Down Until The Host Resumes."
     :on?"Every Answer Starts With "+G.letter+". Go!"
     :ph==="review"?`Scoring ${G.rv+1}. ${G.cats[G.rv]||""}`
     :ph==="summary"?"Round Scored. Here's Where Everyone Stands."
@@ -612,7 +659,7 @@ function renderPhone(){
     :"Time's Up. Sending Your Answers To The TV…";
   list.innerHTML=G.cats.map((c,i)=>{
     const s=sc[i],res=s?`<span class="pt${s[0]?" ok":""}">${s[0]?"+"+s[0]:"0"}</span><span class="why${s[0]?" ok":""}">${esc(s[1]==="ok"&&s[0]>1?"Alliteration Bonus":WHY[s[1]]||"")}</span>`:`<svg class="mk" id="m${i}" viewBox="0 0 24 24" aria-hidden="true"></svg>`;
-    return`<li${ph==="review"&&i===G.rv?' class="now"':""}><span class="num">${i+1}</span><span class="cat">${esc(c)}</span><input id="a${i}" data-i="${i}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="next" aria-label="Answer ${i+1}: ${esc(c)}" placeholder="${G.letter?(on?(endsCat(c)?"…"+esc(G.letter):esc(G.letter)+"…"):""):"Waiting For A Letter"}" ${on?"":"disabled"}>${res}</li>`;
+    return`<li${ph==="review"&&i===G.rv?' class="now"':""}><span class="num">${i+1}</span><span class="cat">${esc(c)}</span><input id="a${i}" data-i="${i}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="next" aria-label="Answer ${i+1}: ${esc(c)}" placeholder="${G.letter?(on?(endsCat(c)?"…"+esc(G.letter):esc(G.letter)+"…"):""):"Waiting For A Letter"}" ${on&&!pz?"":"disabled"}>${res}</li>`;
   }).join("");
   for(let i=0;i<N;i++){$("a"+i).value=answers[i]||"";mark(i)}
   renderPScore(ph);
