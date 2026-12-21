@@ -138,7 +138,28 @@ body.tv main{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;m
 .amain:disabled{cursor:default}
 .acard .who{font-weight:700;color:var(--mut);font-size:14px;padding-right:118px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .acard .ans{flex:1;font-weight:800;font-size:clamp(20px,3.1vh,30px);line-height:1.15;overflow-wrap:anywhere}
-.acard .why{font-weight:700;font-size:13px;color:var(--mut)}
+.acard .why{font-weight:700;font-size:13px;color:var(--mut);padding-right:40px}
+.vb{position:absolute;right:18px;bottom:8px;width:34px;height:34px;border:0;padding:0;display:grid;place-items:center;background:transparent;color:var(--mut);cursor:pointer;border-radius:7px 7px 0 7px;opacity:.7}
+.vb svg{width:20px;height:20px}.vb:hover,.vb:focus-visible{opacity:1;color:var(--red);background:color-mix(in srgb,var(--red) 12%,transparent);outline:none}
+.vb:disabled{display:none}
+.sheet{position:relative}
+.vote{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:20px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(3px)}
+.vote.in{animation:fade .25s both}.vote.in .vbox{animation:rise .4s cubic-bezier(.3,1.3,.6,1) both}
+@keyframes fade{from{opacity:0}}
+.vbox{width:min(640px,100%);background:var(--bg);box-shadow:0 0 0 3px var(--red),0 24px 50px -20px rgba(0,0,0,.5);padding:clamp(18px,3vh,30px) clamp(20px,3vw,34px);display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.4vh,14px);text-align:center}
+.vk{font-weight:700;color:var(--mut);font-size:16px}
+.vans{font:800 clamp(34px,6vh,60px)/1.05 Figtree,sans-serif;overflow-wrap:anywhere}
+.vwho{font:400 clamp(20px,3vh,28px) Rye,Georgia,serif;color:var(--red)}
+.vcase{display:flex;align-items:baseline;gap:10px;font-weight:700;color:var(--mut)}
+.vcase b{font:800 clamp(30px,5vh,48px)/1 Figtree,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.vtally{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--mut);flex-wrap:wrap;justify-content:center}
+.vtally i{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line);display:inline-block}
+.vtally i.on{background:var(--red);box-shadow:none}
+.vres{display:flex;align-items:center;gap:18px;font:800 clamp(22px,3.4vh,32px) Figtree,sans-serif}
+.vres span{display:flex;align-items:center;gap:6px}.vres svg{width:1.1em;height:1.1em}
+.vres em{font-style:normal;padding:6px 14px;border-radius:10px 10px 0 10px;background:var(--line)}
+.vres.pass em{background:var(--ok);color:var(--card)}.vres.fail em{background:var(--red);color:#fff8ec}
+.vbtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .acard .pts{position:absolute;top:10px;right:10px;display:flex;align-items:center;gap:5px}
 .acard .pts b{min-width:38px;height:34px;padding:0 6px;display:grid;place-items:center;font:800 18px Figtree,sans-serif;border-radius:17px;background:var(--line);color:var(--mut)}
 .acard .ab{width:30px;height:30px;font-size:18px}
@@ -213,6 +234,14 @@ body.tv main{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;m
 .pstand{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .pstand li{display:grid;grid-template-columns:44px 1fr auto;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-weight:700}
 .pstand li.me{color:var(--red)}
+.pvote{background:var(--card);box-shadow:0 0 0 3px var(--red);padding:14px;border-radius:12px 12px 0 12px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;position:sticky;top:8px;z-index:3}
+.pvote[hidden]{display:none}
+.pvote .vk{font-size:14px}.pvote .vans{font-size:30px}.pvote .vcase{font-size:15px}.pvote .vcase b{font-size:26px}
+.pvbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.pvbtns button{height:64px;border:0;display:grid;place-items:center;cursor:pointer;background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line);border-radius:12px 12px 0 12px}
+.pvbtns svg{width:30px;height:30px}
+.pvbtns .up.sel{background:var(--ok);color:var(--card);box-shadow:none}.pvbtns .dn.sel{background:var(--red);color:#fff8ec;box-shadow:none}
+.pvote .vres{font-size:20px}
 .pstand .rk{color:var(--mut)}.pstand .tot{font-weight:800;font-variant-numeric:tabular-nums}
 </style>
 </head>
@@ -224,7 +253,7 @@ body.tv main{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;m
 <script type="module">
 import { host, join, newCode, validCode, clientId, qrSvg, joinUrl, esc, ls } from "../shared/net.js";
 
-const CATS=["Professional Athletes","Dog Breeds","Cities","Plants","Video Games","Street Names","Book Titles","Cartoon Characters","Articles Of Clothing","Cars","Colors","Song Titles","Boy's Names","U.S. Cities","Cold Things","School Supplies","Pro Sports Teams","Insects","Breakfast Foods","Furniture","TV Shows","Things In The Ocean","Presidents","Brand Names","Vegetables","States","Things You Throw Away","Occupations","Types Of Drinks","Musical Groups","Store Names","Things At A Football Game","Trees","Personality Traits","Desserts","Car Parts","Things On A Map","4-Letter Words","Items In A Fridge","Farm Animals","Things At The Beach","Tools","Sports","Parts Of The Body","Foods","5-Letter Words","Birds","Girl's Names","Ways To Get From Here To There","Items In A Kitchen","Villains And Monsters","Flowers","Sandwiches","Models Of Car","World Leaders/Politicians","School Subjects","Bodies Of Water","Ice Cream Flavors","Things That Bounce Or Jump","TV Stars","Things In A Park","Foreign Cities","Stones/Gems/Minerals","Musical Instruments","Cocktails","Elements","Plays Or Musicals","Celebrities","Genres","Card Or Board Games","Herbs And Spices","Names That End With The Letter","Things That Fly","Movies","-Ologies","Actors And Actresses","Geographical Names (By Name)","Games","Snack Brands","Countries Or States","Aquatic Animals","Nicknames","Fictional Characters","Sports Mascots","Geographical Features","Things Within Eyesight","Non-English Words"];
+const CATS=["Professional Athletes","Dog Breeds","Cities","Plants","Video Games","Street Names","Book Titles","Cartoon Characters","Articles Of Clothing","Cars","Colors","Song Titles","Boy's Names","U.S. Cities","Cold Things","School Supplies","Pro Sports Teams","Bugs","Breakfast Foods","Furniture","TV Shows","Things In The Ocean","Presidents","Brand Names","Vegetables","States","Things You Throw Away","Occupations","Types Of Drinks","Musical Groups","Store Names","Things At A Football Game","Trees","Personality Traits","Desserts","Car Parts","Things On A Map","4-Letter Words","Items In A Fridge","Farm Animals","Things At The Beach","Tools","Sports","Parts Of The Body","Foods","5-Letter Words","Birds","Girl's Names","Ways To Get From Here To There","Items In A Kitchen","Villains And Monsters","Flowers","Sandwiches","Models Of Car","World Leaders/Politicians","School Subjects","Bodies Of Water","Ice Cream Flavors","Things That Bounce Or Jump","TV Stars","Things In A Park","Foreign Cities","Stones/Gems/Minerals","Musical Instruments","Cocktails","Elements","Plays Or Musicals","Celebrities","Genres","Card Or Board Games","Herbs And Spices","Names That End With The Letter","Things That Fly","Movies","-Ologies","Actors And Actresses","Geographical Names (By Name)","Games","Snack Brands","Countries Or States","Aquatic Animals","Nicknames","Fictional Characters","Sports Mascots","Geographical Features","Things Within Eyesight","Non-English Words"];
 const DIE="ABCDEFGHIJKLMNOPRSTW".split(""),DUR=180000,N=12,C=578.05;
 const app=document.getElementById("app"),$=id=>document.getElementById(id);
 const THEME_BTN=`<button class="icon themeBtn" type="button" aria-label="Switch Theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`;
@@ -259,6 +288,7 @@ const paused=()=>!!G&&G.pause!=null&&G.pause>0;
 const live=()=>{const r=remaining();return r!==null&&r>0};
 const fmt=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
 const endsCat=c=>/\bend(s|ing)? (with|in) the letter\b/i.test(c||"");
+const THUP=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v11H3V10zM7 10l4-8a2.5 2.5 0 0 1 2.5 2.5V9h5.6a2 2 0 0 1 2 2.3l-1.3 8A2 2 0 0 1 17.8 21H7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,THDN=`<svg viewBox="0 0 24 24" aria-hidden="true" style="transform:scaleY(-1)"><path d="M7 10v11H3V10zM7 10l4-8a2.5 2.5 0 0 1 2.5 2.5V9h5.6a2 2 0 0 1 2 2.3l-1.3 8A2 2 0 0 1 17.8 21H7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,BALLOT=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h16v8H4zM8 13V5h8v8M10.5 9l1.3 1.3L14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const strip=s=>s.trim().replace(/^(the|a|an)\s+/i,"");
 /* does an answer fit the letter (start, or end for "ends with" categories) */
 const fits=(v,cat,L)=>{const a=strip(v).toUpperCase().replace(/[^A-Z0-9]+$/,"");return endsCat(cat)?a.endsWith(L):a.startsWith(L)};
@@ -302,12 +332,14 @@ document.addEventListener("pointerdown",()=>{if(!audio){try{audio=new (window.Au
 /* Round flow on the TV: idle → play (clock running) → collect (time's up, sheets arrive) → review (one category at a time) → summary (standings).
    Scores: bank = totals from finished rounds. This round's points come from the answer sheets plus any host calls, and only count for categories the host has revealed. */
 let net=null,H=null,players=new Map(),netStatus="claiming",lastRvKey="",lastStandKey="";
-const CLEAR={ans:{},ov:{},adj:{},phase:null,rv:0,shown:[],cleared:false,pause:null};
+const CLEAR={ans:{},ov:{},adj:{},phase:null,rv:0,shown:[],cleared:false,pause:null,vote:null};
+const CASE_MS=20000;
 function startHost(fresh){
   document.body.className="tv";
   H=(!fresh&&ls.get("scatHost"))||null;
   if(!H||!validCode(H.code)){const seed=1000+Math.floor(Math.random()*9000);H={code:newCode(),seed,cats:catsFor(seed),round:0,letter:null,endsAt:null,used:[]}}
   H={...CLEAR,bank:{},allit:true,...H};
+  if(H.vote&&H.vote.done)H.vote=null;
   if(H.played==null)H.played=H.round;
   if(!H.adj||Object.values(H.adj).some(v=>typeof v!=="object"))H.adj={};
   if(!Array.isArray(H.shown))H.shown=[];
@@ -363,6 +395,7 @@ function startHost(fresh){
     },
     onMsg(cid,d){
       const p=players.get(cid);if(!p)return;
+      if(d.t==="vote")return takeVote(cid,d);
       if(d.t==="prog"&&d.rd===stateKey()){
         p.n=Math.max(0,Math.min(N,+d.n||0));takeAnswers(cid,d);savePlayers();renderPlayers();
         if(phase()==="collect")renderTVBits();
@@ -374,6 +407,7 @@ function startHost(fresh){
 }
 document.addEventListener("keydown",e=>{
   if(!H||document.body.className!=="tv"||H.phase!=="review"||live()||e.target.closest("input"))return;
+  if(H.vote){if(e.key==="Escape"&&!H.vote.done)setHost({vote:null});return}
   if(e.key==="ArrowRight"){e.preventDefault();goRv(H.rv+1)}
   else if(e.key==="ArrowLeft"){e.preventDefault();goRv(H.rv-1)}
 });
@@ -423,6 +457,8 @@ function standings(J){
 const CODE=r=>r.adj?"a":r.why==="blank"?"b":r.ov===1?"y":r.ov===-1?"n":r.why==="letter"?"l":r.why==="dup"?"d":"ok";
 function stateMsg(){
   const J=H.phase?judgeAll():null,g={seed:H.seed,cats:H.cats,round:H.round,letter:H.letter,left:remaining(),pz:paused()?1:0,played:H.played||H.round,ph:H.phase,rv:H.rv};
+  const v=H.vote;
+  if(v&&H.phase==="review"){const a=String(((H.ans[v.cid]||[])[v.i])||"");g.vt={id:v.id,cid:v.cid,nm:nameOf(v.cid),a,cat:H.cats[v.i],i:v.i,cl:Math.max(0,v.ends-Date.now()),n:v.who.length,vd:Object.keys(v.votes),done:!!v.done,pass:!!v.pass,up:v.up||0,dn:v.down||0}}
   if(J){g.sc={};roster().forEach(cid=>{g.sc[cid]=J.map((col,i)=>{if(!H.shown.includes(i))return 0;const r=col.find(x=>x.cid===cid);return r?[r.p,CODE(r)]:0})})}
   if(H.phase||Object.keys(H.bank).length)g.bd=standings(J).map(r=>[r.cid,r.nm,r.round,r.total,r.rk]);
   return{t:"state",g};
@@ -469,13 +505,13 @@ function renderReview(el){
   const key=H.seed+"-"+H.round+"-"+i,anim=key!==lastRvKey;lastRvKey=key;
   const cards=rows.length?rows.map((r,k)=>{
     const blank=r.why==="blank",lab=cardLabel(r,L,ends),cls=blank?"blank":r.good?"good":"bad";
-    return`<div class="acard ${cls}${r.adj?" edited":""}${anim?" in":""}" style="--d:${Math.min(k,14)*90}ms"><button class="amain" type="button" data-cid="${esc(r.cid)}" ${blank?"disabled":""} aria-label="${esc(r.nm)}: ${esc(blank?"No Answer":r.a)}. ${esc(lab)}. ${r.p} ${r.p===1?"Point":"Points"}.${blank?"":" Select To Overrule."}"><span class="who">${esc(r.nm)}</span><span class="ans">${blank?"No Answer":esc(r.a)}</span><span class="why">${esc(lab)}</span></button><span class="pts"><button class="ab" type="button" data-adj="${esc(r.cid)}" data-d="-1" aria-label="Take A Point From ${esc(r.nm)}" ${r.p>0?"":"disabled"}>−</button><b>${r.p?"+"+r.p:"0"}</b><button class="ab" type="button" data-adj="${esc(r.cid)}" data-d="1" aria-label="Give ${esc(r.nm)} A Point">+</button></span></div>`;
+    return`<div class="acard ${cls}${r.adj?" edited":""}${anim?" in":""}" style="--d:${Math.min(k,14)*90}ms"><button class="amain" type="button" data-cid="${esc(r.cid)}" ${blank?"disabled":""} aria-label="${esc(r.nm)}: ${esc(blank?"No Answer":r.a)}. ${esc(lab)}. ${r.p} ${r.p===1?"Point":"Points"}.${blank?"":" Select To Overrule."}"><span class="who">${esc(r.nm)}</span><span class="ans">${blank?"No Answer":esc(r.a)}</span><span class="why">${esc(lab)}</span></button><span class="pts"><button class="ab" type="button" data-adj="${esc(r.cid)}" data-d="-1" aria-label="Take A Point From ${esc(r.nm)}" ${r.p>0?"":"disabled"}>−</button><b>${r.p?"+"+r.p:"0"}</b><button class="ab" type="button" data-adj="${esc(r.cid)}" data-d="1" aria-label="Give ${esc(r.nm)} A Point">+</button></span><button class="vb" type="button" data-vote="${esc(r.cid)}" title="Put It To A Vote" aria-label="Put ${esc(r.nm)}'s Answer To A Vote" ${blank?"disabled":""}>${BALLOT}</button></div>`;
   }).join(""):`<p class="note">No answer sheets came in this round.</p>`;
   el.innerHTML=`<div class="rvbar"><span class="num">${i+1}</span><div class="rvt"><h2>${esc(cat)}</h2><span>Category ${i+1} Of ${N} · ${ends?"Ends With":"Starts With"} ${esc(L)}</span></div>
       <div class="nav"><button class="btn sec" id="rvPrev" type="button" ${i?"":"disabled"}>Back</button><button class="btn" id="rvNext" type="button">${i===N-1?"See Standings":"Next Category"}</button></div></div>
-    <div class="rgrid${rows.length&&rows.length<=4?" few":""}" id="rgrid">${cards}</div>
+    <div class="rgrid${rows.length&&rows.length<=4?" few":""}" id="rgrid">${cards}</div>${voteHTML()}
     <div class="rvfoot"><div class="dots" role="group" aria-label="Jump To A Category">${H.cats.map((c,j)=>`<button class="dot${j===i?" cur":H.shown.includes(j)?" seen":""}" type="button" data-go="${j}" title="${esc(c)}" aria-label="Category ${j+1}: ${esc(c)}"${j===i?' aria-current="true"':""}>${j+1}</button>`).join("")}</div>
-      <span class="hint">Tap An Answer To Overrule It · − + To Adjust Points · ← → To Move</span>
+      <span class="hint">Tap An Answer To Overrule · − + To Adjust · Ballot To Vote · ← → To Move</span>
       <button class="btn sec sm" id="allitBtn" type="button" aria-pressed="${H.allit}">Alliteration Bonus: ${H.allit?"On":"Off"}</button></div>`;
 }
 function renderSummary(el){
@@ -495,7 +531,8 @@ function rerollCat(i){
   const b=document.querySelector(`.rr[data-rr="${i}"]`);b&&b.focus();
 }
 function goRv(i){
-  if(i<0||H.phase!=="review")return;
+  if(i<0||H.phase!=="review"||(H.vote&&!H.vote.done))return;
+  if(H.vote)H.vote=null;
   if(i>=N){setHost({phase:"summary",shown:H.cats.map((_,j)=>j)});const r=$("sumRoll");r&&r.focus();return}
   setHost({rv:i,shown:H.shown.includes(i)?H.shown:[...H.shown,i]});
 }
@@ -509,7 +546,11 @@ function toggleCard(cid){
 }
 function onSheet(e){
   const t=e.target.closest("button");if(!t||t.disabled)return;
+  const id0=t.id;
   if(t.classList.contains("amain"))return toggleCard(t.dataset.cid);
+  if(t.dataset.vote!=null)return startVote(t.dataset.vote);
+  if(id0==="vClose")return closeVote();
+  if(id0==="vCancel"){setHost({vote:null});return}
   if(t.dataset.rr!=null)return rerollCat(+t.dataset.rr);
   if(t.dataset.adj!=null){
     if(H.phase!=="review")return;
@@ -531,7 +572,48 @@ function onSheet(e){
   }
   const again=id&&$(id);if(again&&!again.disabled)again.focus();
 }
-function hostTick(){}
+/* ---- answer votes: the player gets 20 seconds to make their case, everyone else can vote the whole time; ties keep the point ---- */
+function startVote(cid){
+  if(H.phase!=="review"||(H.vote&&!H.vote.done))return;
+  const r=judge(H.rv).find(x=>x.cid===cid);if(!r||r.why==="blank")return;
+  const who=[...players.values()].filter(p=>p.on&&p.cid!==cid).map(p=>p.cid);
+  setHost({vote:{id:Date.now(),cid,i:H.rv,ends:Date.now()+CASE_MS,who,votes:{}}});
+  const c=$("vClose");c&&c.focus();
+}
+function takeVote(cid,d){
+  const v=H.vote;if(!v||v.done||+d.id!==v.id||cid===v.cid)return;
+  const votes={...v.votes,[cid]:+d.v>0?1:-1},who=v.who.includes(cid)?v.who:[...v.who,cid],nv={...v,votes,who};
+  if(who.every(c=>votes[c]))return closeVote(nv);
+  setHost({vote:nv});
+}
+function closeVote(v){
+  v=v||H.vote;if(!v||v.done)return;
+  const vals=Object.values(v.votes),up=vals.filter(x=>x>0).length,down=vals.length-up,pass=up>=down;
+  const r=judge(v.i).find(x=>x.cid===v.cid),auto=r?r.why==="ok":false;
+  const mine={...(H.ov[v.cid]||{})};if(pass===auto)delete mine[v.i];else mine[v.i]=pass?1:-1;
+  const ad={...((H.adj||{})[v.cid]||{})};delete ad[v.i];
+  setHost({ov:{...H.ov,[v.cid]:mine},adj:{...H.adj,[v.cid]:ad},vote:{...v,done:true,pass,up,down}});
+  setTimeout(()=>{if(H.vote&&H.vote.id===v.id){setHost({vote:null});const b=document.querySelector(`.vb[data-vote="${CSS.escape(v.cid)}"]`);b&&b.focus()}},4500);
+}
+let lastVoteId=0;
+function voteHTML(){
+  const v=H.vote;if(!v)return"";
+  const anim=v.id!==lastVoteId;lastVoteId=v.id;
+  const a=String(((H.ans[v.cid]||[])[v.i])||""),nm=nameOf(v.cid),got=Object.keys(v.votes).length;
+  return`<div class="vote${anim?" in":""}" role="dialog" aria-modal="true" aria-label="Vote On ${esc(nm)}'s Answer"><div class="vbox">
+    <span class="vk">Vote · ${v.i+1}. ${esc(H.cats[v.i])}</span><b class="vans">${esc(a)}</b><span class="vwho">${esc(nm)}'s Answer</span>
+    ${v.done?`<div class="vres ${v.pass?"pass":"fail"}"><span>${THUP}${v.up}</span><span>${THDN}${v.down}</span><em>${v.pass?(v.up===v.down?"Tie · Point Stands":"Point Awarded"):"No Point"}</em></div>`
+    :`<div class="vcase"><b id="vclock">${fmtCase(v.ends-Date.now())}</b><span id="vcaseLbl">${v.ends>Date.now()?"To Make The Case":"Case Closed. Finish Voting!"}</span></div>
+      <div class="vtally" aria-live="polite">${v.who.map(c=>`<i class="${v.votes[c]?"on":""}"></i>`).join("")}<span>${got} Of ${v.who.length} ${v.who.length===1?"Vote":"Votes"} In</span></div>
+      <div class="vbtns"><button class="btn sm" id="vClose" type="button">Close Vote Now</button><button class="btn sec sm" id="vCancel" type="button">Cancel</button></div>`}
+  </div></div>`;
+}
+const fmtCase=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+function hostTick(){
+  const v=H&&H.vote,el=$("vclock");if(!v||v.done||!el)return;
+  el.textContent=fmtCase(v.ends-Date.now());
+  const l=$("vcaseLbl"),t=v.ends>Date.now()?"To Make The Case":"Case Closed. Finish Voting!";if(l&&l.textContent!==t)l.textContent=t;
+}
 function renderPlayers(){
   const el=$("plist");if(!el)return;
   const ph=phase(),scoring=ph==="review"||ph==="summary",sc=(scoring||Object.keys(H.bank).length)?Object.fromEntries(standings().map(r=>[r.cid,r])):null;
@@ -555,7 +637,7 @@ function renderNet(){
 
 /* ================= PHONE ================= */
 const CID=clientId();
-let pnet=null,me={nm:String(ls.get("scatName")||""),code:""},answers=Array(N).fill(""),ansKey="",pStatus="connecting",sendT=0,acked="",ackOk=true,lastPRv=-1;
+let myVotes={},pnet=null,me={nm:String(ls.get("scatName")||""),code:""},answers=Array(N).fill(""),ansKey="",pStatus="connecting",sendT=0,acked="",ackOk=true,lastPRv=-1;
 const WHY={ok:"Unique",a:"Adjusted By The Host",y:"Allowed By The Host",n:"Ruled Out By The Host",l:"Wrong Letter",d:"Someone Else Had It",b:"Left Blank"};
 function renderJoinForm(code,err){
   document.body.className="";
@@ -587,6 +669,7 @@ function startPhone(code){
     <span class="conn" id="conn"><i></i><span>Connecting…</span></span>
     <div class="prow">${crestHTML()}${timerHTML()}</div>
     <p class="pnote" id="pnote">Waiting For The TV…</p>
+    <div class="pvote" id="pvote" hidden></div>
     <div class="pscore" id="pscore" hidden></div>
     <ol class="alist" id="alist"></ol>
     <button class="btn sec leave" id="leaveBtn" type="button">Leave Game</button>
@@ -597,7 +680,7 @@ function startPhone(code){
     const i=+el.dataset.i;answers[i]=el.value.slice(0,80);mark(i);ls.set(ansKey,answers);queueSend();
   });
   $("alist").addEventListener("keydown",e=>{if(e.key!=="Enter")return;const el=e.target.closest("input");if(!el)return;e.preventDefault();const nx=$("a"+(+el.dataset.i+1));nx?nx.focus():el.blur()});
-  roleTick=()=>{};onTimeUp=()=>{renderPhone();sendNow(true)};
+  roleTick=phoneTick;onTimeUp=()=>{renderPhone();sendNow(true)};
   renderPhone();
   join("scat",code,CID,()=>({nm:me.nm,rd:rdKey(),n:filled(),a:answers}),{
     onStatus(s){pStatus=s;renderConn()},
@@ -612,7 +695,9 @@ function startPhone(code){
       nG.rv=Math.max(0,Math.min(N-1,+g.rv||0));
       nG.sc=mine?Array.from({length:N},(_,i)=>Array.isArray(mine[i])?[Math.max(0,Math.min(20,+mine[i][0]||0)),String(mine[i][1]||"")]:null):null;
       nG.bd=Array.isArray(g.bd)?g.bd.slice(0,40).filter(Array.isArray).map(r=>({cid:String(r[0]),nm:String(r[1]||"Player").slice(0,16),round:+r[2]||0,total:+r[3]||0,rk:Math.max(1,+r[4]||1)})):null;
-      nG.sig=JSON.stringify([nG.ph,nG.rv,nG.sc,nG.bd]);
+      const vt=g.vt;
+      nG.vt=vt&&typeof vt==="object"?{id:+vt.id||0,cid:String(vt.cid||""),nm:String(vt.nm||"Player").slice(0,16),a:String(vt.a||"").slice(0,80),cat:String(vt.cat||"").slice(0,60),ends:Date.now()+Math.max(0,+vt.cl||0)-300,n:+vt.n||0,vd:Array.isArray(vt.vd)?vt.vd.map(String):[],done:!!vt.done,pass:!!vt.pass,up:+vt.up||0,dn:+vt.dn||0}:null;
+      nG.sig=JSON.stringify([nG.ph,nG.rv,nG.sc,nG.bd,nG.vt&&[nG.vt.id,nG.vt.vd.length,nG.vt.done,nG.vt.n]]);
       const core=G&&G.seed===nG.seed&&G.round===nG.round&&G.letter===nG.letter&&G.cats.length===nG.cats.length&&(G.endsAt===null)===(nG.endsAt===null)&&(G.pause==null)===(nG.pause==null);
       if(core&&G.cats.join("|")!==nG.cats.join("|")){swapCats(nG.cats);return}
       const same=core&&G.played===nG.played;
@@ -620,7 +705,7 @@ function startPhone(code){
         // Heartbeat with nothing new: only nudge the clock if it drifted, never redraw (keeps typing smooth).
         if(G.endsAt&&Math.abs(G.endsAt-nG.endsAt)>1500){G.endsAt=nG.endsAt;tickClock()}
         if(G.endsAt&&nG.endsAt<=Date.now()&&G.endsAt>Date.now()){G.endsAt=nG.endsAt;tickClock()}
-        if(G.sig!==nG.sig){Object.assign(G,{ph:nG.ph,rv:nG.rv,sc:nG.sc,bd:nG.bd,sig:nG.sig});renderPhone()}
+        if(G.sig!==nG.sig){Object.assign(G,{ph:nG.ph,rv:nG.rv,sc:nG.sc,bd:nG.bd,vt:nG.vt,sig:nG.sig});renderPhone()}
         maybeResend();return;
       }
       if(G&&G.seed===nG.seed&&G.round===nG.round&&G.letter===nG.letter)G.cats.forEach((c,i)=>{if(nG.cats[i]!==c)answers[i]=""});
@@ -670,11 +755,33 @@ function renderPhone(){
     return`<li${ph==="review"&&i===G.rv?' class="now"':""}><span class="num">${i+1}</span><span class="cat">${esc(c)}</span><input id="a${i}" data-i="${i}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="next" aria-label="Answer ${i+1}: ${esc(c)}" placeholder="${G.letter?(on?(endsCat(c)?"…"+esc(G.letter):esc(G.letter)+"…"):""):"Waiting For A Letter"}" ${on&&!pz?"":"disabled"}>${res}</li>`;
   }).join("");
   for(let i=0;i<N;i++){$("a"+i).value=answers[i]||"";mark(i)}
-  renderPScore(ph);
+  renderPScore(ph);renderPVote(ph);
   if(ph==="review"&&G.rv!==lastPRv){const li=$("a"+G.rv);li&&li.closest("li").scrollIntoView({block:"center",behavior:"smooth"})}
   lastPRv=ph==="review"?G.rv:-1;
   if(G.letter&&on)queueSend();
 }
+function renderPVote(ph){
+  const el=$("pvote"),v=G&&G.vt;
+  if(!v||ph!=="review"){el.hidden=true;el.innerHTML="";return}
+  el.hidden=false;
+  const mineAns=v.cid===CID,voted=v.vd.includes(CID),my=myVotes[v.id];
+  const head=`<span class="vk">${mineAns?"Your Answer Is Up For A Vote":"Vote On "+esc(v.nm)+"'s Answer"} · ${esc(v.cat)}</span><b class="vans">${esc(v.a)}</b>`;
+  if(v.done){el.innerHTML=head+`<div class="vres ${v.pass?"pass":"fail"}"><span>${THUP}${v.up}</span><span>${THDN}${v.dn}</span><em>${v.pass?(v.up===v.dn?"Tie · Point Stands":"Point Awarded"):"No Point"}</em></div>`;return}
+  const caseLine=`<div class="vcase"><b id="pvclock">${fmtCaseP(v.ends-Date.now())}</b><span id="pvlbl">${caseLbl(v,mineAns)}</span></div>`;
+  el.innerHTML=head+caseLine+(mineAns?`<span class="vk">${v.vd.length} Of ${v.n} Votes In</span>`
+    :`<div class="pvbtns"><button class="up${my>0?" sel":""}" type="button" data-pv="1" aria-label="Thumbs Up" aria-pressed="${my>0}">${THUP}</button><button class="dn${my<0?" sel":""}" type="button" data-pv="-1" aria-label="Thumbs Down" aria-pressed="${my<0}">${THDN}</button></div><span class="vk">${voted?"Vote In. You Can Still Change It.":"Vote Any Time"}</span>`);
+}
+const fmtCaseP=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+const caseLbl=(v,mine)=>v.ends>Date.now()?(mine?"Make Your Case!":"For "+v.nm+" To Make Their Case"):"Case Closed";
+function phoneTick(){
+  const v=G&&G.vt,el=$("pvclock");if(!v||v.done||!el)return;
+  el.textContent=fmtCaseP(v.ends-Date.now());const l=$("pvlbl"),t=caseLbl(v,v.cid===CID);if(l&&l.textContent!==t)l.textContent=t;
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-pv]");if(!b||!G||!G.vt||G.vt.done||G.vt.cid===CID)return;
+  const v=+b.dataset.pv;myVotes[G.vt.id]=v;pnet&&pnet.send({t:"vote",id:G.vt.id,v});
+  if(!G.vt.vd.includes(CID))G.vt.vd.push(CID);renderPVote(G.ph);
+});
 function renderPScore(ph){
   const ps=$("pscore"),bd=G&&G.bd;
   if(!bd||!bd.length||live()){ps.hidden=true;return}
