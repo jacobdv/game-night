@@ -129,23 +129,29 @@ body.tv main{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;m
 .rvt span{color:var(--mut);font-weight:700;font-size:15px}
 .nav{display:flex;gap:8px;flex:none}
 .rgrid{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(190px,15vw,250px),1fr));align-content:start;gap:clamp(10px,1.4vh,14px);padding:clamp(12px,2vh,18px) 2px 6px;perspective:900px}
-.acard{position:relative;text-align:left;border:0;background:var(--bg);box-shadow:inset 0 0 0 2px var(--line);padding:12px 14px;display:flex;flex-direction:column;gap:4px;cursor:pointer;min-height:clamp(104px,15vh,140px);border-radius:10px 10px 0 10px;clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%)}
+.acard{position:relative;text-align:left;border:0;color:var(--ink);background:var(--bg);box-shadow:inset 0 0 0 2px var(--line);padding:12px 14px;display:flex;flex-direction:column;gap:4px;cursor:pointer;min-height:clamp(104px,15vh,140px);border-radius:10px 10px 0 10px;clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%)}
 .rgrid.few{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .rgrid.few .acard{min-height:clamp(150px,26vh,240px);padding:16px 18px}
 .rgrid.few .ans{font-size:clamp(26px,4.6vh,44px)}
-.acard .who{font-weight:700;color:var(--mut);font-size:14px;padding-right:46px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.amain{all:unset;box-sizing:border-box;flex:1;display:flex;flex-direction:column;gap:4px;cursor:pointer;margin:-12px -14px;padding:12px 14px}
+.rgrid.few .amain{margin:-16px -18px;padding:16px 18px}
+.amain:disabled{cursor:default}
+.acard .who{font-weight:700;color:var(--mut);font-size:14px;padding-right:118px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .acard .ans{flex:1;font-weight:800;font-size:clamp(20px,3.1vh,30px);line-height:1.15;overflow-wrap:anywhere}
 .acard .why{font-weight:700;font-size:13px;color:var(--mut)}
-.acard .pts{position:absolute;top:10px;right:10px;min-width:38px;height:38px;padding:0 6px;display:grid;place-items:center;font:800 18px Figtree,sans-serif;border-radius:19px;background:var(--line);color:var(--mut)}
+.acard .pts{position:absolute;top:10px;right:10px;display:flex;align-items:center;gap:5px}
+.acard .pts b{min-width:38px;height:34px;padding:0 6px;display:grid;place-items:center;font:800 18px Figtree,sans-serif;border-radius:17px;background:var(--line);color:var(--mut)}
+.acard .ab{width:30px;height:30px;font-size:18px}
+.acard.edited .pts b{box-shadow:0 0 0 2px var(--gold,#c9a227)}
 .acard.good{box-shadow:inset 0 0 0 2.5px var(--ok)}
-.acard.good .pts{background:var(--ok);color:var(--card)}
+.acard.good .pts b{background:var(--ok);color:var(--card)}
 .acard.good .why{color:var(--ok)}
 .acard.bad .ans{text-decoration:line-through;text-decoration-thickness:2px;color:var(--mut)}
 .acard.bad .why{color:var(--red)}
-.acard.blank{cursor:default;box-shadow:inset 0 0 0 2px var(--line);opacity:.75}
+.acard.blank{box-shadow:inset 0 0 0 2px var(--line);opacity:.75}
 .acard.blank .ans{font-style:italic;font-weight:600;color:var(--mut);font-size:18px}
-.acard:not(.blank):hover{box-shadow:inset 0 0 0 3px var(--red)}
-.acard:focus-visible,.dot:focus-visible{outline:none;box-shadow:inset 0 0 0 4px var(--navy)}
+.acard:not(.blank):has(.amain:hover){box-shadow:inset 0 0 0 3px var(--red)}
+.acard:has(.amain:focus-visible),.dot:focus-visible{outline:none;box-shadow:inset 0 0 0 4px var(--navy)}
 .acard.in{animation:flip .5s cubic-bezier(.3,1.3,.6,1) both;animation-delay:var(--d)}
 @keyframes flip{0%{transform:rotateX(75deg) translateY(12px);opacity:0}100%{transform:none;opacity:1}}
 .rvfoot{flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding-top:10px;border-top:1px solid var(--line)}
@@ -165,10 +171,8 @@ body.tv main{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;m
 .stand .sw b{font-weight:800;font-size:clamp(18px,3vh,28px);line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stand .bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
 .stand .bar i{display:block;height:100%;background:var(--red);width:var(--w);transition:width .6s}
-.stand .adj{display:flex;align-items:center;gap:8px}
 .ab{width:36px;height:36px;border:0;padding:0;display:grid;place-items:center;font:800 20px/1 Figtree,sans-serif;background:transparent;color:var(--red);box-shadow:inset 0 0 0 2px var(--red);cursor:pointer;border-radius:7px 7px 0 7px}
 .ab:hover{background:color-mix(in srgb,var(--red) 12%,transparent)}.ab:disabled{opacity:.3;cursor:default}.ab:focus-visible{outline:none;box-shadow:inset 0 0 0 4px var(--navy)}
-.stand .rd.edited{text-decoration:underline dotted;text-underline-offset:4px}
 .stand .rd{min-width:2.4em;text-align:center;font-weight:800;font-size:clamp(15px,2.2vh,20px);color:var(--ok)}
 .stand .tot{font:800 clamp(26px,4.4vh,42px)/1 Figtree,sans-serif;color:var(--red);min-width:2em;text-align:right;font-variant-numeric:tabular-nums}
 
@@ -304,7 +308,8 @@ function startHost(fresh){
   H=(!fresh&&ls.get("scatHost"))||null;
   if(!H||!validCode(H.code)){const seed=1000+Math.floor(Math.random()*9000);H={code:newCode(),seed,cats:catsFor(seed),round:0,letter:null,endsAt:null,used:[]}}
   H={...CLEAR,bank:{},allit:true,...H};
-  if(H.played==null)H.played=H.round;if(!H.adj)H.adj={};
+  if(H.played==null)H.played=H.round;
+  if(!H.adj||Object.values(H.adj).some(v=>typeof v!=="object"))H.adj={};
   if(!Array.isArray(H.shown))H.shown=[];
   players=new Map((ls.get("scatPlayers:"+H.code)||[]).map(p=>[p.cid,{...p,on:false}]));
   G=H;saveHost();
@@ -390,8 +395,8 @@ function judge(i){
     const why=!r.a||!r.k?"blank":!fits(r.a,cat,L)?"letter":groups[r.k].length>1?"dup":"ok";
     const ov=why==="blank"?undefined:((H.ov[r.cid]||{})[i]);
     const good=ov===1?true:ov===-1?false:why==="ok";
-    const p=good?(H.allit?allit(r.a,cat,L):1):0;
-    return{...r,why,ov,good,p,same:why==="dup"?groups[r.k].filter(n=>n!==r.nm):[]};
+    const base=good?(H.allit?allit(r.a,cat,L):1):0,adj=((H.adj||{})[r.cid]||{})[i]||0,p=Math.max(0,base+adj);
+    return{...r,why,ov,good:p>0,base,adj,p,same:why==="dup"?groups[r.k].filter(n=>n!==r.nm):[]};
   });
 }
 const judgeAll=()=>H.cats.map((_,i)=>judge(i));
@@ -399,7 +404,6 @@ function roundTotals(J){
   const t={};if(!J||H.cleared)return t;
   roster().forEach(cid=>t[cid]=0);
   H.shown.forEach(i=>(J[i]||[]).forEach(r=>{t[r.cid]=(t[r.cid]||0)+r.p}));
-  for(const c in H.adj||{})if(H.adj[c])t[c]=Math.max(0,(t[c]||0)+H.adj[c]);
   return t;
 }
 function commitRound(){
@@ -416,7 +420,7 @@ function standings(J){
   let rk=0;rows.forEach((r,i)=>{if(!i||r.total!==rows[i-1].total)rk=i+1;r.rk=rk});
   return rows;
 }
-const CODE=r=>r.why==="blank"?"b":r.ov===1?"y":r.ov===-1?"n":r.why==="letter"?"l":r.why==="dup"?"d":"ok";
+const CODE=r=>r.adj?"a":r.why==="blank"?"b":r.ov===1?"y":r.ov===-1?"n":r.why==="letter"?"l":r.why==="dup"?"d":"ok";
 function stateMsg(){
   const J=H.phase?judgeAll():null,g={seed:H.seed,cats:H.cats,round:H.round,letter:H.letter,left:remaining(),pz:paused()?1:0,played:H.played||H.round,ph:H.phase,rv:H.rv};
   if(J){g.sc={};roster().forEach(cid=>{g.sc[cid]=J.map((col,i)=>{if(!H.shown.includes(i))return 0;const r=col.find(x=>x.cid===cid);return r?[r.p,CODE(r)]:0})})}
@@ -453,6 +457,7 @@ function renderSheet(){
 }
 function cardLabel(r,L,ends){
   if(r.why==="blank")return"Left Blank";
+  if(r.adj)return r.adj>0?"Bumped Up By Host":"Docked By Host";
   if(r.ov===1)return r.p>1?"Allowed By Host · Alliteration":"Allowed By Host";
   if(r.ov===-1)return"Ruled Out By Host";
   if(r.why==="letter")return(ends?"Doesn't End With ":"Doesn't Start With ")+L;
@@ -464,20 +469,20 @@ function renderReview(el){
   const key=H.seed+"-"+H.round+"-"+i,anim=key!==lastRvKey;lastRvKey=key;
   const cards=rows.length?rows.map((r,k)=>{
     const blank=r.why==="blank",lab=cardLabel(r,L,ends),cls=blank?"blank":r.good?"good":"bad";
-    return`<button class="acard ${cls}${anim?" in":""}" type="button" style="--d:${Math.min(k,14)*90}ms" data-cid="${esc(r.cid)}" ${blank?"disabled":""} aria-label="${esc(r.nm)}: ${esc(blank?"No Answer":r.a)}. ${esc(lab)}. ${r.p} ${r.p===1?"Point":"Points"}.${blank?"":" Select To Overrule."}"><span class="who">${esc(r.nm)}</span><span class="ans">${blank?"No Answer":esc(r.a)}</span><span class="why">${esc(lab)}</span><span class="pts">${r.p?"+"+r.p:"0"}</span></button>`;
+    return`<div class="acard ${cls}${r.adj?" edited":""}${anim?" in":""}" style="--d:${Math.min(k,14)*90}ms"><button class="amain" type="button" data-cid="${esc(r.cid)}" ${blank?"disabled":""} aria-label="${esc(r.nm)}: ${esc(blank?"No Answer":r.a)}. ${esc(lab)}. ${r.p} ${r.p===1?"Point":"Points"}.${blank?"":" Select To Overrule."}"><span class="who">${esc(r.nm)}</span><span class="ans">${blank?"No Answer":esc(r.a)}</span><span class="why">${esc(lab)}</span></button><span class="pts"><button class="ab" type="button" data-adj="${esc(r.cid)}" data-d="-1" aria-label="Take A Point From ${esc(r.nm)}" ${r.p>0?"":"disabled"}>−</button><b>${r.p?"+"+r.p:"0"}</b><button class="ab" type="button" data-adj="${esc(r.cid)}" data-d="1" aria-label="Give ${esc(r.nm)} A Point">+</button></span></div>`;
   }).join(""):`<p class="note">No answer sheets came in this round.</p>`;
   el.innerHTML=`<div class="rvbar"><span class="num">${i+1}</span><div class="rvt"><h2>${esc(cat)}</h2><span>Category ${i+1} Of ${N} · ${ends?"Ends With":"Starts With"} ${esc(L)}</span></div>
       <div class="nav"><button class="btn sec" id="rvPrev" type="button" ${i?"":"disabled"}>Back</button><button class="btn" id="rvNext" type="button">${i===N-1?"See Standings":"Next Category"}</button></div></div>
     <div class="rgrid${rows.length&&rows.length<=4?" few":""}" id="rgrid">${cards}</div>
     <div class="rvfoot"><div class="dots" role="group" aria-label="Jump To A Category">${H.cats.map((c,j)=>`<button class="dot${j===i?" cur":H.shown.includes(j)?" seen":""}" type="button" data-go="${j}" title="${esc(c)}" aria-label="Category ${j+1}: ${esc(c)}"${j===i?' aria-current="true"':""}>${j+1}</button>`).join("")}</div>
-      <span class="hint">Tap An Answer To Overrule It · ← → To Move</span>
+      <span class="hint">Tap An Answer To Overrule It · − + To Adjust Points · ← → To Move</span>
       <button class="btn sec sm" id="allitBtn" type="button" aria-pressed="${H.allit}">Alliteration Bonus: ${H.allit?"On":"Off"}</button></div>`;
 }
 function renderSummary(el){
   const rows=standings(),key=H.seed+"-"+H.round,anim=key!==lastStandKey;lastStandKey=key;
   const max=Math.max(1,...rows.map(r=>r.total)),lead=rows.filter(r=>r.rk===1);
   el.innerHTML=`<div class="shead"><h2>Round ${H.played||H.round} Standings</h2><p>${rows.length?(lead.length>1?"Tied At The Top":esc(lead[0].nm)+" Leads"):""}</p></div>
-    <ol class="stand">${rows.map((r,k)=>`<li class="${r.rk===1?"top":""}${anim?" in":""}" style="--d:${Math.min(k,12)*110}ms"><span class="rk">${ordinal(r.rk)}</span><div class="sw"><b>${esc(r.nm)}</b><span class="bar" aria-hidden="true"><i style="--w:${Math.round(r.total/max*100)}%"></i></span></div><span class="adj"><button class="ab" type="button" data-adj="${esc(r.cid)}" data-d="-1" aria-label="Take A Point From ${esc(r.nm)}" ${r.round>0?"":"disabled"}>−</button><span class="rd${(H.adj||{})[r.cid]?" edited":""}" title="${(H.adj||{})[r.cid]?"Adjusted By Host":"This Round"}">+${r.round}</span><button class="ab" type="button" data-adj="${esc(r.cid)}" data-d="1" aria-label="Give ${esc(r.nm)} A Point">+</button></span><span class="tot">${r.total}</span></li>`).join("")||`<li><span></span><div class="sw"><b>No Scores Yet</b></div></li>`}</ol>
+    <ol class="stand">${rows.map((r,k)=>`<li class="${r.rk===1?"top":""}${anim?" in":""}" style="--d:${Math.min(k,12)*110}ms"><span class="rk">${ordinal(r.rk)}</span><div class="sw"><b>${esc(r.nm)}</b><span class="bar" aria-hidden="true"><i style="--w:${Math.round(r.total/max*100)}%"></i></span></div><span class="rd">+${r.round}</span><span class="tot">${r.total}</span></li>`).join("")||`<li><span></span><div class="sw"><b>No Scores Yet</b></div></li>`}</ol>
     <div class="rvfoot"><button class="btn sec sm" id="rvBack" type="button">Back To Scoring</button><button class="btn sec sm" id="resetBtn" type="button">Reset Scores</button><button class="btn" id="sumRoll" type="button">Roll Next Letter</button></div>`;
 }
 function rerollCat(i){
@@ -498,16 +503,19 @@ function toggleCard(cid){
   const r=judge(H.rv).find(x=>x.cid===cid);if(!r||r.why==="blank")return;
   const want=!r.good,auto=r.why==="ok",mine={...(H.ov[cid]||{})};
   if(want===auto)delete mine[H.rv];else mine[H.rv]=want?1:-1;
-  setHost({ov:{...H.ov,[cid]:mine}});
-  const c=document.querySelector(`.acard[data-cid="${CSS.escape(cid)}"]`);c&&c.focus();
+  const ad={...((H.adj||{})[cid]||{})};delete ad[H.rv];
+  setHost({ov:{...H.ov,[cid]:mine},adj:{...H.adj,[cid]:ad}});
+  const c=document.querySelector(`.amain[data-cid="${CSS.escape(cid)}"]`);c&&c.focus();
 }
 function onSheet(e){
   const t=e.target.closest("button");if(!t||t.disabled)return;
-  if(t.classList.contains("acard"))return toggleCard(t.dataset.cid);
+  if(t.classList.contains("amain"))return toggleCard(t.dataset.cid);
   if(t.dataset.rr!=null)return rerollCat(+t.dataset.rr);
   if(t.dataset.adj!=null){
-    const cid=t.dataset.adj,d=+t.dataset.d,row=standings().find(r=>r.cid===cid);if(!row||(d<0&&row.round<=0))return;
-    setHost({adj:{...H.adj,[cid]:((H.adj||{})[cid]||0)+d}});
+    if(H.phase!=="review")return;
+    const cid=t.dataset.adj,d=+t.dataset.d,r=judge(H.rv).find(x=>x.cid===cid);if(!r||(d<0&&r.p<=0))return;
+    const ad={...((H.adj||{})[cid]||{})},nv=(ad[H.rv]||0)+d;if(nv)ad[H.rv]=nv;else delete ad[H.rv];
+    setHost({adj:{...H.adj,[cid]:ad}});
     const b=document.querySelector(`.ab[data-adj="${CSS.escape(cid)}"][data-d="${d}"]`);b&&!b.disabled&&b.focus();return;
   }
   if(t.dataset.go!=null){goRv(+t.dataset.go);const d=document.querySelector(`.dot[data-go="${t.dataset.go}"]`);d&&d.focus();return}
@@ -548,7 +556,7 @@ function renderNet(){
 /* ================= PHONE ================= */
 const CID=clientId();
 let pnet=null,me={nm:String(ls.get("scatName")||""),code:""},answers=Array(N).fill(""),ansKey="",pStatus="connecting",sendT=0,acked="",ackOk=true,lastPRv=-1;
-const WHY={ok:"Unique",y:"Allowed By The Host",n:"Ruled Out By The Host",l:"Wrong Letter",d:"Someone Else Had It",b:"Left Blank"};
+const WHY={ok:"Unique",a:"Adjusted By The Host",y:"Allowed By The Host",n:"Ruled Out By The Host",l:"Wrong Letter",d:"Someone Else Had It",b:"Left Blank"};
 function renderJoinForm(code,err){
   document.body.className="";
   app.innerHTML=`<header><div><h1>Scattergories</h1></div>${THEME_BTN}</header><section class="home" style="max-width:520px;margin-top:0"><form class="form" id="jf"><h2>Join The Game</h2>
