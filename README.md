@@ -6,6 +6,7 @@ Room games for the TV. The host opens a game on the TV, and everyone else scans 
 - `ballpark/`: every answer is a number. Phones send in guesses, the TV lines them up low to high with odds, and everyone bets on the closest one without going over. Two free bets a question, seven questions. The house adds guesses when there are fewer than five.
 - `brackets/`: the TV shows the live bracket. Phones vote on each matchup. Also includes bring-your-own picks and an Advisor tiebreak.
 - `four-winds/`: a cooperative word game where every device is a player. Each person writes one-word clues linking pairs of words on their own 2×2 board of tiles, then the group rebuilds each board together, live, dragging and turning tiles on their own screens. The host's device holds the game, so the host keeps the page open; it can be a laptop or phone instead of a TV.
+- `flock-together/`: everyone answers the same question in secret, and every device is a player. The biggest group of matching answers scores a point each, and a tie for biggest scores nothing. A lone different answer takes the Odd Duck, and you can't win while you hold it.
 
 ## How the connection works
 
