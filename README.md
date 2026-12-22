@@ -3,6 +3,7 @@
 Room games for the TV. The host opens a game on the TV, and everyone else scans the QR code (or types the 4-letter code) on their phone. Nobody needs an account or an app.
 
 - `scattergories/`: the TV shows the categories, letter and timer. Each phone gets an answer sheet that locks when time runs out. When time runs out, each phone sends its sheet to the TV, and the host reveals the answers one category at a time. Matching answers, wrong letters and blanks are caught automatically, the host can overrule any call, and scores carry across rounds.
+- `ballpark/`: every answer is a number. Phones send in guesses, the TV lines them up low to high with odds, and everyone bets on the closest one without going over. Two free bets a question, seven questions. The house adds guesses when there are fewer than five.
 - `brackets/`: the TV shows the live bracket. Phones vote on each matchup. Also includes bring-your-own picks and an Advisor tiebreak.
 
 ## How the connection works
@@ -25,6 +26,18 @@ Add an entry to `brackets/library.json`:
 ```
 
 Use 3 to 32 items. `d` (a short detail line) is optional. Items are seeded in the order listed.
+
+## Adding Ballpark questions
+
+Add a line to `ballpark/questions.json`:
+
+```json
+{"id": "g53", "t": "general", "q": "How tall is the Space Needle?", "a": 605, "u": "Feet", "lo": 350, "hi": 900, "n": "Optional fun fact."}
+```
+
+- `t` is `general`, `sports` or `weird`. `id` must be unique, since the TV uses it to avoid repeats.
+- `a` is a whole number. `u` is the unit. Use `"y": 1` for years (no comma) or `"d": 1` for dollars instead of a unit.
+- `lo` and `hi` are the range a person might believe. House guesses come from it, so don't center it on the answer.
 
 ## Deploying
 
