@@ -42,4 +42,4 @@ Add a line to `ballpark/questions.json`:
 
 ## Deploying
 
-GitHub Pages serves the `main` branch root. Pushing to `main` deploys.
+GitHub Pages serves the `main` branch root. Merging a pull request into `main` deploys. `main` doesn't accept direct pushes.
