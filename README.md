@@ -4,6 +4,7 @@ Room games for the TV. The host opens a game on the TV, and everyone else scans 
 
 - `scattergories/`: the TV shows the categories, letter and timer. Each phone gets an answer sheet that locks when time runs out. When time runs out, each phone sends its sheet to the TV, and the host reveals the answers one category at a time. Matching answers, wrong letters and blanks are caught automatically, the host can overrule any call, and scores carry across rounds.
 - `brackets/`: the TV shows the live bracket. Phones vote on each matchup. Also includes bring-your-own picks and an Advisor tiebreak.
+- `four-winds/`: a cooperative word game where every device is a player. Each person writes one-word clues linking pairs of words on their own 2×2 board of tiles, then the group rebuilds each board together, live, dragging and turning tiles on their own screens. The host's device holds the game, so the host keeps the page open; it can be a laptop or phone instead of a TV.
 
 ## How the connection works
 
