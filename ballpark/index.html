@@ -82,18 +82,20 @@ body.tv main{width:100%}
 .slot{display:flex;flex-direction:column;gap:8px;container-type:inline-size}
 .odds{text-align:center;font-weight:700;color:var(--onmut);font-size:clamp(14px,1.9vh,18px)}
 .odds b{color:var(--gold);font-size:1.6em;margin-right:.15em}
-.plate{height:clamp(64px,var(--ph,17vh),230px);flex:none;background:linear-gradient(#0000 calc(50% - 1px),#0002 calc(50% - 1px) calc(50% + 1px),#0000 calc(50% + 1px)),var(--plate);color:var(--pink);display:grid;place-items:center;align-content:center;padding:4px;border-radius:6px 6px 0 6px;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%);text-align:center}
-.plate .num{font-size:min(calc(168cqw/var(--len)),clamp(36px,calc(var(--ph,17vh)*.64),140px))}
-.slot.high .plate{background:linear-gradient(135deg,#0000 calc(50% - 1.5px),var(--onmut) 0) 100% 100%/12px 12px no-repeat,var(--wallD);color:var(--onwall);box-shadow:inset 0 0 0 2px var(--onmut)}
-.slot.high .plate .w{font:800 min(17cqw,26px)/1.12 "Bricolage Grotesque",sans-serif}
-.by{text-align:center;font-weight:700;font-size:clamp(14px,1.9vh,18px);line-height:1.25;min-height:2.5em;overflow-wrap:anywhere}
-.by.house{color:var(--onmut);font-weight:600}
+.plate{height:clamp(64px,var(--ph,17vh),380px);flex:none;background:linear-gradient(#0000 calc(50% - 1px),#0002 calc(50% - 1px) calc(50% + 1px),#0000 calc(50% + 1px)),var(--plate);color:var(--pink);display:grid;place-items:center;align-content:center;padding:4px;border-radius:6px 6px 0 6px;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%);text-align:center}
+.plate .num{font-size:min(calc(168cqw/var(--len)),clamp(36px,calc(var(--ph,17vh)*.64),240px))}
 .chips{display:flex;flex-direction:column;gap:6px;align-items:stretch}
 .chip{display:flex;align-items:center;gap:8px;padding:4px 10px 4px 4px;background:var(--wallD);border-radius:20px;font-weight:700;font-size:clamp(14px,1.9vh,18px)}
 .chip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chip b{flex:none;min-width:30px;height:30px;padding:0 5px;border-radius:15px;display:grid;place-items:center;background:var(--c);color:#10201a;font-size:20px;box-shadow:inset 0 0 0 2px #fff7,0 0 0 1px #0004}
-.tight .chips{flex-direction:row;flex-wrap:wrap;justify-content:center}.tight .chip{padding:0;background:none}.tight .chip span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.tight .by{min-height:0}
-.two .slot{gap:5px}.two .high .by{display:none}.two .chips{gap:3px}.two .chip b{min-width:23px;height:23px;font-size:16px;padding:0 4px}.wallp:has(.two){gap:clamp(8px,1.3vh,16px)}.wallp:has(.two) .ansbox .num{font-size:clamp(36px,6vh,72px)}
+.tight .chips{flex-direction:row;flex-wrap:wrap;justify-content:center}.tight .chip{padding:0;background:none}.tight .chip span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.two .slot{gap:5px}.two .chips{gap:3px}.two .chip b{min-width:23px;height:23px;font-size:16px;padding:0 4px}.wallp:has(.two){gap:clamp(8px,1.3vh,16px)}.wallp:has(.two) .ansbox .num{font-size:clamp(36px,6vh,72px)}
+/* tuned for a table of four: five spots on the board, so everything can be read from the couch */
+.few .odds{font-size:clamp(16px,2.7vh,28px)}
+.few .chip{font-size:clamp(16px,2.7vh,28px);padding:clamp(3px,.5vh,6px) 12px clamp(3px,.5vh,6px) clamp(3px,.5vh,6px);border-radius:30px}
+.few .chip b{min-width:clamp(28px,4.2vh,44px);height:clamp(28px,4.2vh,44px);border-radius:22px;font-size:clamp(18px,3vh,32px)}
+.ready.few .rp{font-size:clamp(18px,3.2vh,34px);padding:clamp(8px,1.3vh,14px) clamp(16px,1.5vw,26px)}
+.few>.pl{font-size:clamp(18px,3vh,32px);padding:clamp(6px,1.3vh,14px) 0}.few>.pl i{width:clamp(14px,2.2vh,22px);height:clamp(14px,2.2vh,22px)}
 .slot.hang .plate{animation:hang .5s cubic-bezier(.3,1.5,.5,1) both;animation-delay:var(--d);transform-origin:50% 0}
 @keyframes hang{0%{transform:perspective(500px) rotateX(-95deg);opacity:0}100%{transform:none;opacity:1}}
 .slots.done .slot{opacity:.42;transition:opacity .4s}
@@ -164,8 +166,8 @@ aside{display:flex;flex-direction:column;gap:clamp(10px,1.6vh,16px)}
 .bank{display:flex;justify-content:space-between;gap:10px;font-weight:700}.bank span{color:var(--onmut)}
 .blist{display:grid;gap:7px}.blist.five .chipb{width:40px;height:40px}.blist.five .stp{gap:4px}.brow{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;background:var(--wallD);padding:7px 10px 7px 12px;border-radius:9px 9px 0 9px}
 .brow.on{box-shadow:inset 0 0 0 3px var(--gold)}
-.brow .v .w{font:800 19px "Bricolage Grotesque",sans-serif}
 .brow .v small{display:block;color:var(--onmut);font-size:14px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.own{justify-self:start;display:inline-block;margin-top:4px;padding:1px 8px;background:var(--gold);color:var(--pink);font:700 14px/1.45 Figtree,sans-serif;border-radius:5px 5px 0 5px}
 .brow .v small b{color:var(--gold)}
 .stp{display:flex;align-items:center;gap:6px}
 .stp .num{font-size:32px;min-width:1.4em;text-align:center}
@@ -176,6 +178,16 @@ aside{display:flex;flex-direction:column;gap:clamp(10px,1.6vh,16px)}
 .pst{list-style:none;margin:0;padding:0}.pst li{display:grid;grid-template-columns:2.6em 1fr auto;padding:8px 0;border-top:1px solid var(--wallL);font-weight:700}.pst li.me{color:var(--gold)}
 .leave{align-self:center}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-height:800px){.few .chips{gap:3px}.few .chip{font-size:16px;padding:2px 10px 2px 2px}.few .chip b{min-width:24px;height:24px;font-size:17px}}
+/* small TV browsers (960 by 540): keep the buttons on screen, and show bets as colored chips only */
+@media(min-width:820px) and (max-height:640px){
+ body.tv header{padding:8px 0}body.tv .sub{display:none}body.tv h1{font-size:30px}body.tv .btn{height:44px;min-height:0;font-size:16px}
+ .tvgrid{padding-bottom:8px}.wallp{padding-block:10px;gap:8px}.qtext.sm{font-size:20px}.slots{min-height:0}.slot{gap:4px}
+ .ready.few .rp{font-size:16px;padding:6px 12px}.clock{font-size:30px}.ansbox .num{font-size:38px}.fact{font-size:15px;line-height:1.3}
+ .chips{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:4px}.chip,.few .chip{padding:0;background:none}.chip span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #grid:not(.playing) .qr{width:min(100%,23vh)}.panel{padding:8px 12px}.players h3{margin-bottom:4px}.few>.pl{font-size:16px;padding:3px 0}
+ .steps{gap:10px 24px}.steps li{font-size:15px}.steps .num{font-size:24px}
+}
 </style>
 </head>
 <body>
@@ -188,10 +200,11 @@ import { host, join, newCode, validCode, clientId, qrSvg, joinUrl, esc, ls } fro
 /* ================= rules ================= */
 const QN=7,GUESS_MS=60000,BET_MS=60000,GRACE=1300,FREE=2,BONUS=3,MINBOARD=5,MAXV=999999999999;
 const TOPICS={general:"General Trivia",sports:"Sports",weird:"Weird Numbers"};
-/* Board spots: 0 is "All Too High" and always pays 6. Spots 1..n are the different guesses, low to high.
-   Odds grow away from the middle: 2, 3, 4, then 5 at most. With an even number the middle pair pays 3. */
-function oddsFor(i,n){if(i===0)return 6;const m=(n+1)/2,d=Math.abs(i-m);return Math.min(5,n%2?2+d:2.5+d)}
-function winner(spots,ans){let w=0;spots.forEach((s,i)=>{if(s.v<=ans)w=i+1});return w}
+/* Board spots 1..n are the different guesses, low to high. Odds grow away from the middle: 2, 3, 4, then 5 at most.
+   With an even number the middle pair pays 3. */
+function oddsFor(i,n){const m=(n+1)/2,d=Math.abs(i-m);return Math.min(5,n%2?2+d:2.5+d)}
+/* Closest wins, over or under. If the answer is exactly halfway between two guesses, both win, so this is a list. */
+function winners(spots,ans){const gap=s=>Math.abs(s.v-ans),best=Math.min(...spots.map(gap));return spots.flatMap((s,i)=>gap(s)===best?[i+1]:[])}
 /* free chips: both on one spot, or one on each of two */
 const freeOn=b=>Object.keys(b).length>1?1:FREE;
 const total=b=>Object.values(b).reduce((a,n)=>a+n,0);
@@ -199,12 +212,12 @@ const cost=b=>{const f=freeOn(b);return Object.values(b).reduce((a,n)=>a+Math.ma
 /* whatever a phone sends, only a legal bet comes out */
 function cleanBet(raw,pts,n){
   const o={};let k=0;
-  if(raw&&typeof raw==="object")for(const key of Object.keys(raw)){const i=+key,v=Math.floor(+raw[key]);if(Number.isInteger(i)&&i>=0&&i<=n&&v>0&&v<=pts+FREE&&k<2){o[i]=v;k++}}
+  if(raw&&typeof raw==="object")for(const key of Object.keys(raw)){const i=+key,v=Math.floor(+raw[key]);if(Number.isInteger(i)&&i>=1&&i<=n&&v>0&&v<=pts+FREE&&k<2){o[i]=v;k++}}
   return cost(o)<=pts?o:{};
 }
-function settle(bet,win,n,wrote){
+function settle(bet,wins,n,wrote){
   const f=freeOn(bet);let won=0,lost=0;
-  for(const k in bet){if(+k===win)won+=bet[k]*oddsFor(win,n);else lost+=Math.max(0,bet[k]-f)}
+  for(const k in bet){if(wins.includes(+k))won+=bet[k]*oddsFor(+k,n);else lost+=Math.max(0,bet[k]-f)}
   const bonus=wrote?BONUS:0;return{won,lost,bonus,d:won-lost+bonus};
 }
 /* House guesses fill a small board. They come from each question's believable range, never from the answer itself. */
@@ -335,7 +348,7 @@ function pickQ(){
 }
 function ask(qi){clearTimeout(advT);setHost({ph:"guess",qi,qid:pickQ(),r:H.r+1,guesses:{},spots:[],bets:{},res:null,endsAt:Date.now()+GUESS_MS,pause:null})}
 function reveal(){
-  const q=qOf(),n=H.spots.length,win=winner(H.spots,q.a),pay={},pts={...H.pts},wrote=win?H.spots[win-1].who:[];
+  const q=qOf(),n=H.spots.length,win=winners(H.spots,q.a),pay={},pts={...H.pts},wrote=win.flatMap(i=>H.spots[i-1].who);
   for(const c of new Set([...players.keys(),...Object.keys(H.pts),...Object.keys(H.bets),...wrote])){const p=settle((H.bets[c]||{}).b||{},win,n,wrote.includes(c));pay[c]=p;pts[c]=Math.max(0,(pts[c]||0)+p.d)}
   const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
   preUntil=calm?0:Date.now()+2000;
@@ -364,13 +377,13 @@ function standings(){
   const rows=[...ids].map(cid=>({cid,nm:nameOf(cid),p:ptsOf(cid)})).sort((a,b)=>b.p-a.p||a.nm.localeCompare(b.nm));
   let rk=0;rows.forEach((r,i)=>{if(!i||r.p!==rows[i-1].p)rk=i+1;r.rk=rk});return rows;
 }
-/* everything phones need. The answer only goes out once it's on the TV. */
+/* everything phones need. The answer only goes out once it's on the TV, and who wrote which guess never does. */
 function stateMsg(){
   const q=H.qid?qOf():null,g={r:H.r,ph:H.ph,qi:H.qi,left:timed()?Math.round(left()):null,pz:H.pause!=null?1:0};
   if(q&&H.ph!=="lobby"&&H.ph!=="final")g.q={q:q.q,u:q.u,y:q.y,d:q.d};
   if(H.ph==="guess")g.in=Object.fromEntries(Object.entries(H.guesses).map(([c,x])=>[c,x.n]));
-  if(["bet","locked","reveal"].includes(H.ph)){g.sp=H.spots.map(s=>({v:s.v,by:s.house?"":s.who.map(nameOf).join(", ")}));g.bt=Object.fromEntries(Object.entries(H.bets).map(([c,x])=>[c,x.n]))}
-  if(H.ph==="reveal"){g.a=q.a;g.win=H.res.win;g.pay=Object.fromEntries(Object.entries(H.res.pay).map(([c,p])=>[c,[p.won,p.lost,p.bonus,p.d]]));g.pre=Math.max(0,preUntil-Date.now())}
+  if(["bet","locked","reveal"].includes(H.ph)){g.sp=H.spots.map(s=>({v:s.v}));g.bt=Object.fromEntries(Object.entries(H.bets).map(([c,x])=>[c,x.n]))}
+  if(H.ph==="reveal"){g.a=q.a;g.pay=Object.fromEntries(Object.entries(H.res.pay).map(([c,p])=>[c,[p.won,p.lost,p.bonus,p.d]]));g.pre=Math.max(0,preUntil-Date.now())}
   g.bd=standings().map(r=>[r.cid,r.nm,r.p,r.rk]);
   return{t:"state",g};
 }
@@ -385,16 +398,19 @@ function renderTV(){
 }
 const inningHTML=()=>`<span class="inn" role="img" aria-label="Question ${H.qi+1} Of ${QN}">${Array.from({length:QN},(_,i)=>`<i class="num ${i<H.qi?"done":i===H.qi?"cur":""}">${i+1}</i>`).join("")}</span>`;
 function topHTML(q){return`<div class="qtop"><span>${TOPICS[q.t]}</span>${inningHTML()}${timed()?`<b class="clock num" id="clock" role="timer">${secs(left())}</b>`:""}</div>`}
+const winList=()=>[].concat(H.res.win||[]); // a room saved before ties existed holds a single number
+function readyHTML(ps){return`<div class="ready${ps.length<6?" few":""}">${ps.map(p=>`<span class="rp${isIn(p.cid)?" in":""}">${isIn(p.cid)?CHECK:""}${esc(p.nm)}</span>`).join("")}</div>`}
 function slotsHTML(q,anim){
-  const n=H.spots.length,cells=n+1,rows=cells>8?2:1,done=H.ph==="reveal"&&!preUntil;
+  const n=H.spots.length,rows=n>8?2:1,done=H.ph==="reveal"&&!preUntil;
+  // bets stay secret until betting closes, and so does anything in the layout that depends on them
+  const bets=H.ph==="bet"?[]:Object.entries(H.bets);
   // a crowded board shows bets as colored chips only; the standings beside it say whose color is whose
-  const tight=rows>1||Array.from({length:cells},(_,i)=>Object.values(H.bets).filter(x=>x.b[i]).length).some(c=>c>4);
-  const chips=i=>Object.entries(H.bets).filter(([,x])=>x.b[i]).sort((a,b)=>b[1].b[i]-a[1].b[i]).map(([c,x])=>`<div class="chip"><b class="num" style="--c:${colorOf(c)}">${x.b[i]}</b><span>${esc(nameOf(c))}</span></div>`).join("");
+  const tight=rows>1||H.spots.some((_,k)=>bets.filter(([,x])=>x.b[k+1]).length>4);
+  const chips=i=>bets.filter(([,x])=>x.b[i]).sort((a,b)=>b[1].b[i]-a[1].b[i]).map(([c,x])=>`<div class="chip"><b class="num" style="--c:${colorOf(c)}">${x.b[i]}</b><span>${esc(nameOf(c))}</span></div>`).join("");
   const odds=i=>`<div class="odds">Pays <b class="num">${oddsFor(i,n)}</b> To 1</div>`;
-  const cls=i=>`slot${anim?" hang":""}${done&&H.res.win===i?" win":""}`;
-  return`<div class="slots${done?" done":""}${tight?" tight":""}${rows>1?" two":""}" style="--cols:${Math.ceil(cells/rows)};--ph:${rows>1?(H.ph==="reveal"?9.5:12):H.ph==="reveal"?17:24}vh">
-    <div class="${cls(0)} high" style="--d:0ms">${odds(0)}<div class="plate"><span class="w">All Too High</span></div><div class="by house">Every Guess Went Over</div><div class="chips">${chips(0)}</div></div>
-    ${H.spots.map((s,k)=>{const t=fmtN(s.v,q);return`<div class="${cls(k+1)}" style="--d:${(k+1)*110}ms">${odds(k+1)}<div class="plate"><span class="num" style="--len:${Math.max(3,t.length)}">${t}</span></div><div class="by${s.house?" house":""}">${s.house?"House Guess":esc(s.who.map(nameOf).join(", "))}</div><div class="chips">${chips(k+1)}</div></div>`}).join("")}</div>`;
+  const cls=i=>`slot${anim?" hang":""}${done&&winList().includes(i)?" win":""}`;
+  return`<div class="slots${done?" done":""}${n<6?" few":""}${tight?" tight":""}${rows>1?" two":""}" style="--cols:${Math.ceil(n/rows)};--ph:${rows>1?(H.ph==="reveal"?9.5:12):H.ph==="reveal"?17:n<6&&H.ph==="bet"?34:24}vh">
+    ${H.spots.map((s,k)=>{const t=fmtN(s.v,q);return`<div class="${cls(k+1)}" style="--d:${k*110}ms">${odds(k+1)}<div class="plate"><span class="num" style="--len:${Math.max(3,t.length)}">${t}</span></div><div class="chips">${chips(k+1)}</div></div>`}).join("")}</div>`;
 }
 function renderWall(){
   const w=$("wall");if(!w)return;const q=H.qid?qOf():null,key=H.r+H.ph,anim=key!==shownKey;shownKey=key;
@@ -404,20 +420,20 @@ function renderWall(){
     const n=on().length;
     w.innerHTML=`<h2 class="qtext sm">How To Play</h2><ol class="steps center" style="max-width:none;display:grid;align-content:center">
       <li><b class="num">1</b><span><b>Guess A Number</b><span>Every answer is a number. Nobody's expected to know it.</span></span></li>
-      <li><b class="num">2</b><span><b>Bet On The Board</b><span>Guesses go up low to high. Back the one that's closest without going over. Long shots pay more.</span></span></li>
-      <li><b class="num">3</b><span><b>Two Free Bets Every Time</b><span>Put both on one guess or split them. Pile on points you've won, but lose those if you're wrong.</span></span></li>
-      <li><b class="num">4</b><span><b>Write The Winner</b><span>If the winning guess is yours, take ${BONUS} extra points. Most points after ${QN} questions wins.</span></span></li></ol>
+      <li><b class="num">2</b><span><b>Bet On The Board</b><span>Guesses go up low to high. Back the one you think is closest, over or under. Bets stay secret until betting closes.</span></span></li>
+      <li><b class="num">3</b><span><b>Two Free Bets Every Time</b><span>Put both on one guess or split them. Pile on points you've won, but lose those if you're wrong. Long shots pay more.</span></span></li>
+      <li><b class="num">4</b><span><b>Write The Winner</b><span>If the closest guess is yours, take ${BONUS} extra points. Most points after ${QN} questions wins.</span></span></li></ol>
       <div class="topics" role="group" aria-label="Topics">${Object.entries(TOPICS).map(([k,v])=>`<button class="top" type="button" data-topic="${k}" aria-pressed="${H.topics.includes(k)}">${CHECK}${v}</button>`).join("")}</div>
       <div class="foot"><span class="say">${n?plural(n,"Player")+" In":"Scan The Code To Join"}</span><button class="btn big" id="mainBtn" type="button" ${n?"":"disabled"}>Start The Game</button></div>`;
   }else if(H.ph==="guess"){
     const ps=[...players.values()].filter(p=>p.on||isIn(p.cid)),got=ps.filter(p=>isIn(p.cid)).length;
     w.innerHTML=`${topHTML(q)}<div class="center"><p class="qtext">${esc(q.q)}</p><span class="unit">${unitLine(q)}</span></div>
-      <div class="ready">${ps.map(p=>`<span class="rp${isIn(p.cid)?" in":""}">${isIn(p.cid)?CHECK:""}${esc(p.nm)}</span>`).join("")}</div>
+      ${readyHTML(ps)}
       <div class="foot"><span class="say">${pz?"Paused":`${got} Of ${ps.length} Guesses In`}</span><button class="btn sec" id="lockBtn" type="button">Close Guessing</button></div>`;
   }else if(H.ph==="bet"||H.ph==="locked"){
-    const l=H.ph==="locked";
-    w.innerHTML=`${topHTML(q)}<p class="qtext sm">${esc(q.q)}</p>${slotsHTML(q,anim&&!l)}
-      <div class="foot"><span class="say">${l?"Bets Are Closed":pz?"Paused":"Bet On The Closest Guess Without Going Over"}</span>${l?`<button class="btn big" id="mainBtn" type="button">Reveal The Answer</button>`:`<button class="btn sec" id="lockBtn" type="button">Close Betting</button>`}</div>`;
+    const l=H.ph==="locked",ps=[...players.values()].filter(p=>p.on||isIn(p.cid)),got=ps.filter(p=>isIn(p.cid)).length;
+    w.innerHTML=`${topHTML(q)}<p class="qtext sm">${esc(q.q)}</p>${slotsHTML(q,anim&&!l)}${l?"":readyHTML(ps)}
+      <div class="foot"><span class="say">${l?"Bets Are Closed":pz?"Paused":`Secret Bets: ${got} Of ${ps.length} In`}</span>${l?`<button class="btn big" id="mainBtn" type="button">Reveal The Answer</button>`:`<button class="btn sec" id="lockBtn" type="button">Close Betting</button>`}</div>`;
   }else if(H.ph==="reveal"){
     const pre=preUntil>0;
     w.innerHTML=`${topHTML(q)}<p class="qtext sm">${esc(q.q)}</p><div class="ansrow"><div class="ansbox cut"><b class="num" id="ansNum">${pre?"…":fmtN(q.a,q)}</b><small>${q.u?esc(q.u):""}</small></div><p class="fact">${pre?"":esc(q.n||"")}</p></div>${slotsHTML(q,false)}
@@ -432,13 +448,14 @@ function renderWall(){
 }
 function unitLine(q){return q.y?"Answer With A Year":q.d?"Answer In Dollars":q.u?"Answer In "+esc(q.u):"Answer With A Number"}
 function revealLine(){
-  const w=H.res.win;if(!w)return"Every Guess Was Too High";
-  const s=H.spots[w-1];return s.house?"The House Had The Closest Guess":esc(s.who.map(nameOf).join(" And "))+(s.who.length>1?" Each Get ":" Gets ")+BONUS+" For The Winning Guess";
+  const w=winList().map(i=>H.spots[i-1]).filter(Boolean),who=w.flatMap(s=>s.who).map(nameOf),tie=w.length>1?"It's A Tie! ":"";
+  return tie+(who.length?esc(who.join(" And "))+(who.length>1?" Each Get ":" Gets ")+BONUS+" For The Closest Guess":"The House Had The Closest Guess");
 }
 function renderPlayers(){
   const el=$("plist");if(!el)return;const pre=H.ph==="reveal"&&preUntil>0,res=H.ph==="reveal"&&!pre?H.res.pay:null,lob=H.ph==="lobby";
   // while the answer is rolling, show scores from before this question
   const rows=standings().map(r=>pre?{...r,p:Math.max(0,r.p-((H.res.pay[r.cid]||{}).d||0))}:r);if(pre)rows.sort((a,b)=>b.p-a.p||a.nm.localeCompare(b.nm));
+  el.classList.toggle("few",rows.length<6);
   $("pHead").textContent=lob?(rows.length?"Players":"Waiting For Players"):"Standings";
   el.innerHTML=rows.map(r=>{const p=players.get(r.cid)||{},d=res&&res[r.cid]?res[r.cid].d:0;
     return`<div class="pl${p.on?"":" off"}"><i style="--c:${colorOf(r.cid)}"></i><span class="nm">${esc(r.nm)}</span>${p.on?"":"<em>Away</em>"}${lob&&!p.on?`<button class="x" type="button" data-x="${esc(r.cid)}" aria-label="Remove ${esc(r.nm)}">×</button>`:""}${d?`<span class="d${d<0?" neg":""}">${d>0?"+":"−"}${Math.abs(d)}</span>`:""}${lob?"":`<b class="p num">${r.p}</b>`}</div>`}).join("")||`<p class="note">Phones show up here as people join.</p>`;
@@ -497,8 +514,8 @@ function lastMsg(){
 const push=()=>{const m=lastMsg();if(m&&pnet)pnet.send(m)};
 function onState(g){
   const q=g.q&&typeof g.q==="object"?{q:String(g.q.q||"").slice(0,240),u:g.q.u?String(g.q.u).slice(0,40):"",y:!!g.q.y,d:!!g.q.d}:null;
-  const nP={r:+g.r||0,ph:String(g.ph||""),qi:+g.qi||0,q,pz:!!g.pz,a:+g.a,win:+g.win||0,
-    sp:Array.isArray(g.sp)?g.sp.slice(0,60).map(s=>({v:+s.v||0,by:String(s.by||"").slice(0,120)})):[],
+  const nP={r:+g.r||0,ph:String(g.ph||""),qi:+g.qi||0,q,pz:!!g.pz,a:+g.a,
+    sp:Array.isArray(g.sp)?g.sp.slice(0,60).map(s=>({v:+s.v||0})):[],
     pay:g.pay&&Array.isArray(g.pay[CID])?g.pay[CID].map(Number):[0,0,0,0],
     bd:Array.isArray(g.bd)?g.bd.slice(0,60).filter(Array.isArray).map(r=>({cid:String(r[0]),nm:String(r[1]).slice(0,14),p:+r[2]||0,rk:+r[3]||1})):[]};
   if(!q&&["guess","bet","locked","reveal"].includes(nP.ph))return;
@@ -529,20 +546,20 @@ function drawPhone(){
     const i=$("gin");if(i){if(draft){i.value=q.y?draft:Number(draft).toLocaleString("en-US");i.classList.toggle("long",draft.length>8);$("gbtn").disabled=P.pz}i.focus({preventScroll:true})}
   }else if(P.ph==="bet"){
     const n=P.sp.length,b=mine.b||{},tot=total(b),spots=Object.keys(b).length,av=pts-cost(b);
-    const row=(i,v,by)=>{const c=b[i]||0,add=k=>canAdd(b,i,k,pts);
-      return`<div class="brow${c?" on":""}"><div class="v">${v}<small><b>Pays ${oddsFor(i,n)} To 1</b>${by?" · "+by:""}</small></div><div class="stp"><button class="chipb" type="button" data-i="${i}" data-k="-1" aria-label="Take One Off" ${c&&!P.pz?"":"disabled"}>−</button><b class="num">${c}</b><button class="chipb" type="button" data-i="${i}" data-k="1" aria-label="Add One" ${add(1)&&!P.pz?"":"disabled"}>+</button>${pts>=5?`<button class="chipb five" type="button" data-i="${i}" data-k="5" aria-label="Add Five" ${add(5)&&!P.pz?"":"disabled"}>+5</button>`:""}</div></div>`};
+    const row=(i,v,own)=>{const c=b[i]||0,add=k=>canAdd(b,i,k,pts);
+      return`<div class="brow${c?" on":""}"><div class="v">${v}<small><b>Pays ${oddsFor(i,n)} To 1</b></small>${own?`<em class="own">Your Guess</em>`:""}</div><div class="stp"><button class="chipb" type="button" data-i="${i}" data-k="-1" aria-label="Take One Off" ${c&&!P.pz?"":"disabled"}>−</button><b class="num">${c}</b><button class="chipb" type="button" data-i="${i}" data-k="1" aria-label="Add One" ${add(1)&&!P.pz?"":"disabled"}>+</button>${pts>=5?`<button class="chipb five" type="button" data-i="${i}" data-k="5" aria-label="Add Five" ${add(5)&&!P.pz?"":"disabled"}>+5</button>`:""}</div></div>`};
     pc.innerHTML=meta(1)+`<h2 class="sm">${esc(q.q)}</h2><div class="bank"><b>${tot<FREE?plural(FREE-tot,"Free Bet")+" Left":spots>1?"Both Free Bets Down":"Free Bets Down"}</b><span>${plural(av,"Point")} To Add</span></div>`
-      +`<div class="blist${pts>=5?" five":""}">`+row(0,`<span class="w">All Too High</span>`,"")+P.sp.map((s,k)=>row(k+1,`<b class="num" style="font-size:${(l=>l>9?20:l>8?22:l>6?27:32)(fmtN(s.v,q).length)}px">${fmtN(s.v,q)}</b>`,s.by?esc(s.by):"House")).join("")+"</div>"
+      +`<div class="blist${pts>=5?" five":""}">`+P.sp.map((s,k)=>row(k+1,`<b class="num" style="font-size:${(l=>l>9?20:l>8?22:l>6?27:32)(fmtN(s.v,q).length)}px">${fmtN(s.v,q)}</b>`,mine.gn&&s.v===mine.g)).join("")+"</div>"
       +(mine.ok?`<button class="btn sec" type="button" data-a="undone">Bets Are In. Change Them</button>`:`<button class="btn" type="button" data-a="done" ${P.pz?"disabled":""}>${tot?"Done Betting":"Sit This One Out"}</button>`);
   }else if(P.ph==="locked"||hold)pc.innerHTML=meta()+`<h2>${hold?"Eyes On The TV…":"Bets Are Closed"}</h2>${betLine()}`;
   else if(P.ph==="reveal"){
-    const[won,lost,bonus,d]=P.pay,bits=[won?`Your bet won ${won}.`:"",bonus?`${bonus} more for writing the winning guess.`:"",lost?`You lost ${lost} on ${won?"your other bet":"your bet"}.`:""].filter(Boolean).join(" ");
+    const[won,lost,bonus,d]=P.pay,bits=[won?`Your bet won ${won}.`:"",bonus?`${bonus} more for writing the closest guess.`:"",lost?`You lost ${lost} on ${won?"your other bet":"your bet"}.`:""].filter(Boolean).join(" ");
     pc.innerHTML=meta()+`<h2 class="sm">${esc(q.q)}</h2><div class="locked"><span>The Answer</span><b class="num">${fmtN(P.a,q)}</b><span>${esc(q.u||"")}</span></div><div class="res${d>0?" up":""}"><b class="num">${d>0?"+"+d:d<0?"−"+(-d):"0"}</b><p>${bits||"Nothing gained, nothing lost."}</p></div>`;
   }else if(P.ph==="final"){
     const r=myRow();pc.innerHTML=`<h2>${r&&r.rk===1&&r.p?(P.bd.filter(x=>x.rk===1).length>1?"You Tied For First!":"You Won!"):r?`You Finished ${ordinal(r.rk)}`:"Game Over"}</h2><ol class="pst">${P.bd.map(x=>`<li class="${x.cid===CID?"me":""}"><span>${ordinal(x.rk)}</span><span>${esc(x.nm)}</span><span>${x.p}</span></li>`).join("")}</ol>`;
   }
 }
-function betLine(){const b=mine.b||{},k=Object.keys(b);return`<p style="margin:0">${k.length?"You bet "+k.map(i=>`<b>${b[i]}</b> on <b>${+i?fmtN((P.sp[i-1]||{}).v,P.q):"All Too High"}</b>`).join(" and ")+".":"You sat this one out."}</p>`}
+function betLine(){const b=mine.b||{},k=Object.keys(b);return`<p style="margin:0">${k.length?"You bet "+k.map(i=>`<b>${b[i]}</b> on <b>${fmtN((P.sp[i-1]||{}).v,P.q)}</b>`).join(" and ")+".":"You sat this one out."}</p>`}
 function canAdd(b,i,k,pts){const n={...b,[i]:(b[i]||0)+k};return Object.keys(n).length<=2&&cost(n)<=pts}
 function sendGuess(){if(!P||P.ph!=="guess"||!draft||P.pz)return;mine={...mine,g:+draft,gn:Date.now(),ed:0};saveMine();push();drawPhone()}
 function setBet(b,ok){mine={...mine,b,ok,bn:Math.max(Date.now(),(mine.bn||0)+1)};saveMine();push();drawPhone()}
@@ -578,7 +595,7 @@ function renderHome(){
     <p class="lede">Every answer is a number nobody knows. Take a guess, then bet on whose guess is closest.</p>
     <div class="choices"><button class="choice cut" type="button" id="hostBtn"><b>Host On This Screen</b><span>Put this on the TV. Friends scan the code to play. No accounts needed.</span></button>
     <button class="choice cut" type="button" id="joinBtn"><b>Join A Game</b><span>Type the four-letter code from the TV.</span></button></div>
-    <p class="note">Best with 3 or more. Works on any Wi-Fi or cellular.</p></section>`;
+    <p class="note">Made for 4 players. More can join. Works on any Wi-Fi or cellular.</p></section>`;
   $("hostBtn").onclick=()=>startHost(true);$("joinBtn").onclick=()=>renderJoinForm("");
 }
 const jq=new URLSearchParams(location.search).get("join");
