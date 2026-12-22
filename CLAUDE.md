@@ -9,7 +9,8 @@ Never commit to `main`. It only accepts pull requests, and GitHub Pages publishe
 1. Start from the latest `main`: `git fetch origin && git switch -c <name> origin/main`
 2. Name the branch after the game and nothing else, like `ballpark` or `four-winds`. No `add-` or other prefix. If a branch with that name already exists, check whether it's still in use before reusing it.
 3. Build and test on the branch, then open a pull request into `main` that says what changed and what was tested.
-4. Leave the merge to a person, unless they ask you to do it.
+4. Start the title of every pull request Claude creates with the name of the game being modified, like `Ballpark: Updates to scoring`. If the change isn't related to a game, start with the name of the file being modified, like `CLAUDE.md: Add a rule for pull request titles`.
+5. Leave the merge to a person, unless they ask you to do it.
 
 Changes to an existing game work the same way.
 
