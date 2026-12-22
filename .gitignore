@@ -1,0 +1,28 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*~
+
+# Claude Code settings that belong to one person
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Secrets. This repo is public, so nothing private should ever be committed.
+.env
+.env.*
+*.pem
+*.key
+
+# Local testing
+node_modules/
+test-results/
+playwright-report/
+*.log
+.cache/
+tmp/
