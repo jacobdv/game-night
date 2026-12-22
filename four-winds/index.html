@@ -46,14 +46,15 @@ input{min-height:44px;border-radius:12px;border:2px solid transparent;padding:0 
 .rot{background:#eef1ff;color:var(--cink)}
 .back{background:var(--cink);color:#fff}
 [data-drag]{touch-action:none;cursor:grab}
-.ghost{transform:scale(1.06) rotate(-3deg);box-shadow:0 14px 30px rgba(0,0,0,.35)!important;opacity:.95}
-.slot.over{border-color:var(--s);background:rgba(255,201,60,.22)}
+.dragging{transform:scale(1.06) rotate(-3deg);box-shadow:0 14px 30px rgba(0,0,0,.35)!important;opacity:.95}
+.slot.over::before{border-color:var(--s);background:rgba(255,201,60,.22)}
 .slot.over .card{box-shadow:inset 0 0 0 4px var(--s)}
-.tray.over{box-shadow:inset 0 0 0 3px var(--s)}
+
 .bw{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;width:100%;max-width:520px;margin:0 auto}
 .board{position:relative;grid-column:2;grid-row:2;padding:clamp(6px,2vw,12px);border-radius:20px;background:var(--bg2);border:6px solid;border-color:var(--n) var(--e) var(--s) var(--w);container-type:inline-size;--g:3cqw;--rr:11cqw}
 .grid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:var(--g)}
-.cell{--c:calc(var(--rr) + var(--g));--o:calc(var(--g) / 2);-webkit-mask:var(--m);mask:var(--m)}
+.cell{--c:calc(var(--rr) + var(--g));--o:calc(var(--g) / 2);position:relative}
+.cell .card{-webkit-mask:var(--m);mask:var(--m)}
 .cell>*{width:100%;height:100%}
 .q0{--m:radial-gradient(circle at calc(100% + var(--o)) calc(100% + var(--o)),transparent var(--c),#000 calc(var(--c) + .5px))}
 .q1{--m:radial-gradient(circle at calc(0px - var(--o)) calc(100% + var(--o)),transparent var(--c),#000 calc(var(--c) + .5px))}
@@ -72,15 +73,36 @@ input{min-height:44px;border-radius:12px;border:2px solid transparent;padding:0 
 
 .toggle{display:flex;align-items:center;gap:10px;font-weight:700;cursor:pointer;margin-bottom:12px}
 .toggle input{width:22px;height:22px;min-height:0;accent-color:var(--s)}
-.slot{aspect-ratio:1;border-radius:14px;border:3px dashed rgba(255,255,255,.35);position:relative;display:grid;place-items:center;color:var(--soft);font-size:13px;font-weight:700;text-align:center;padding:4px}
-.slot>.card{position:absolute;inset:-3px}
-.slot.drop{border-color:#fff;background:rgba(255,255,255,.1);cursor:pointer}
+.slot::before{content:"";position:absolute;inset:0;border-radius:14px;border:3px dashed rgba(255,255,255,.35);-webkit-mask:var(--m);mask:var(--m);pointer-events:none}
+.slot{aspect-ratio:1;border-radius:14px;position:relative;display:grid;place-items:center;color:var(--soft);font-size:13px;font-weight:700;text-align:center;padding:4px}
+.slot>.card{position:absolute;inset:0}
+.slot.drop{cursor:pointer}
+.slot.drop::before{border-color:#fff;background:rgba(255,255,255,.1)}
 .slot.locked .card{box-shadow:inset 0 0 0 4px var(--ok)}
 .slot.near .card{box-shadow:inset 0 0 0 4px var(--s)}
 .slot.right .card{box-shadow:inset 0 0 0 4px var(--ok)}
 .slot.wrong .card{box-shadow:inset 0 0 0 4px var(--bad)}
 .tray{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;min-height:120px;padding:12px;border-radius:18px;background:rgba(0,0,0,.14);margin-top:16px}
-.tray .tcard{width:clamp(92px,22vw,124px)}
+.table{position:relative}
+.band{position:relative;margin-top:16px;border-radius:18px;background:rgba(0,0,0,.14);min-height:120px}
+.table.drop .band{box-shadow:inset 0 0 0 3px rgba(255,255,255,.45)}
+.loose{position:absolute;left:0;top:0;width:var(--tile,110px);z-index:3}
+.loose>.card{width:100%}
+.mark{position:absolute;width:24px;height:24px;min-height:0;padding:0;border-radius:50%;background:#eef1ff;box-shadow:inset 0 0 0 2px #b9c0dc;z-index:2}
+.mark.m-g{background:var(--ok);box-shadow:inset 0 0 0 2px #138a72}
+.mark.m-y{background:var(--s);box-shadow:inset 0 0 0 2px #c79300}
+.mk0{top:4%;left:4%}.mk1{top:4%;right:4%}.mk2{bottom:4%;right:4%}.mk3{bottom:4%;left:4%}
+.card.mk-g{outline:3px dashed var(--ok);outline-offset:-9px}
+.card.mk-y{outline:3px dashed var(--s);outline-offset:-9px}
+.hist{display:grid;gap:10px}
+.hrow{background:rgba(0,0,0,.16);border-radius:14px;padding:10px;display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:center}
+.hrow p{margin:0 0 8px;font-size:14px}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:128px}
+.mini .card{border-radius:7px;box-shadow:none}
+.mini .w{font-size:clamp(5px,10.5cqw,9px)}
+.mini .card.hg{box-shadow:inset 0 0 0 3px var(--ok)}
+.mini .card.hy{box-shadow:inset 0 0 0 3px var(--s)}
+.mini .me{aspect-ratio:1;border:2px dashed rgba(255,255,255,.3);border-radius:7px}
 .tcard{cursor:pointer;transition:transform .15s}
 .tcard.sel{transform:translateY(-6px);box-shadow:0 0 0 4px #fff,0 8px 0 rgba(0,0,0,.2)}
 .slot .tcard.sel{transform:scale(.96)}
@@ -168,7 +190,7 @@ header.top .chip{min-height:46px}
 <script type="module">
 import { host, join, newCode, validCode, clientId, qrSvg, joinUrl, ls } from "../shared/net.js";
 
-const WORDS=("APPLE ANCHOR ARROW BAKERY BALLOON BAMBOO BANANA BARN BEACH BEARD BELL BICYCLE BLANKET BONE BOOK BOTTLE BRIDGE BRUSH BUBBLE BUCKET BUTTER CACTUS CAKE CAMERA CANDLE CANYON CAPE CARPET CASTLE CAVE CHAIN CHALK CHEESE CHERRY CHESS CHIMNEY CIRCUS CLOCK CLOUD COAT COCONUT COFFEE COIN COMET COMPASS COOKIE CORAL CORN COTTON COWBOY CRAB CRAYON CROWN CRYSTAL CURTAIN DAISY DANCE DESERT DIAMOND DICE DINOSAUR DOCTOR DOLPHIN DOOR DRAGON DREAM DRUM DUCK EAGLE ENGINE ENVELOPE FAIRY FARM FEATHER FENCE FIRE FISH FLAG FLUTE FOG FOREST FORK FOUNTAIN FROG FROST GARDEN GHOST GIANT GLASS GLOVE GOLD GRAPE GUITAR HAMMER HARBOR HAT HELMET HIVE HONEY HOOK HORSE ICE IGLOO INK ISLAND JACKET JAM JELLY JUNGLE KETTLE KEY KING KITE KNIGHT KNOT LADDER LAKE LAMP LASER LEAF LEMON LIBRARY LIGHTNING LION LOCK MAGNET MAP MARBLE MASK MEDAL MERMAID MILK MIRROR MONKEY MOON MOUNTAIN MOUSE MUD MUSEUM NEEDLE NEST NET NOODLE NURSE OCEAN OCTOPUS OLIVE ORANGE OWL PAINT PALACE PANDA PAPER PARACHUTE PARROT PASTA PEACH PEARL PENCIL PENGUIN PEPPER PIANO PICNIC PILLOW PILOT PINE PIRATE PIZZA PLANET POCKET POPCORN POTATO PUMPKIN PUPPET PUZZLE PYRAMID QUEEN RABBIT RACE RADIO RAIN RAINBOW RIBBON RING RIVER ROBOT ROCKET ROPE ROSE SAIL SALT SAND SCARF SCHOOL SCISSORS SEED SHADOW SHARK SHELL SHIP SHOE SILVER SKATE SKY SLED SMOKE SNAIL SNOW SOAP SOCK SOUP SPIDER SPOON SPRING STAR STEAM STONE STORM SUGAR SUN SWAN SWORD TABLE TEA TEMPLE TENT THUNDER TIGER TOAST TOOTH TORCH TOWER TRAIN TREASURE TREE TRUMPET TULIP TUNNEL TURTLE UMBRELLA VAMPIRE VIOLIN VOLCANO WAGON WALL WATCH WAVE WHALE WHEEL WHISTLE WIND WINDOW WING WINTER WIZARD WOLF WOOL YARN ZEBRA ZIPPER").split(" ");
+const WORDS=("APPLE ANCHOR ARROW BAKERY BALLOON BAMBOO BANANA BARN BEACH BEARD BELL BICYCLE BLANKET BONE BOOK BOTTLE BRIDGE BRUSH BUBBLE BUCKET BUTTER CACTUS CAKE CAMERA CANDLE CANYON CAPE CARPET CASTLE CAVE CHAIN CHALK CHEESE CHERRY CHESS CHIMNEY CIRCUS CLOCK CLOUD COAT COCONUT COFFEE COIN COMET COMPASS COOKIE CORAL CORN COTTON COWBOY CRAB CRAYON CROWN CRYSTAL CURTAIN DAISY DANCE DESERT DIAMOND DICE DINOSAUR DOCTOR DOLPHIN DOOR DRAGON DREAM DRUM DUCK EAGLE ENGINE ENVELOPE FAIRY FARM FEATHER FENCE FIRE FISH FLAG FLUTE FOG FOREST FORK FOUNTAIN FROG FROST GARDEN GHOST GIANT GLASS GLOVE GOLD GRAPE GUITAR HAMMER HARBOR HAT HELMET HIVE HONEY HOOK HORSE ICE IGLOO INK ISLAND JACKET JAM JELLY JUNGLE KETTLE KEY KING KITE KNIGHT KNOT LADDER LAKE LAMP LASER LEAF LEMON LIBRARY LIGHTNING LION LOCK MAGNET MAP MARBLE MASK MEDAL MERMAID MILK MIRROR MONKEY MOON MOUNTAIN MOUSE MUD MUSEUM NEEDLE NEST NET NOODLE NURSE OCEAN OCTOPUS OLIVE ORANGE OWL PAINT PALACE PANDA PAPER PARACHUTE PARROT PASTA PEACH PEARL PENCIL PENGUIN PEPPER PIANO PICNIC PILLOW PILOT PINE PIRATE PIZZA PLANET POCKET POPCORN POTATO PUMPKIN PUPPET PUZZLE PYRAMID QUEEN RABBIT RACE RADIO RAIN RAINBOW RIBBON RING RIVER ROBOT ROCKET ROPE ROSE SAIL SALT SAND SCARF SCHOOL SCISSORS SEED SHADOW SHARK SHELL SHIP SHOE SILVER SKATE SKY SLED SMOKE SNAIL SNOW SOAP SOCK SOUP SPIDER SPOON SPRING STAR STEAM STONE STORM SUGAR SUN SWAN SWORD TABLE TEA TEMPLE TENT THUNDER TIGER TOAST TOOTH TORCH TOWER TRAIN TREASURE TREE TRUMPET TULIP TUNNEL TURTLE UMBRELLA VAMPIRE VIOLIN VOLCANO WAGON WALL WATCH WAVE WHALE WHEEL WHISTLE WIND WINDOW WING WINTER WIZARD WOLF WOOL YARN ZEBRA ZIPPER BAT BANK BARK BASS BOW BOX CRANE DATE FAN FILE FLY GLASSES JUMPER LIGHT MATCH MOLE NAIL ORGAN PALM PAN PEN PITCH PLANT POOL PUNCH ROCK RULER SCALE SEAL SHEET SINK STAMP STICK SUIT TIE TIRE TRUNK WELL YARD BALL BAND BAR BASE BEAM BELT BILL BLOCK BOARD BOLT BOOT BOWL BRANCH BUCK BUG CABINET CAP CARD CASE CAST CELL CHARGE CHECK CHEST CHIP CLUB COACH CODE COLD COUNT COURT COVER CRASH CRAFT CROSS CROW CRUSH CUP CURRENT DECK DIP DISH DOCK DRAFT DRILL DROP DUST EAR EYE FACE FAIR FALL FIELD FIGURE FINE FIRM FLAT FLEECE FLOAT FLOOR FOOT FORM FRAME GAME GLOBE GRAVE GROUND GUM HAND HEAD HEART HIDE HOOD HORN IRON JACK JET JOINT KID KIND LAP LEAD LEAVES LETTER LEVEL LIMB LINE LINK LIST LOG LOOP MAIL MARK MASS MINE MINT MOUNT NOTE NUT OPERA ORDER PACK PAGE PART PASS PATCH PIG PILE PIN PIPE PITCHER PLATE PLAY POINT POLE POP POST POUND PRESS PRINT PUPIL QUARTER RACKET RAIL RANGE RAY RECORD REST RIDE ROLL ROOT ROUND ROW RUN RUSH SAFE SAW SCREEN SEASON SET SHED SHIFT SHOT SIGN SKIP SLIP SLUG SNAP SOLE SPACE SPADE SPELL SPINE SPOT SQUASH STAGE STALK STAND STATE STEER STEP STOCK STORY STRIKE STRING STROKE STUFF SWALLOW SWITCH TABLET TACK TAP TANK TEAR TICK TIP TOP TRACK TRIP TUBE TURKEY TWIST VOLUME WAX WORM BLUE CANDY CAPITAL CHAIR CLIP COMB CORNER CRACK DRESS FLASH GRILL HATCH JAR LOAF OVEN PARK PICKLE RAFT SLIDE SPRAY STEM SWING TAIL TRAP WHIP").split(" ");
 const WIND=["North","East","South","West"];
 const WCOL=["var(--n)","var(--e)","var(--s)","var(--w)"];
 const USED=[[0,3],[0,1],[1,2],[2,3]]; // outward sides per slot: 0 TL,1 TR,2 BR,3 BL
@@ -187,7 +209,7 @@ const CID=clientId(),meKey=CID;
 let role=null,H=null,net=null,pnet=null,netSt="",on=new Set();
 let code=null,game=null,players={},guesses={},cur=null,myBoard=null;
 let myName=String(ls.get("fwName")||""),homeCode="",homeErr="",view="home",closeArm=false;
-let revealArm=false,pending=[],seqC=Date.now(),lastV=-1,wl=null,lastSig="",lastHTML="",prevG=null,viewRot=0,sel=null,writeKey="",drafts={},resendAt=0;
+let histOpen=false,flipFrom=null,revealArm=false,pending=[],seqC=Date.now(),lastV=-1,wl=null,lastSig="",lastHTML="",prevG=null,viewRot=0,sel=null,writeKey="",drafts={},resendAt=0;
 const isHost=()=>role==="host";
 const ICON={
   cw:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M19.8 3.8v4.6h-4.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
@@ -282,20 +304,41 @@ function publicState(){
     cur:g&&b?{a,cards:b.cards,clues:b.clues,g,sol:g.status!=="playing"?b.rots:null}:null,
     res:H.order.map(k=>{const x=H.guesses[k];return x&&x.status!=="playing"?[k,x.points,x.status,x.attempt]:null}).filter(Boolean)};
 }
+const okPos=v=>Number.isFinite(+v)&&+v>-3&&+v<5;
 function opTo(g,op){
+  if(!g.pos)g.pos=[null,null,null,null,null];
+  if(!g.mark)g.mark=["","","","",""];
+  if(op.k==="restore"){
+    const s=g.hist&&g.hist[+op.n];if(!s)return false;
+    const ns=s.slots.slice();
+    for(let j=0;j<4;j++)if(g.locked[j])ns[j]=g.slots[j];
+    for(let j=0;j<4;j++)if(!g.locked[j]&&ns[j]>=0&&ns.some((v,q)=>q!==j&&g.locked[q]&&v===ns[j]))ns[j]=-1;
+    g.slots=ns;
+    for(let t=0;t<5;t++){const at=ns.indexOf(t);if(!(at>=0&&g.locked[at]))g.rots[t]=s.rots[t]}
+    g.pos=[null,null,null,null,null];
+    return true;
+  }
   const c=+op.c,i=+op.i;
   if(!(c>=0&&c<5&&Number.isInteger(c)))return false;
   const f=g.slots.indexOf(c);
+  if(f>=0&&g.locked[f])return false;
   if(op.k==="place"){
     if(!(i>=0&&i<4&&Number.isInteger(i))||g.locked[i]||f===i)return false;
-    if(f>=0&&g.locked[f])return false;
-    const here=g.slots[i];if(f>=0)g.slots[f]=here;g.slots[i]=c;return true;
+    const here=g.slots[i];
+    if(f>=0)g.slots[f]=here;else if(here>=0)g.pos[here]=g.pos[c];
+    g.slots[i]=c;g.pos[c]=null;return true;
   }
-  if(op.k==="back"){if(f<0||g.locked[f])return false;g.slots[f]=-1;return true}
-  if(op.k==="rot"){if(f>=0&&g.locked[f])return false;g.rots[c]=(g.rots[c]+1)%4;return true}
+  if(op.k==="back"){if(f<0&&!g.pos[c])return false;if(f>=0)g.slots[f]=-1;g.pos[c]=null;return true}
+  if(op.k==="move"){
+    if(!okPos(op.x)||!okPos(op.y))return false;
+    if(f>=0)g.slots[f]=-1;
+    g.pos[c]={x:Math.round(+op.x*1000)/1000,y:Math.round(+op.y*1000)/1000};return true;
+  }
+  if(op.k==="rot"){g.rots[c]=(g.rots[c]+1)%4;return true}
+  if(op.k==="mark"){g.mark[c]=["g","y"].includes(op.v)?op.v:"";return true}
   return false;
 }
-const MOVES=new Set(["place","back","rot"]);
+const MOVES=new Set(["place","back","rot","move","mark","restore"]);
 const tryPts=t=>t===1?6:t===2?2:1;
 function applyOp(who,op){
   if(!op||H.phase!=="guessing")return false;
@@ -306,6 +349,7 @@ function applyOp(who,op){
     if(who!==a||!g.chk)return false;
     const lv=+op.lv===2?2:1;if(lv<=(g.hint||0))return false;
     g.hint=lv;
+    if(g.hist&&g.hist.length)g.hist[g.hist.length-1].hint=lv;
     if(lv===2)g.locked=g.locked.map((l,i)=>l||(g.fb[i]==="g"&&g.slots[i]===g.chk.slots[i]&&g.rots[i]===g.chk.rots[i]));
     return true;
   }
@@ -320,6 +364,7 @@ function applyOp(who,op){
     g.fb=g.slots.map((c,i)=>ok[i]?"g":c>=0&&c<4?"y":"");
     g.chk={slots:g.slots.slice(),rots:g.rots.slice()};
     g.cnt={g:n,y:g.fb.filter(x=>x==="y").length};
+    g.hist=(g.hist||[]).concat([{slots:g.slots.slice(),rots:g.rots.slice(),fb:g.fb.slice(),cnt:{g:g.cnt.g,y:g.cnt.y},hint:0}]).slice(-40);
     g.attempt++;
     return true;
   }
@@ -330,7 +375,7 @@ function startGuessing(){hostDo(()=>{
   const ps=participants(),ready=ps.filter(k=>{const b=H.boards[k];return b&&b.rd===H.round&&b.ready});
   if(ps.length<2||ready.length<ps.length)return false;
   H.order=shuffle(ready);H.guesses={};
-  H.order.forEach(k=>H.guesses[k]={slots:[-1,-1,-1,-1],rots:[0,1,2,3,4].map(()=>rnd(4)),order:shuffle([0,1,2,3,4]),attempt:1,locked:[false,false,false,false],status:"playing",points:0,right:0});
+  H.order.forEach(k=>H.guesses[k]={slots:[-1,-1,-1,-1],rots:[0,1,2,3,4].map(()=>rnd(4)),order:shuffle([0,1,2,3,4]),attempt:1,locked:[false,false,false,false],status:"playing",points:0,right:0,pos:[null,null,null,null,null],mark:["","","","",""],hist:[]});
   H.turn=0;H.phase="guessing";
 })}
 function closeRoom(){
@@ -405,6 +450,9 @@ function applyView(g){
       g:{slots:[0,1,2,3].map(i=>{const v=+(q.slots||[])[i];return v>=0&&v<5?v:-1}),rots:[0,1,2,3,4].map(i=>r4((q.rots||[])[i])),order:Array.isArray(q.order)&&q.order.length===5?q.order.map(v=>+v):[0,1,2,3,4],
         attempt:Math.max(1,Math.min(99,+q.attempt|0)),locked:[0,1,2,3].map(i=>!!(q.locked||[])[i]),status:["playing","won","lost","revealed"].includes(q.status)?q.status:"playing",points:+q.points||0,right:+q.right||0,
         hint:[0,1,2].includes(+q.hint)?+q.hint:0,cnt:{g:Math.max(0,Math.min(4,+(q.cnt&&q.cnt.g)||0)),y:Math.max(0,Math.min(4,+(q.cnt&&q.cnt.y)||0))},
+        pos:[0,1,2,3,4].map(i=>{const v=(q.pos||[])[i];return v&&okPos(v.x)&&okPos(v.y)?{x:+v.x,y:+v.y}:null}),
+        mark:[0,1,2,3,4].map(i=>["g","y"].includes((q.mark||[])[i])?q.mark[i]:""),
+        hist:(Array.isArray(q.hist)?q.hist:[]).slice(-40).map(x=>({slots:[0,1,2,3].map(i=>{const v=+((x&&x.slots)||[])[i];return v>=0&&v<5?v:-1}),rots:[0,1,2,3,4].map(i=>r4(((x&&x.rots)||[])[i])),fb:[0,1,2,3].map(i=>["g","y"].includes(((x&&x.fb)||[])[i])?x.fb[i]:""),cnt:{g:+(x&&x.cnt&&x.cnt.g)||0,y:+(x&&x.cnt&&x.cnt.y)||0},hint:[0,1,2].includes(+(x&&x.hint))?+x.hint:0})),
         fb:[0,1,2,3].map(i=>["g","y"].includes((q.fb||[])[i])?q.fb[i]:""),chk:q.chk&&Array.isArray(q.chk.slots)&&Array.isArray(q.chk.rots)?{slots:[0,1,2,3].map(i=>+q.chk.slots[i]),rots:[0,1,2,3,4].map(i=>r4(q.chk.rots[i]))}:null},
       sol:Array.isArray(c.sol)?c.sol.map(r4):null};
     if(!isHost()){
@@ -430,6 +478,32 @@ function applyView(g){
 }
 
 /* ================= render ================= */
+const reduced=()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch{return false}};
+// place loose tiles: ones that have been moved sit where they were put (measured from the board, so it matches on every screen); the rest line up below
+function layoutTable(){
+  const t=$("#tbl");if(!t)return;
+  const cell=t.querySelector(".cell"),grid=t.querySelector(".board .grid"),band=$("#band");
+  if(!cell||!grid||!band)return;
+  const tile=cell.getBoundingClientRect().width;t.style.setProperty("--tile",tile+"px");
+  const tr=t.getBoundingClientRect(),br=grid.getBoundingClientRect(),W=tr.width,gap=12;
+  const ox=br.left-tr.left,oy=br.top-tr.top,bw=br.width,bandTop=band.offsetTop;
+  const loose=[...t.querySelectorAll(".loose")],free=loose.filter(el=>el.dataset.px===""),placed=loose.filter(el=>el.dataset.px!=="");
+  let bottom=0;
+  placed.forEach(el=>{
+    let cx=ox+(+el.dataset.px)*bw,cy=oy+(+el.dataset.py)*bw;
+    cx=Math.min(Math.max(cx,tile/2),W-tile/2);cy=Math.max(cy,tile/2);
+    el.style.left=(cx-tile/2)+"px";el.style.top=(cy-tile/2)+"px";bottom=Math.max(bottom,cy+tile/2);
+  });
+  const cols=Math.max(1,Math.floor((W-gap)/(tile+gap))),rows=Math.max(1,Math.ceil(free.length/cols));
+  band.style.height=Math.max(rows*(tile+gap)+gap,bottom-bandTop+gap,tile+2*gap)+"px";
+  free.forEach((el,n)=>{
+    const r=Math.floor(n/cols),inRow=Math.min(cols,free.length-r*cols),col=n%cols,rowW=inRow*tile+(inRow-1)*gap;
+    el.style.left=((W-rowW)/2+col*(tile+gap))+"px";el.style.top=(bandTop+gap+r*(tile+gap))+"px";
+  });
+}
+addEventListener("resize",()=>{if(game&&game.phase==="guessing")layoutTable()});
+function boardPoint(cx,cy){const grid=$("#tbl .board .grid");if(!grid)return null;const br=grid.getBoundingClientRect();return {x:(cx-br.left)/br.width,y:(cy-br.top)/br.width,inBoard:cx>=br.left&&cx<=br.right&&cy>=br.top&&cy<=br.bottom}}
+function nearestSlot(cx,cy){let best=null,bd=1e9;document.querySelectorAll('#tbl .slot[data-act="slot"]').forEach(s=>{const r=s.getBoundingClientRect(),d=Math.hypot(r.left+r.width/2-cx,r.top+r.height/2-cy);if(d<bd){bd=d;best=+s.dataset.i}});return best}
 function spin(el,from){
   if(!el||!el.animate)return;
   try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return}catch{}
@@ -473,14 +547,25 @@ function renderMain(){
   if(game.phase==="setup")return renderSetup(m);
   writeKey="";
   const html=game.phase==="guessing"?guessHTML():overHTML();
-  if(html!==lastHTML){m.innerHTML=html;lastHTML=html}
-  if(game.phase==="guessing"){
-    const k=game.order[game.turn],id=gid(k),g=guesses[id];
-    if(g&&prevG&&prevG.id===id&&g.status==="playing")g.rots.forEach((r,c)=>{
-      const was=prevG.rots[c];if(r===was||prevG.slots.indexOf(c)!==g.slots.indexOf(c))return;
-      spin(m.querySelector(`[data-k="${c}"]`),(r-was+4)%4===1?-90:90)});
-    prevG=g?{id,rots:g.rots.slice(),slots:g.slots.slice()}:null;
-  }else prevG=null;
+  if(game.phase!=="guessing"){if(html!==lastHTML){m.innerHTML=html;lastHTML=html}prevG=null;return}
+  const k=game.order[game.turn],id=gid(k),g=guesses[id];
+  if(html===lastHTML){layoutTable();return}
+  const before={};
+  if(prevG&&prevG.id===id)m.querySelectorAll("[data-k]").forEach(el=>{before[el.dataset.k]=el.getBoundingClientRect()});
+  m.innerHTML=html;lastHTML=html;layoutTable();
+  if(g&&prevG&&prevG.id===id&&g.status==="playing"&&!reduced())m.querySelectorAll("[data-k]").forEach(el=>{
+    const c=+el.dataset.k;let from=before[c];
+    if(flipFrom&&flipFrom.c===c)from=flipFrom.rect;
+    const rot=prevG.rots[c]!==g.rots[c]?((g.rots[c]-prevG.rots[c]+4)%4===1?-90:90):0;
+    const now=el.getBoundingClientRect();
+    const dx=from?(from.left+from.width/2)-(now.left+now.width/2):0,dy=from?(from.top+from.height/2)-(now.top+now.height/2):0;
+    const sc=from&&now.width?from.width/now.width:1;
+    if(Math.abs(dx)<1&&Math.abs(dy)<1&&Math.abs(sc-1)<.02&&!rot)return;
+    const moved=Math.abs(dx)>=1||Math.abs(dy)>=1;
+    el.animate([{transform:`translate(${dx}px,${dy}px) scale(${sc}) rotate(${rot}deg)`},{transform:"none"}],{duration:moved?520:750,easing:"cubic-bezier(.3,.7,.2,1)"});
+  });
+  flipFrom=null;
+  prevG=g?{id,rots:g.rots.slice(),slots:g.slots.slice()}:null;
 }
 
 function sampleBoard(){
@@ -551,6 +636,9 @@ function guessHTML(){
   const author=k===meKey,done=g.status!=="playing",act=!author&&!done;
   const inSlots=new Set(g.slots.filter(c=>c>=0));
   const pick=c=>sel&&sel.card===c;
+  const mk=c=>!done&&g.mark&&g.mark[c]?" mk-"+g.mark[c]:"";
+  const markBtn=(c,corner)=>{const v=(g.mark&&g.mark[c])||"";return `<button class="mark mk${corner} m-${v||"n"}" data-act="mark" data-c="${c}" aria-label="Mark this tile as a suspected ${v===""?"green":v==="g"?"yellow":"nothing"} (now ${v==="g"?"suspected green":v==="y"?"suspected yellow":"unmarked"})"></button>`};
+  const ctl=(c,back)=>`<div class="ctl"><button class="rot" data-act="rot" data-c="${c}" aria-label="Turn tile">${ICON.cw}</button>${back?`<button class="back" data-act="back" data-c="${c}" aria-label="Send tile back below the board">${ICON.x}</button>`:""}</div>`;
   let board;
   if(done){
     board=boardHTML(i=>`<div class="slot ${g.status==="won"?"right":""}">${card(p.cards[i].w,p.rots?p.rots[i]:0,{slot:i})}</div>`,i=>p.clues[i]);
@@ -559,11 +647,13 @@ function guessHTML(){
       const same=c>=0&&g.chk&&g.chk.slots[i]===c&&g.chk.rots[c]===g.rots[c],seeAll=author||g.hint===2;
       const near=!lk&&same&&seeAll&&g.fb[i]==="y",good=!lk&&same&&author&&g.fb[i]==="g";
       const cls=["slot",lk?"locked":"",good?"locked":"",near?"near":"",act&&sel&&!lk?"drop":""].join(" ");
-      const inner=c>=0?card(p.cards[c].w,g.rots[c],{slot:i,cls:"tcard"+(pick(c)?" sel":""),attrs:`data-k="${c}" `+(act&&!lk?`data-drag="1" data-c="${c}"`:""),extra:act&&!lk?`<div class="ctl"><button class="rot" data-act="rot" data-c="${c}" aria-label="Turn tile">${ICON.cw}</button><button class="back" data-act="back" data-c="${c}" aria-label="Take tile off the board">${ICON.x}</button></div>`:""}):(act&&sel?"Place here":"");
+      const inner=c>=0?card(p.cards[c].w,g.rots[c],{slot:i,cls:"tcard"+(pick(c)?" sel":"")+(lk?"":mk(c)),attrs:`data-k="${c}" `+(act&&!lk?`data-drag="1" data-c="${c}"`:""),extra:act&&!lk?ctl(c,true)+markBtn(c,i):""}):(act&&sel?"Place here":"");
       return `<div class="${cls}" ${act&&!lk?`data-act="slot" data-i="${i}" tabindex="0" role="button" aria-label="${["Top left","Top right","Bottom right","Bottom left"][i]} space"`:""}>${inner}</div>`},i=>p.clues[i]);
   }
-  const trayCards=done?[4]:g.order.filter(c=>!inSlots.has(c));
-  const tray=`<div class="tray" ${act?`data-act="tray"`:""}>${trayCards.map(c=>card(p.cards[c].w,done&&p.rots?p.rots[c]:g.rots[c],{cls:"tcard"+(pick(c)?" sel":""),attrs:`data-k="${c}" `+(act?`data-act="pick" data-drag="1" data-c="${c}" tabindex="0" role="button" aria-label="Tile"`:""),extra:act?`<div class="ctl"><button class="rot" data-act="rot" data-c="${c}" aria-label="Turn tile">${ICON.cw}</button></div>`:""})).join("")||`<span class="muted" style="align-self:center">All tiles placed</span>`}</div>`;
+  const looseCards=done?[4]:g.order.filter(c=>!inSlots.has(c));
+  const loose=looseCards.map(c=>{const ps=!done&&g.pos&&g.pos[c];
+    return `<div class="loose" data-px="${ps?ps.x:""}" data-py="${ps?ps.y:""}">${card(p.cards[c].w,done&&p.rots?p.rots[c]:g.rots[c],{cls:"tcard"+(pick(c)?" sel":"")+mk(c),attrs:(done?"":`data-k="${c}" `)+(act?`data-act="pick" data-drag="1" data-c="${c}" tabindex="0" role="button" aria-label="Tile"`:""),extra:act?ctl(c,!!ps)+markBtn(c,0):""})}</div>`}).join("");
+  const tray=`<div class="table${act&&sel?" drop":""}" id="tbl" ${act?`data-act="table"`:""}>${board}<div class="band" id="band"></div>${loose}</div>`;
   const filled=g.slots.every(c=>c>=0);
   let side=`<h2>${esc(nm(k))}${author?"'s board: that's you":"'s board"}</h2><p class="muted" style="margin:0">Board ${game.turn+1} of ${game.order.length}</p>`;
   if(!done){
@@ -577,7 +667,7 @@ function guessHTML(){
       }
       side+=`<div class="note">These are your clues. Watch the others rebuild your board, and no hints!${g.attempt>1?` They're on try ${g.attempt}.`:""}${hint}</div><div class="row"><button class="ghost" data-act="reveal">${revealArm?"Tap again to reveal":"Stop and reveal the answer"}</button></div>`;
     }else{
-      const tip=g.attempt===1?"Drag a tile onto a space, or tap a tile and then tap a space. Use the turn button to spin it so the right words face out, and the ✕ button to take it back off the board. One tile is a decoy."
+      const tip=g.attempt===1?"Drag a tile onto a space, or tap a tile and then tap a space. You can also set tiles down anywhere around the board. Use the turn button to spin a tile, the ✕ button to send it back below the board, and the little dot in its corner to mark it as a suspected green or yellow. One tile is a decoy."
         :g.hint===2?`<b>Try ${g.attempt}.</b> ${who} showed which ones from your last check: green tiles are locked in, and yellow tiles belong on this board but are in the wrong space or turned wrong. Moving a tile clears its highlight.${pts}`
         :g.hint===1?`<b>Try ${g.attempt}.</b> ${who}'s hint for your last check: ${tally}.${pts}`
         :`<b>Try ${g.attempt}.</b> Not quite yet. ${who} can give you a hint, either how many tiles are right or which ones. Keep working, or check again.${pts}`;
@@ -589,7 +679,15 @@ function guessHTML(){
     side+=isHost()?`<div class="row"><button data-act="next">${game.turn+1<game.order.length?"Next board":"See final score"}</button></div>`:`<p class="muted" style="margin:0;font-size:14px">Waiting for the host to move on.</p>`;
   }
   if(scoring())side+=`<p class="muted" style="font-size:14px;margin:0">Team score so far: <b>${score().pts}</b></p>`;
-  return `<div class="game"><div>${board}${tray}</div><div class="side">${side}</div></div>`;
+  if(g.hist&&g.hist.length){
+    side+=`<div class="row"><button class="ghost" data-act="hist">${histOpen?"Hide":"Show"} past guesses (${g.hist.length})</button></div>`;
+    if(histOpen)side+=`<div class="hist">${g.hist.map((x,n)=>{
+      const seeAll=author||x.hint===2;
+      const sum=author||x.hint>=1?`${x.cnt.g} green, ${x.cnt.y} yellow`:"No hint given";
+      const mini=GRID.map(i=>{const c=x.slots[i];if(c<0)return `<div class="me"></div>`;const hl=seeAll?(x.fb[i]==="g"?" hg":x.fb[i]==="y"?" hy":""):"";return card(p.cards[c].w,x.rots[c],{slot:i,cls:hl})}).join("");
+      return `<div class="hrow"><div class="mini">${mini}</div><div><p><b>Guess ${n+1}</b><br>${esc(sum)}</p>${act?`<button class="ghost" data-act="restore" data-n="${n}">Reset to this</button>`:""}</div></div>`}).reverse().join("")}</div>`;
+  }
+  return `<div class="game"><div>${tray}</div><div class="side">${side}</div></div>`;
 }
 const resOf=k=>game.res.find(r=>String(r[0])===k);
 function score(){let pts=0;game.res.forEach(r=>pts+=+r[1]||0);return {pts,max:game.order.length*6}}
@@ -653,7 +751,7 @@ document.addEventListener("change",e=>{if(e.target.id==="scoretog"){const v=e.ta
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#namebox").hidden){$("#namebox").hidden=true}});
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".slot[data-act],.tcard[data-act]")){e.preventDefault();e.target.click()}});
 let drag=null,noClickUntil=0;
-const dropAt=(x,y)=>{const el=document.elementFromPoint(x,y);return el&&el.closest('.slot[data-act="slot"],.tray[data-act="tray"]')};
+const dropAt=(x,y)=>{const el=document.elementFromPoint(x,y);return el&&el.closest('.slot[data-act="slot"]')};
 const clearOver=()=>document.querySelectorAll(".over").forEach(x=>x.classList.remove("over"));
 document.addEventListener("pointerdown",e=>{
   const t=e.target.closest("[data-drag]");if(!t||e.target.closest("button")||e.button>0)return;
@@ -664,7 +762,7 @@ document.addEventListener("pointermove",e=>{
   if(!drag.ghost){
     if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return;
     const r=drag.el.getBoundingClientRect(),g=drag.el.cloneNode(true);
-    g.classList.add("ghost");g.classList.remove("sel");
+    g.classList.add("dragging");g.classList.remove("sel");
     Object.assign(g.style,{position:"fixed",left:r.left+"px",top:r.top+"px",right:"auto",bottom:"auto",width:r.width+"px",height:r.height+"px",margin:"0",zIndex:"50",pointerEvents:"none"});
     document.body.appendChild(g);drag.ghost=g;drag.ox=drag.x-r.left;drag.oy=drag.y-r.top;drag.el.style.opacity=".3";sel=null;
   }
@@ -675,11 +773,18 @@ document.addEventListener("pointermove",e=>{
 function endDrag(e,ok){
   if(!drag||e.pointerId!==drag.id)return;
   const d=drag;drag=null;if(!d.ghost)return;
+  const r=d.ghost.getBoundingClientRect();d.rect=r;d.cx=r.left+r.width/2;d.cy=r.top+r.height/2;
   d.ghost.remove();d.el.style.opacity="";clearOver();noClickUntil=Date.now()+350;
   if(!ok||!game||game.phase!=="guessing")return;
-  const tg=dropAt(e.clientX,e.clientY);if(!tg)return;
-  if(tg.classList.contains("slot")){sel={card:d.c};place(+tg.dataset.i)}
-  else{sel=null;act({k:"back",c:d.c})}
+  const tg=dropAt(e.clientX,e.clientY),pt=boardPoint(e.clientX,e.clientY);
+  flipFrom={c:d.c,rect:d.rect};
+  if(tg){sel={card:d.c};place(+tg.dataset.i);return}
+  if(pt&&pt.inBoard){const i=nearestSlot(e.clientX,e.clientY);if(i!=null){sel={card:d.c};place(i);return}}
+  const tb=$("#tbl"),tr=tb&&tb.getBoundingClientRect();
+  if(tr&&e.clientX>=tr.left&&e.clientX<=tr.right&&e.clientY>=tr.top-40&&e.clientY<=tr.bottom+40){
+    const c=boardPoint(d.cx,d.cy);sel=null;act({k:"move",c:d.c,x:c.x,y:c.y});return;
+  }
+  flipFrom=null;
 }
 document.addEventListener("pointerup",e=>endDrag(e,true));
 document.addEventListener("pointercancel",e=>endDrag(e,false));
@@ -703,7 +808,14 @@ document.addEventListener("click",e=>{
   if(a==="pick"){e.stopPropagation();const c=+el.dataset.c;sel=sel&&sel.card===c?null:{card:c};render();return}
   if(a==="back"){e.stopPropagation();sel=null;act({k:"back",c:+el.dataset.c});return}
   if(a==="slot")return place(+el.dataset.i);
-  if(a==="tray"){if(sel){const c=sel.card;sel=null;const g=guesses[gid(game.order[game.turn])];if(g&&g.slots.indexOf(c)>=0)act({k:"back",c});else render()}return}
+  if(a==="table"){
+    if(!sel)return;const c=sel.card;sel=null;const pt=boardPoint(e.clientX,e.clientY);if(!pt){render();return}
+    if(pt.inBoard){const i=nearestSlot(e.clientX,e.clientY);if(i!=null){sel={card:c};place(i);return}}
+    act({k:"move",c,x:pt.x,y:pt.y});return;
+  }
+  if(a==="mark"){e.stopPropagation();const c=+el.dataset.c,g=guesses[gid(game.order[game.turn])];const v=((g&&g.mark&&g.mark[c])||"");act({k:"mark",c,v:{"":"g",g:"y",y:""}[v]});return}
+  if(a==="hist"){histOpen=!histOpen;render();return}
+  if(a==="restore"){sel=null;act({k:"restore",n:+el.dataset.n});return}
   if(a==="unsel"){sel=null;render();return}
   if(a==="check"){sel=null;act({k:"check"});return}
   if(a==="hint1"||a==="hint2"){act({k:"hint",lv:a==="hint2"?2:1});return}
