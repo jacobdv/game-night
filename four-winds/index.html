@@ -13,7 +13,8 @@
 body{margin:0;background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='320'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.06' stroke-width='1'%3E%3Cpath d='M0 40 C160 10 320 70 480 40 S640 30 640 40'/%3E%3Cpath d='M0 52 C160 22 320 82 480 52 S640 42 640 52'/%3E%3Cpath d='M0 64 C160 34 320 94 480 64 S640 54 640 64'/%3E%3Cpath d='M0 200 C160 230 320 170 480 200 S640 210 640 200'/%3E%3Cpath d='M0 212 C160 242 320 182 480 212 S640 222 640 212'/%3E%3Cpath d='M0 224 C160 254 320 194 480 224 S640 234 640 224'/%3E%3C/g%3E%3C/svg%3E");color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
 h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0;font-weight:600}
 button,input{font:inherit}
-button{cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:0 20px;font-weight:800;background:var(--s);color:var(--cink)}
+button{cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:0 20px;font-weight:800;background:var(--s);color:var(--cink);display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1.1;vertical-align:middle;text-align:center}
+button svg{width:1.15em;height:1.15em;flex:none;display:block}
 button:disabled{opacity:.45;cursor:not-allowed}
 button.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--soft)}
 button:focus-visible,input:focus-visible,.slot:focus-visible,.tcard:focus-visible{outline:3px solid #fff;outline-offset:3px}
@@ -39,6 +40,7 @@ input{min-height:44px;border-radius:12px;border:2px solid transparent;padding:0 
 .u2{text-decoration:underline 4px var(--s);text-underline-offset:4px}
 .u3{text-decoration:underline 4px var(--w);text-underline-offset:4px}
 .ctl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6%;pointer-events:none}
+.ctl button svg{width:58%;height:58%}
 .ctl button{pointer-events:auto;width:30%;aspect-ratio:1;height:auto;min-height:0;padding:0;border-radius:50%;font-size:clamp(11px,10cqw,18px)}
 .ctl button+button,.ctl button:has(+button){width:23%}
 .rot{background:#eef1ff;color:var(--cink)}
@@ -74,6 +76,7 @@ input{min-height:44px;border-radius:12px;border:2px solid transparent;padding:0 
 .slot>.card{position:absolute;inset:-3px}
 .slot.drop{border-color:#fff;background:rgba(255,255,255,.1);cursor:pointer}
 .slot.locked .card{box-shadow:inset 0 0 0 4px var(--ok)}
+.slot.near .card{box-shadow:inset 0 0 0 4px var(--s)}
 .slot.right .card{box-shadow:inset 0 0 0 4px var(--ok)}
 .slot.wrong .card{box-shadow:inset 0 0 0 4px var(--bad)}
 .tray{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;min-height:120px;padding:12px;border-radius:18px;background:rgba(0,0,0,.14);margin-top:16px}
@@ -88,6 +91,8 @@ input{min-height:44px;border-radius:12px;border:2px solid transparent;padding:0 
 header.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;max-width:1100px;margin:0 auto}
 header.top h1{font-size:28px;display:flex;align-items:center;gap:10px}
 header.top .sp{flex:1}
+header.top button{min-height:38px;padding:0 14px;font-size:14px}
+header.top .chip{min-height:46px}
 .chip{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.18);border-radius:999px;padding:6px 6px 6px 14px;font-weight:800}
 .chip b{font-family:Fredoka,sans-serif;font-size:20px;letter-spacing:.12em}
 .chip button{min-height:36px;padding:0 14px;font-size:14px}
@@ -131,7 +136,8 @@ header.top .sp{flex:1}
 .field input:focus-visible,.field input:focus{border-color:var(--s);box-shadow:0 0 0 2px var(--s)}
 .field input{width:100%;text-transform:uppercase;font-weight:800;letter-spacing:.04em}
 .turns{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px;font-weight:800}
-.turns button{width:44px;height:44px;padding:0;display:grid;place-items:center;font-size:22px;line-height:1}
+.turns button{width:44px;height:44px;padding:0}
+.turns button svg{width:22px;height:22px}
 .big{font-family:Fredoka,sans-serif;font-size:56px;font-weight:700;line-height:1}
 .res{display:grid;gap:8px}
 .res div{display:flex;justify-content:space-between;gap:10px;background:rgba(0,0,0,.16);border-radius:12px;padding:10px 14px;font-weight:700}
@@ -181,8 +187,14 @@ const CID=clientId(),meKey=CID;
 let role=null,H=null,net=null,pnet=null,netSt="",on=new Set();
 let code=null,game=null,players={},guesses={},cur=null,myBoard=null;
 let myName=String(ls.get("fwName")||""),homeCode="",homeErr="",view="home",closeArm=false;
-let pending=[],seqC=Date.now(),lastV=-1,wl=null,lastSig="",lastHTML="",prevG=null,viewRot=0,sel=null,writeKey="",drafts={},resendAt=0;
+let revealArm=false,pending=[],seqC=Date.now(),lastV=-1,wl=null,lastSig="",lastHTML="",prevG=null,viewRot=0,sel=null,writeKey="",drafts={},resendAt=0;
 const isHost=()=>role==="host";
+const ICON={
+  cw:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M19.8 3.8v4.6h-4.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  ccw:`<svg viewBox="0 0 24 24" aria-hidden="true" style="transform:scaleX(-1)"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M19.8 3.8v4.6h-4.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  x:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>`,
+  pen:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>`
+};
 const dk=()=>code+":"+(game?game.round:0);
 const gid=k=>(game?game.round:0)+"-"+k;
 const nm=k=>(players[k]&&players[k].nm)||"Player";
@@ -283,17 +295,32 @@ function opTo(g,op){
   if(op.k==="rot"){if(f>=0&&g.locked[f])return false;g.rots[c]=(g.rots[c]+1)%4;return true}
   return false;
 }
+const MOVES=new Set(["place","back","rot"]);
+const tryPts=t=>t===1?6:t===2?2:1;
 function applyOp(who,op){
   if(!op||H.phase!=="guessing")return false;
   const a=H.order[H.turn],g=H.guesses[a];
-  if(who===a||!g||g.status!=="playing")return false;
+  if(!g||g.status!=="playing")return false;
+  if(op.k==="reveal"){if(who!==a)return false;g.status="revealed";g.points=0;return true}
+  if(op.k==="hint"){
+    if(who!==a||!g.chk)return false;
+    const lv=+op.lv===2?2:1;if(lv<=(g.hint||0))return false;
+    g.hint=lv;
+    if(lv===2)g.locked=g.locked.map((l,i)=>l||(g.fb[i]==="g"&&g.slots[i]===g.chk.slots[i]&&g.rots[i]===g.chk.rots[i]));
+    return true;
+  }
+  if(who===a)return false;
   if(op.k==="check"){
     if(!g.slots.every(c=>c>=0))return false;
     const ans=H.boards[a].rots,ok=[0,1,2,3].map(i=>g.slots[i]===i&&g.rots[i]===ans[i]);
     const n=ok.filter(Boolean).length;g.right=n;
-    if(n===4){g.status="won";g.points=g.attempt===1?6:2}
-    else if(g.attempt===1){g.locked=ok;g.slots=g.slots.map((c,i)=>ok[i]?c:-1);g.attempt=2}
-    else{g.status="lost";g.points=0}
+    if(n===4){g.status="won";g.points=tryPts(g.attempt);return true}
+    g.hint=0;
+    // yellow: a real tile from this board (not the decoy) that's in the wrong space or turned wrong
+    g.fb=g.slots.map((c,i)=>ok[i]?"g":c>=0&&c<4?"y":"");
+    g.chk={slots:g.slots.slice(),rots:g.rots.slice()};
+    g.cnt={g:n,y:g.fb.filter(x=>x==="y").length};
+    g.attempt++;
     return true;
   }
   return opTo(g,op);
@@ -355,7 +382,7 @@ function act(op){
   if(isHost()){if(applyOp(CID,op))changed();return}
   if(!cur)return;
   pending.push({s:++seqC,op,gid:gid(cur.a)});sendPending();
-  if(op.k!=="check"&&cur.g){const g=clone(cur.g);if(opTo(g,op)){cur.g=g;guesses={[gid(cur.a)]:g};render()}}
+  if(MOVES.has(op.k)&&cur.g){const g=clone(cur.g);if(opTo(g,op)){cur.g=g;guesses={[gid(cur.a)]:g};render()}}
   return;
   if(op.k!=="check"&&cur&&cur.g){const g=clone(cur.g);if(opTo(g,op)){cur.g=g;guesses={[gid(cur.a)]:g};lastSig="";render()}}
   pnet&&pnet.send({t:"g",op});
@@ -376,12 +403,14 @@ function applyView(g){
     const q=c.g;
     cur={a:String(c.a),cards:c.cards.map(x=>({w:strs(x&&x.w,4,14)})),clues:strs(c.clues,4,20),
       g:{slots:[0,1,2,3].map(i=>{const v=+(q.slots||[])[i];return v>=0&&v<5?v:-1}),rots:[0,1,2,3,4].map(i=>r4((q.rots||[])[i])),order:Array.isArray(q.order)&&q.order.length===5?q.order.map(v=>+v):[0,1,2,3,4],
-        attempt:+q.attempt===2?2:1,locked:[0,1,2,3].map(i=>!!(q.locked||[])[i]),status:["playing","won","lost"].includes(q.status)?q.status:"playing",points:+q.points||0,right:+q.right||0},
+        attempt:Math.max(1,Math.min(99,+q.attempt|0)),locked:[0,1,2,3].map(i=>!!(q.locked||[])[i]),status:["playing","won","lost","revealed"].includes(q.status)?q.status:"playing",points:+q.points||0,right:+q.right||0,
+        hint:[0,1,2].includes(+q.hint)?+q.hint:0,cnt:{g:Math.max(0,Math.min(4,+(q.cnt&&q.cnt.g)||0)),y:Math.max(0,Math.min(4,+(q.cnt&&q.cnt.y)||0))},
+        fb:[0,1,2,3].map(i=>["g","y"].includes((q.fb||[])[i])?q.fb[i]:""),chk:q.chk&&Array.isArray(q.chk.slots)&&Array.isArray(q.chk.rots)?{slots:[0,1,2,3].map(i=>+q.chk.slots[i]),rots:[0,1,2,3,4].map(i=>r4(q.chk.rots[i]))}:null},
       sol:Array.isArray(c.sol)?c.sol.map(r4):null};
     if(!isHost()){
       const ack=(players[meKey]&&players[meKey].ack)||0,id=gid(cur.a);
       pending=pending.filter(x=>x.s>ack&&x.gid===id);
-      if(cur.g.status==="playing")pending.forEach(x=>{if(x.op.k!=="check")opTo(cur.g,x.op)});
+      if(cur.g.status==="playing")pending.forEach(x=>{if(MOVES.has(x.op.k))opTo(cur.g,x.op)});
     }
     guesses[gid(cur.a)]=cur.g;
     const p=players[cur.a]||(players[cur.a]={nm:"Player"});p.cards=cur.cards;p.clues=cur.clues;p.rots=cur.sol;
@@ -414,7 +443,7 @@ function renderHdr(){
     const st=isHost()?({live:"Live",claiming:"Opening room…",reconnecting:"Reconnecting…",failed:"Offline"}[netSt]||"Opening room…")
       :({live:"Connected",connecting:"Connecting…",nohost:"Waiting for the host",offline:"Offline",failed:"Couldn't connect"}[netSt]||"Connecting…");
     const ok=netSt==="live";
-    right=`<span class="netst${ok?" ok":""}"><i></i>${esc(st)}</span><button class="ghost namebtn" data-act="rename" aria-label="Change your name">${esc(myName||"Player")} ✎</button><span class="chip">Game <b>${esc(code)}</b><button class="ghost" data-act="copy">Copy link</button></span>`
+    right=`<span class="netst${ok?" ok":""}"><i></i>${esc(st)}</span><button class="ghost namebtn" data-act="rename" aria-label="Change your name"><span>${esc(myName||"Player")}</span>${ICON.pen}</button><span class="chip">Game <b>${esc(code)}</b><button class="ghost" data-act="copy">Copy link</button></span>`
       +(isHost()?`<button class="ghost" data-act="close">${closeArm?"Tap again to close":"Close room"}</button>`:`<button class="ghost" data-act="leave">Leave</button>`);
   }
   let warn="";
@@ -480,7 +509,7 @@ function homeHTML(){
     <div class="step"><h3><span class="dot" style="background:var(--n)"></span>Deal</h3><p>Everyone gets four word tiles on a 2×2 board. Only the words facing outward count, two per side.</p></div>
     <div class="step"><h3><span class="dot" style="background:var(--e)"></span>Clue</h3><p>For North, East, South and West, write one word that links that side's two outward words.</p></div>
     <div class="step"><h3><span class="dot" style="background:var(--s)"></span>Rebuild</h3><p>A decoy tile joins in, everything is shuffled and spun, and the team rebuilds each board while its author stays silent.</p></div>
-    <div class="step"><h3><span class="dot" style="background:var(--w)"></span>Score</h3><p>Perfect on the first try scores 6. Get a second try with correct tiles locked in, for 2. Or switch scoring off for a relaxed game.</p></div>
+    <div class="step"><h3><span class="dot" style="background:var(--w)"></span>Score</h3><p>Keep trying as long as you like: 6 points on the first try, 2 on the second, 1 after that. After each check, the clue-giver can say how many tiles are right, show which ones, or stop and reveal.</p></div>
   </section>
   <p class="muted" style="font-size:14px">Tip: play while on a video or phone call, so you can argue about the clues together.</p>`;
 }
@@ -499,7 +528,7 @@ function renderSetup(m){
       const v=viewRot;const board=boardHTML(q=>{const i=(q-v+4)%4;return card(p.cards[i].w,(p.rots[i]+v)%4,{slot:q,off:v})},i=>d[i],true,v);
       const fields=[0,1,2,3].map(i=>{const [a,b]=PAIRS[i];const wa=wordAt(p.cards[a].w,p.rots[a],i),wb=wordAt(p.cards[b].w,p.rots[b],i);
         return `<div class="field"><span class="tag" style="background:${WCOL[i]}"></span><div><label for="clue${i}">${WIND[i]}: ${esc(wa)} + ${esc(wb)}</label><input id="clue${i}" data-i="${i}" maxlength="20" autocomplete="off" value="${esc(d[i]||"")}" ${p.ready?"disabled":""}></div></div>`}).join("");
-      m.innerHTML=`<div class="game"><div>${board}<div class="turns"><button class="ghost" data-act="turnl" aria-label="Turn board left">↺</button><span>Turn</span><button class="ghost" data-act="turnr" aria-label="Turn board right">↻</button></div></div><div class="side">
+      m.innerHTML=`<div class="game"><div>${board}<div class="turns"><button class="ghost" data-act="turnl" aria-label="Turn board left">${ICON.ccw}</button><span>Turn</span><button class="ghost" data-act="turnr" aria-label="Turn board right">${ICON.cw}</button></div></div><div class="side">
         <h2>${p.ready?"Clues locked in":"Write your clues"}</h2>
         <p class="muted" style="margin:0">${p.ready?"Hang tight while everyone finishes. Keep your board secret!":"One word per wind, linking its two outward words. Keep it secret from the others."}</p>
         <div class="fields">${fields}</div>
@@ -527,20 +556,36 @@ function guessHTML(){
     board=boardHTML(i=>`<div class="slot ${g.status==="won"?"right":""}">${card(p.cards[i].w,p.rots?p.rots[i]:0,{slot:i})}</div>`,i=>p.clues[i]);
   }else{
     board=boardHTML(i=>{const c=g.slots[i],lk=g.locked[i];
-      const cls=["slot",lk?"locked":"",act&&sel&&!lk?"drop":""].join(" ");
-      const inner=c>=0?card(p.cards[c].w,g.rots[c],{slot:i,cls:"tcard"+(pick(c)?" sel":""),attrs:`data-k="${c}" `+(act&&!lk?`data-drag="1" data-c="${c}"`:""),extra:act&&!lk?`<div class="ctl"><button class="rot" data-act="rot" data-c="${c}" aria-label="Turn tile">↻</button><button class="back" data-act="back" data-c="${c}" aria-label="Take tile off the board">✕</button></div>`:""}):(act&&sel?"Place here":"");
+      const same=c>=0&&g.chk&&g.chk.slots[i]===c&&g.chk.rots[c]===g.rots[c],seeAll=author||g.hint===2;
+      const near=!lk&&same&&seeAll&&g.fb[i]==="y",good=!lk&&same&&author&&g.fb[i]==="g";
+      const cls=["slot",lk?"locked":"",good?"locked":"",near?"near":"",act&&sel&&!lk?"drop":""].join(" ");
+      const inner=c>=0?card(p.cards[c].w,g.rots[c],{slot:i,cls:"tcard"+(pick(c)?" sel":""),attrs:`data-k="${c}" `+(act&&!lk?`data-drag="1" data-c="${c}"`:""),extra:act&&!lk?`<div class="ctl"><button class="rot" data-act="rot" data-c="${c}" aria-label="Turn tile">${ICON.cw}</button><button class="back" data-act="back" data-c="${c}" aria-label="Take tile off the board">${ICON.x}</button></div>`:""}):(act&&sel?"Place here":"");
       return `<div class="${cls}" ${act&&!lk?`data-act="slot" data-i="${i}" tabindex="0" role="button" aria-label="${["Top left","Top right","Bottom right","Bottom left"][i]} space"`:""}>${inner}</div>`},i=>p.clues[i]);
   }
   const trayCards=done?[4]:g.order.filter(c=>!inSlots.has(c));
-  const tray=`<div class="tray" ${act?`data-act="tray"`:""}>${trayCards.map(c=>card(p.cards[c].w,done&&p.rots?p.rots[c]:g.rots[c],{cls:"tcard"+(pick(c)?" sel":""),attrs:`data-k="${c}" `+(act?`data-act="pick" data-drag="1" data-c="${c}" tabindex="0" role="button" aria-label="Tile"`:""),extra:act?`<div class="ctl"><button class="rot" data-act="rot" data-c="${c}" aria-label="Turn tile">↻</button></div>`:""})).join("")||`<span class="muted" style="align-self:center">All tiles placed</span>`}</div>`;
+  const tray=`<div class="tray" ${act?`data-act="tray"`:""}>${trayCards.map(c=>card(p.cards[c].w,done&&p.rots?p.rots[c]:g.rots[c],{cls:"tcard"+(pick(c)?" sel":""),attrs:`data-k="${c}" `+(act?`data-act="pick" data-drag="1" data-c="${c}" tabindex="0" role="button" aria-label="Tile"`:""),extra:act?`<div class="ctl"><button class="rot" data-act="rot" data-c="${c}" aria-label="Turn tile">${ICON.cw}</button></div>`:""})).join("")||`<span class="muted" style="align-self:center">All tiles placed</span>`}</div>`;
   const filled=g.slots.every(c=>c>=0);
   let side=`<h2>${esc(nm(k))}${author?"'s board: that's you":"'s board"}</h2><p class="muted" style="margin:0">Board ${game.turn+1} of ${game.order.length}</p>`;
   if(!done){
-    side+=author?`<div class="note">These are your clues. Watch the others rebuild your board, and no hints!</div>`
-      :`<div class="note">${g.attempt===1?"Drag a tile onto a space, or tap a tile and then tap a space. Use ↻ to turn it so the right words face out, and ✕ to take it back off the board. One tile is a decoy.":`<b>Second try.</b> ${g.right} of 4 were right and are locked in green.${scoring()?" Get it all right for 2 points.":" One more gust to get it right!"}`}</div>`;
-    if(act)side+=`<div class="row"><button data-act="check" ${filled?"":"disabled"}>${g.attempt===1?"Check our answer":"Final answer"}</button>${sel?`<button class="ghost" data-act="unsel">Cancel</button>`:""}</div>`;
+    const who=esc(nm(k)),c=g.cnt||{g:0,y:0},pts=scoring()?` Get it all right for ${tryPts(g.attempt)} point${tryPts(g.attempt)===1?"":"s"}.`:"";
+    const tally=`${c.g} green (right space, turned right) and ${c.y} yellow (on this board, but in the wrong space or turned wrong)`;
+    if(author){
+      let hint="";
+      if(g.chk){
+        hint=`<p style="margin:8px 0 0">Their last check had <b>${tally}</b>. Only you can see those highlights${g.hint===2?", and now they can too.":g.hint===1?". They know how many.":"."}</p>`;
+        if(g.hint<2)hint+=`<div class="row" style="margin-top:10px">${g.hint<1?`<button data-act="hint1">Tell them how many</button>`:""}<button ${g.hint<1?'class="ghost" ':""}data-act="hint2">Show which ones</button></div>`;
+      }
+      side+=`<div class="note">These are your clues. Watch the others rebuild your board, and no hints!${g.attempt>1?` They're on try ${g.attempt}.`:""}${hint}</div><div class="row"><button class="ghost" data-act="reveal">${revealArm?"Tap again to reveal":"Stop and reveal the answer"}</button></div>`;
+    }else{
+      const tip=g.attempt===1?"Drag a tile onto a space, or tap a tile and then tap a space. Use the turn button to spin it so the right words face out, and the ✕ button to take it back off the board. One tile is a decoy."
+        :g.hint===2?`<b>Try ${g.attempt}.</b> ${who} showed which ones from your last check: green tiles are locked in, and yellow tiles belong on this board but are in the wrong space or turned wrong. Moving a tile clears its highlight.${pts}`
+        :g.hint===1?`<b>Try ${g.attempt}.</b> ${who}'s hint for your last check: ${tally}.${pts}`
+        :`<b>Try ${g.attempt}.</b> Not quite yet. ${who} can give you a hint, either how many tiles are right or which ones. Keep working, or check again.${pts}`;
+      side+=`<div class="note">${tip}</div>`;
+    }
+    if(act)side+=`<div class="row"><button data-act="check" ${filled?"":"disabled"}>${g.attempt===1?"Check our answer":"Check again"}</button>${sel?`<button class="ghost" data-act="unsel">Cancel</button>`:""}</div>`;
   }else{
-    side+=`<div class="note"><div class="big"${scoring()?"":` style="font-size:40px"`}>${scoring()?`${g.points} pt${g.points===1?"":"s"}`:(g.status==="won"?"Smooth sailing!":"Blown off course")}</div><p style="margin:6px 0 0">${g.status==="won"?(g.attempt===1?"Perfect on the first try!":"Got it on the second try."):`Not this time: ${g.right} of 4 tiles were right. Here's how it really looked. The decoy tile is below.`}</p></div>`;
+    side+=`<div class="note"><div class="big"${scoring()?"":` style="font-size:40px"`}>${scoring()?`${g.points} pt${g.points===1?"":"s"}`:(g.status==="won"?"Smooth sailing!":"Answer revealed")}</div><p style="margin:6px 0 0">${g.status==="won"?(g.attempt===1?"Perfect on the first try!":`Got it on try ${g.attempt}.`):`${esc(nm(k))} stopped the guessing. Here's how the board really looked. The decoy tile is below.`}</p></div>`;
     side+=isHost()?`<div class="row"><button data-act="next">${game.turn+1<game.order.length?"Next board":"See final score"}</button></div>`:`<p class="muted" style="margin:0;font-size:14px">Waiting for the host to move on.</p>`;
   }
   if(scoring())side+=`<p class="muted" style="font-size:14px;margin:0">Team score so far: <b>${score().pts}</b></p>`;
@@ -551,7 +596,7 @@ function score(){let pts=0;game.res.forEach(r=>pts+=+r[1]||0);return {pts,max:ga
 function overHTML(){
   const again=isHost()?`<button data-act="again">Play another round</button>`:`<p class="muted">The host can start another round.</p>`;
   if(!scoring()){
-    const out=r=>!r?"":r[2]==="won"?(+r[3]===1?"First try":"Second try"):"Blown off course";
+    const out=r=>!r?"":r[2]==="won"?(+r[3]===1?"First try":"Try "+(+r[3]||1)):"Revealed";
     const rows=game.order.map(k=>`<div><span>${esc(nm(k))}${you(k)}</span><span>${esc(out(resOf(k)))}</span></div>`).join("");
     return `<div class="game"><div><h2>The winds have settled</h2><p style="font-size:20px">Every board has been rebuilt. Fancy another round?</p>${again}</div><div class="res">${rows}</div></div>`;
   }
@@ -661,6 +706,8 @@ document.addEventListener("click",e=>{
   if(a==="tray"){if(sel){const c=sel.card;sel=null;const g=guesses[gid(game.order[game.turn])];if(g&&g.slots.indexOf(c)>=0)act({k:"back",c});else render()}return}
   if(a==="unsel"){sel=null;render();return}
   if(a==="check"){sel=null;act({k:"check"});return}
+  if(a==="hint1"||a==="hint2"){act({k:"hint",lv:a==="hint2"?2:1});return}
+  if(a==="reveal"){if(!revealArm){revealArm=true;render();setTimeout(()=>{revealArm=false;render()},3000);return}revealArm=false;act({k:"reveal"});return}
   if(a==="next")return hostDo(()=>{const g=H.guesses[H.order[H.turn]];if(H.phase!=="guessing"||(g&&g.status==="playing"))return false;if(H.turn+1<H.order.length)H.turn++;else H.phase="over"});
   if(a==="again")return hostDo(()=>{H.round++;H.phase="setup";H.order=[];H.turn=0;H.guesses={};H.boards={}});
 });
