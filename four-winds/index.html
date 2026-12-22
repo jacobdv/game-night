@@ -145,10 +145,19 @@ header.top .sp{flex:1}
 .invite{display:flex;gap:14px;align-items:center;margin-bottom:14px}
 .invite .qr{width:96px;height:96px;flex:none;border-radius:10px;overflow:hidden;background:#fff}
 .invite .qr svg{width:100%;height:100%;display:block}
+.warnbar{max-width:1100px;margin:0 auto 8px;padding:10px 16px;background:var(--s);color:var(--cink);font-weight:800;border-radius:12px}
+.namebtn{min-height:36px;padding:0 14px;font-size:14px}
+.namebox{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:60;padding:16px}
+.namebox[hidden]{display:none}
+.nbcard{background:var(--card);color:var(--cink);border-radius:18px;padding:20px;display:grid;gap:12px;width:min(360px,100%)}
+.nbcard label{font-weight:800}
+.nbcard input{border:2px solid #d6dbef}
+.nbcard .ghost{color:var(--cink);box-shadow:inset 0 0 0 2px var(--cink)}
 .bigcode{display:block;font-family:Fredoka,sans-serif;font-size:36px;letter-spacing:.14em;line-height:1.1}
 </style>
 <main id="main" class="wrap"></main>
 <div id="toast" class="toast" hidden></div>
+<div id="namebox" class="namebox" hidden><form id="nbform" class="nbcard"><label for="nbin">Your name</label><input id="nbin" maxlength="16" autocomplete="nickname"><div class="row"><button type="submit">Save</button><button type="button" class="ghost" data-act="nbcancel">Cancel</button></div></form></div>
 
 <script type="module">
 import { host, join, newCode, validCode, clientId, qrSvg, joinUrl, ls } from "../shared/net.js";
@@ -172,7 +181,7 @@ const CID=clientId(),meKey=CID;
 let role=null,H=null,net=null,pnet=null,netSt="",on=new Set();
 let code=null,game=null,players={},guesses={},cur=null,myBoard=null;
 let myName=String(ls.get("fwName")||""),homeCode="",homeErr="",view="home",closeArm=false;
-let lastSig="",lastHTML="",prevG=null,viewRot=0,sel=null,writeKey="",drafts={},resendAt=0;
+let pending=[],seqC=Date.now(),lastV=-1,wl=null,lastSig="",lastHTML="",prevG=null,viewRot=0,sel=null,writeKey="",drafts={},resendAt=0;
 const isHost=()=>role==="host";
 const dk=()=>code+":"+(game?game.round:0);
 const gid=k=>(game?game.round:0)+"-"+k;
@@ -208,9 +217,11 @@ function saveMyBoard(){ls.set(bKey(),myBoard)}
 
 /* ================= HOST: holds the game, every other device follows ================= */
 function startHost(fresh){
+  keepAwake();
   role="host";ls.set("fwRole","host");
   H=(!fresh&&ls.get("fwHost"))||null;
   if(!H||!validCode(H.code))H={code:newCode(),round:1,phase:"setup",scoring:true,players:{},boards:{},order:[],turn:0,guesses:{}};
+  H.seq=H.seq||{};H.v=H.v||0;
   H.players[CID]={nm:myName||"Host",joinedAt:(H.players[CID]&&H.players[CID].joinedAt)||Date.now()};
   code=H.code;on=new Set([CID]);lastSig="";
   history.replaceState(null,"",location.pathname);
@@ -227,14 +238,20 @@ function startHost(fresh){
     },
     onMsg(cid,d){
       if(!H.players[cid])return;on.add(cid);
+      if(d.t==="name"){const n=String(d.nm||"").trim().slice(0,16);if(n&&n!==H.players[cid].nm){H.players[cid].nm=n;changed()}return}
       if(d.t==="board"){if(H.phase!=="setup")return;const b=cleanBoard(d.b);if(b){H.boards[cid]=b;changed()}}
-      else if(d.t==="g"){if(applyOp(cid,d.op))changed();else net&&net.send(cid,stateMsg())}
+      else if(d.t==="g"){
+        const ops=(Array.isArray(d.ops)?d.ops:[]).slice(0,60).filter(x=>x&&+x.s>0).sort((a,b)=>a.s-b.s);
+        let last=H.seq[cid]||0,any=false;
+        for(const x of ops){if(+x.s<=last)continue;last=+x.s;any=true;applyOp(cid,x.op)}
+        if(any){H.seq[cid]=last;changed()}else net&&net.send(cid,stateMsg());
+      }
     },
     onLeave(cid){if(on.delete(cid))changed()}
   }).then(n=>{net=n;if(!n){netSt="failed";renderHdr()}});
 }
 function saveHost(){ls.set("fwHost",H)}
-function changed(){saveHost();const m=stateMsg();net&&net.broadcast(m);applyView(m.g)}
+function changed(){H.v=(H.v||0)+1;saveHost();const m=stateMsg();net&&net.broadcast(m);applyView(m.g)}
 function cleanBoard(b){
   if(!b||typeof b!=="object"||+b.rd!==H.round)return null;
   if(!Array.isArray(b.cards)||b.cards.length!==5||!Array.isArray(b.rots)||b.rots.length!==5)return null;
@@ -249,7 +266,7 @@ function publicState(){
   const a=H.phase==="guessing"?H.order[H.turn]:null,g=a&&H.guesses[a],b=a&&H.boards[a];
   const has=k=>H.boards[k]&&H.boards[k].rd===H.round;
   return {rd:H.round,ph:H.phase,sc:H.scoring,host:CID,order:H.order,turn:H.turn,
-    pl:Object.keys(H.players).sort((x,y)=>(H.players[x].joinedAt||0)-(H.players[y].joinedAt||0)).map(k=>[k,H.players[k].nm,!!(has(k)&&H.boards[k].ready),!!has(k),on.has(k)]),
+    pl:Object.keys(H.players).sort((x,y)=>(H.players[x].joinedAt||0)-(H.players[y].joinedAt||0)).map(k=>[k,H.players[k].nm,!!(has(k)&&H.boards[k].ready),!!has(k),on.has(k),H.seq[k]||0]),v:H.v,
     cur:g&&b?{a,cards:b.cards,clues:b.clues,g,sol:g.status!=="playing"?b.rots:null}:null,
     res:H.order.map(k=>{const x=H.guesses[k];return x&&x.status!=="playing"?[k,x.points,x.status,x.attempt]:null}).filter(Boolean)};
 }
@@ -296,6 +313,7 @@ function closeRoom(){
 
 /* ================= PLAYER DEVICE ================= */
 function startPhone(c){
+  pending=[];lastV=-1;keepAwake();
   role="phone";code=c;game=null;lastSig="";myBoard=null;view="game";
   ls.set("fwRole","phone");ls.set("fwJoin",c);history.replaceState(null,"","?join="+c);
   render();
@@ -311,7 +329,18 @@ function leave(){
   if(pnet){try{pnet.stop()}catch{}pnet=null}
   ls.set("fwRole",null);ls.del("fwJoin");goHome();
 }
+async function keepAwake(){
+  if(!("wakeLock" in navigator)||document.hidden||wl)return;
+  try{wl=await navigator.wakeLock.request("screen");wl.addEventListener("release",()=>{wl=null})}catch{}
+}
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden||!role)return;
+  keepAwake();
+  if(isHost()&&net)net.broadcast(stateMsg());
+  if(role==="phone")sendPending();
+});
 function goHome(){
+  pending=[];if(wl){try{wl.release()}catch{}wl=null}
   role=null;H=null;code=null;game=null;players={};guesses={};cur=null;myBoard=null;lastSig="";lastHTML="";sel=null;writeKey="";closeArm=false;netSt="";
   view="home";history.replaceState(null,"",location.pathname);render();
 }
@@ -320,8 +349,14 @@ function sendBoard(){
   if(isHost()){if(H.phase!=="setup")return;H.boards[CID]=clone(myBoard);setTimeout(changed,0)}
   else if(pnet){pnet.send({t:"board",b:myBoard});resendAt=Date.now()}
 }
+function sendPending(){if(pnet&&pending.length)pnet.send({t:"g",ops:pending.map(x=>({s:x.s,op:x.op}))})}
+setInterval(()=>{if(role==="phone"&&pending.length)sendPending()},1200);
 function act(op){
   if(isHost()){if(applyOp(CID,op))changed();return}
+  if(!cur)return;
+  pending.push({s:++seqC,op,gid:gid(cur.a)});sendPending();
+  if(op.k!=="check"&&cur.g){const g=clone(cur.g);if(opTo(g,op)){cur.g=g;guesses={[gid(cur.a)]:g};render()}}
+  return;
   if(op.k!=="check"&&cur&&cur.g){const g=clone(cur.g);if(opTo(g,op)){cur.g=g;guesses={[gid(cur.a)]:g};lastSig="";render()}}
   pnet&&pnet.send({t:"g",op});
 }
@@ -329,11 +364,12 @@ function act(op){
 /* ================= shared view ================= */
 const strs=(a,n,len)=>Array.from({length:n},(_,i)=>String((Array.isArray(a)&&a[i])||"").slice(0,len));
 function applyView(g){
-  const sig=JSON.stringify(g);if(sig===lastSig)return;lastSig=sig;
+  if(!isHost()&&+g.v<lastV&&+g.rd===(game&&game.round))return; // an older update arriving late
+  const sig=JSON.stringify(g);if(sig===lastSig)return;lastSig=sig;lastV=+g.v||0;
   game={round:Math.max(1,+g.rd||1),phase:["setup","guessing","over"].includes(g.ph)?g.ph:"setup",scoring:g.sc!==false,host:String(g.host||""),
     order:Array.isArray(g.order)?g.order.map(String):[],turn:Math.max(0,+g.turn||0),res:Array.isArray(g.res)?g.res.filter(Array.isArray):[]};
   players={};
-  (Array.isArray(g.pl)?g.pl:[]).forEach(r=>{if(Array.isArray(r))players[String(r[0])]={nm:String(r[1]||"Player").slice(0,16),ready:!!r[2],hasBoard:!!r[3],on:!!r[4]}});
+  (Array.isArray(g.pl)?g.pl:[]).forEach(r=>{if(Array.isArray(r))players[String(r[0])]={nm:String(r[1]||"Player").slice(0,16),ready:!!r[2],hasBoard:!!r[3],on:!!r[4],ack:+r[5]||0}});
   cur=null;guesses={};
   const c=g.cur;
   if(c&&typeof c==="object"&&Array.isArray(c.cards)&&c.cards.length===5&&c.g){
@@ -342,6 +378,11 @@ function applyView(g){
       g:{slots:[0,1,2,3].map(i=>{const v=+(q.slots||[])[i];return v>=0&&v<5?v:-1}),rots:[0,1,2,3,4].map(i=>r4((q.rots||[])[i])),order:Array.isArray(q.order)&&q.order.length===5?q.order.map(v=>+v):[0,1,2,3,4],
         attempt:+q.attempt===2?2:1,locked:[0,1,2,3].map(i=>!!(q.locked||[])[i]),status:["playing","won","lost"].includes(q.status)?q.status:"playing",points:+q.points||0,right:+q.right||0},
       sol:Array.isArray(c.sol)?c.sol.map(r4):null};
+    if(!isHost()){
+      const ack=(players[meKey]&&players[meKey].ack)||0,id=gid(cur.a);
+      pending=pending.filter(x=>x.s>ack&&x.gid===id);
+      if(cur.g.status==="playing")pending.forEach(x=>{if(x.op.k!=="check")opTo(cur.g,x.op)});
+    }
     guesses[gid(cur.a)]=cur.g;
     const p=players[cur.a]||(players[cur.a]={nm:"Player"});p.cards=cur.cards;p.clues=cur.clues;p.rots=cur.sol;
   }
@@ -373,10 +414,16 @@ function renderHdr(){
     const st=isHost()?({live:"Live",claiming:"Opening room…",reconnecting:"Reconnecting…",failed:"Offline"}[netSt]||"Opening room…")
       :({live:"Connected",connecting:"Connecting…",nohost:"Waiting for the host",offline:"Offline",failed:"Couldn't connect"}[netSt]||"Connecting…");
     const ok=netSt==="live";
-    right=`<span class="netst${ok?" ok":""}"><i></i>${esc(st)}</span><span class="chip">Game <b>${esc(code)}</b><button class="ghost" data-act="copy">Copy link</button></span>`
+    right=`<span class="netst${ok?" ok":""}"><i></i>${esc(st)}</span><button class="ghost namebtn" data-act="rename" aria-label="Change your name">${esc(myName||"Player")} ✎</button><span class="chip">Game <b>${esc(code)}</b><button class="ghost" data-act="copy">Copy link</button></span>`
       +(isHost()?`<button class="ghost" data-act="close">${closeArm?"Tap again to close":"Close room"}</button>`:`<button class="ghost" data-act="leave">Leave</button>`);
   }
-  $("#hdr").innerHTML=`<header class="top"><h1>${compass}Four Winds</h1><span class="sp"></span>${right}</header>`;
+  let warn="";
+  if(view==="game"&&code&&game&&netSt&&netSt!=="live"){
+    warn=isHost()?"Reconnecting to the relays. Moves will catch up once this device is back online."
+      :netSt==="nohost"?"Lost touch with the host. Ask them to bring this game back on screen, with their screen on."
+      :"Reconnecting… your moves will be sent once the connection is back.";
+  }
+  $("#hdr").innerHTML=`<header class="top"><h1>${compass}Four Winds</h1><span class="sp"></span>${right}</header>${warn?`<div class="warnbar" role="status">${esc(warn)}</div>`:""}`;
 }
 function renderRoster(){
   const el=$("#roster");
@@ -461,7 +508,7 @@ function renderSetup(m){
     }
   }
   const host=isHost(),can=total>=2&&ready===total;
-  const invite=host?`<div class="invite"><div class="qr" id="qr" role="img" aria-label="QR code to join this game"></div><div><span class="muted" style="font-size:14px">Invite the family: scan, or enter code</span><b class="bigcode">${esc(code)}</b></div></div>`:"";
+  const invite=host?`<p class="muted" style="font-size:14px;margin:0 0 12px">This device runs the game. Keep this page open and on screen until you're done.</p><div class="invite"><div class="qr" id="qr" role="img" aria-label="QR code to join this game"></div><div><span class="muted" style="font-size:14px">Invite the family: scan, or enter code</span><b class="bigcode">${esc(code)}</b></div></div>`:"";
   $("#ctrl").innerHTML=`<div class="note">${invite}<label class="toggle"><input type="checkbox" id="scoretog" ${scoring()?"checked":""} ${host?"":"disabled"}> Keep score${host?"":` <span class="muted" style="font-weight:600;font-size:14px">(the host decides)</span>`}</label><p style="margin:0 0 10px"><b>${ready} of ${total}</b> player${total===1?"":"s"} ready.${total<2?" Share the game code: you need at least two players.":""}</p>
     <button data-act="start" ${can&&host?"":"disabled"}>${!host?"Waiting for the host to start":can?"Start guessing":"Waiting for everyone's clues"}</button></div>`;
   if(host){const q=$("#qr");if(q){if(qrCache[code])q.innerHTML=qrCache[code];else qrSvg(joinUrl(code),"#1b1f3a").then(s=>{qrCache[code]=s;const x=$("#qr");if(x)x.innerHTML=s}).catch(()=>{})}}
@@ -529,9 +576,20 @@ function saveReady(){
   if(d.some(s=>/\s/.test(s))){toast("One word per clue, please.");return}
   myBoard.clues=d.map(s=>s.toUpperCase());myBoard.ready=true;saveMyBoard();writeKey="";render();sendBoard();
 }
+function openRename(){
+  const box=$("#namebox");box.hidden=false;const i=$("#nbin");i.value=myName;i.focus();i.select();
+}
+function saveRename(){
+  const n=($("#nbin").value||"").trim().slice(0,16);
+  if(!n){toast("Your name can't be blank.");return}
+  myName=n;ls.set("fwName",n);$("#namebox").hidden=true;
+  if(isHost()){H.players[CID].nm=n;changed()}else if(pnet)pnet.send({t:"name",nm:n});
+  renderHdr();toast("You're now "+n);
+}
 function readName(){const n=($("#hname")?.value||"").trim().slice(0,16);if(!n){homeErr="Add your name so everyone knows who's playing.";render();$("#hname")?.focus();return null}myName=n;ls.set("fwName",n);homeErr="";return n}
 
 document.addEventListener("submit",e=>{
+  if(e.target.id==="nbform"){e.preventDefault();saveRename();return}
   if(e.target.id!=="homef")return;e.preventDefault();
   homeCode=($("#jcode")?.value||"").toUpperCase();
   if(!readName())return;
@@ -547,6 +605,7 @@ document.addEventListener("input",e=>{
   const b=$("#cb"+i);if(b){b.textContent=t.value.trim()||WIND[i];b.classList.toggle("empty",!t.value.trim())}
 });
 document.addEventListener("change",e=>{if(e.target.id==="scoretog"){const v=e.target.checked;hostDo(()=>{H.scoring=v})}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#namebox").hidden){$("#namebox").hidden=true}});
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".slot[data-act],.tcard[data-act]")){e.preventDefault();e.target.click()}});
 let drag=null,noClickUntil=0;
 const dropAt=(x,y)=>{const el=document.elementFromPoint(x,y);return el&&el.closest('.slot[data-act="slot"],.tray[data-act="tray"]')};
@@ -585,6 +644,8 @@ document.addEventListener("click",e=>{
   const a=el.dataset.act;
   if(a==="host"){if(readName())startHost(true);return}
   if(a==="leave")return leave();
+  if(a==="rename")return openRename();
+  if(a==="nbcancel"){$("#namebox").hidden=true;return}
   if(a==="close"){if(!closeArm){closeArm=true;renderHdr();setTimeout(()=>{closeArm=false;renderHdr()},3000);return}closeRoom();return}
   if(a==="copy"){const u=joinUrl(code);try{navigator.clipboard.writeText(u).then(()=>toast("Invite link copied"),()=>toast("Game code: "+code))}catch{toast("Game code: "+code)}return}
   if(!game)return;
