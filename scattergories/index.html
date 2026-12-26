@@ -290,12 +290,31 @@ const fmt=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+":"+String(s%6
 const endsCat=c=>/\bend(s|ing)? (with|in) the letter\b/i.test(c||"");
 const THUP=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v11H3V10zM7 10l4-8a2.5 2.5 0 0 1 2.5 2.5V9h5.6a2 2 0 0 1 2 2.3l-1.3 8A2 2 0 0 1 17.8 21H7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,THDN=`<svg viewBox="0 0 24 24" aria-hidden="true" style="transform:scaleY(-1)"><path d="M7 10v11H3V10zM7 10l4-8a2.5 2.5 0 0 1 2.5 2.5V9h5.6a2 2 0 0 1 2 2.3l-1.3 8A2 2 0 0 1 17.8 21H7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,BALLOT=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h16v8H4zM8 13V5h8v8M10.5 9l1.3 1.3L14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const strip=s=>s.trim().replace(/^(the|a|an)\s+/i,"");
+/* "Geographical Names (By Name)": the kind of place isn't part of the name, so Lake Superior plays as Superior.
+   Places whose name really does start with one of these words (Cape Town, Lake Charles) are left whole. */
+const byName=c=>/\(by name\)/i.test(c||"");
+const GEO_LEAD=/^(?:(lake|loch|mount|mt\.?|river|cape(?! of\b))|(gulf|bay|straits?|isles?|islands?|sea|cape) of(?: the)?)\s+(?=\S)/i;
+const GEO_TAIL=/\s+(lakes?|rivers?|mountains?|mount|mtn?s?\.?|seas?|oceans?|bay|gulf|islands?|isles?|deserts?|falls|canyon|valley|straits?|peninsula|glacier|volcano|reef|creek|channel|national park)$/i;
+const GEO_WHOLE=/^(cape (town|verde|coral|may|girardeau)|lake (district|city|county|charles|forest|oswego)|mount (vernon|pleasant|airy|laurel))\b/i;
+const geoKind=k=>{k=k.toLowerCase().replace(/\./g,"").replace(/s$/,"");return/^(mt|mtn|mount|mountain)$/.test(k)?"mount":k==="loch"?"lake":k==="isle"?"island":k};
+function geo(v){
+  let n=strip(v),kind="";
+  if(!GEO_WHOLE.test(n)){
+    const a=n.match(GEO_LEAD);if(a){kind=geoKind(a[1]||a[2]);n=strip(n.slice(a[0].length))}
+    else{const b=n.match(GEO_TAIL);if(b){kind=geoKind(b[1]);n=n.slice(0,b.index)}}
+  }
+  return{n,kind};
+}
+/* the part of an answer that gets checked against the letter */
+const core=(v,cat)=>byName(cat)?geo(v).n:strip(v);
 /* does an answer fit the letter (start, or end for "ends with" categories) */
-const fits=(v,cat,L)=>{const a=strip(v).toUpperCase().replace(/[^A-Z0-9]+$/,"");return endsCat(cat)?a.endsWith(L):a.startsWith(L)};
+const fits=(v,cat,L)=>{const a=core(v,cat).toUpperCase().replace(/[^A-Z0-9]+$/,"");return endsCat(cat)?a.endsWith(L):a.startsWith(L)};
 /* answers that count as the same: case, articles, punctuation, spaces and a trailing s don't matter */
 const norm=v=>{let k=strip(v||"").toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"");if(k.length>3&&k.endsWith("s"))k=k.slice(0,-1);return k};
+/* by name, Superior matches Lake Superior, but Lake Victoria and Victoria Falls are different places */
+const sameAns=(a,b,cat)=>{if(!byName(cat))return norm(a)===norm(b);const x=geo(a),y=geo(b);return norm(x.n)===norm(y.n)&&(!x.kind||!y.kind||x.kind===y.kind)};
 /* alliteration: a point per word that starts with the letter, when two or more do */
-const allit=(v,cat,L)=>{if(endsCat(cat))return 1;const n=strip(v).split(/[\s\-\/]+/).filter(w=>w.replace(/[^A-Za-z0-9]/g,"").toUpperCase().startsWith(L)).length;return n>1?n:1};
+const allit=(v,cat,L)=>{if(endsCat(cat))return 1;const n=core(v,cat).split(/[\s\-\/]+/).filter(w=>w.replace(/[^A-Za-z0-9]/g,"").toUpperCase().startsWith(L)).length;return n>1?n:1};
 const ordinal=n=>{const s=["th","st","nd","rd"],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])};
 function paintLetter(){
   const t=$("letterTxt");if(!t)return;
@@ -424,13 +443,13 @@ const roster=()=>Object.keys(H.ans||{}).sort((a,b)=>nameOf(a).localeCompare(name
 function judge(i){
   const L=H.letter,cat=H.cats[i];
   const rows=roster().map(cid=>{const a=String((H.ans[cid]||[])[i]||"").trim();return{cid,nm:nameOf(cid),a,k:norm(a)}});
-  const groups={};rows.forEach(r=>{if(r.a&&r.k)(groups[r.k]=groups[r.k]||[]).push(r.nm)});
+  const same=r=>rows.filter(o=>o.cid!==r.cid&&o.a&&o.k&&sameAns(r.a,o.a,cat)).map(o=>o.nm);
   return rows.map(r=>{
-    const why=!r.a||!r.k?"blank":!fits(r.a,cat,L)?"letter":groups[r.k].length>1?"dup":"ok";
+    const why=!r.a||!r.k?"blank":!fits(r.a,cat,L)?"letter":same(r).length?"dup":"ok";
     const ov=why==="blank"?undefined:((H.ov[r.cid]||{})[i]);
     const good=ov===1?true:ov===-1?false:why==="ok";
     const base=good?(H.allit?allit(r.a,cat,L):1):0,adj=((H.adj||{})[r.cid]||{})[i]||0,p=Math.max(0,base+adj);
-    return{...r,why,ov,good:p>0,base,adj,p,same:why==="dup"?groups[r.k].filter(n=>n!==r.nm):[]};
+    return{...r,why,ov,good:p>0,base,adj,p,same:why==="dup"?same(r):[]};
   });
 }
 const judgeAll=()=>H.cats.map((_,i)=>judge(i));
