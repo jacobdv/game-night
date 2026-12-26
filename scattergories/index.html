@@ -313,8 +313,9 @@ const fits=(v,cat,L)=>{const a=core(v,cat).toUpperCase().replace(/[^A-Z0-9]+$/,"
 const norm=v=>{let k=strip(v||"").toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"");if(k.length>3&&k.endsWith("s"))k=k.slice(0,-1);return k};
 /* by name, Superior matches Lake Superior, but Lake Victoria and Victoria Falls are different places */
 const sameAns=(a,b,cat)=>{if(!byName(cat))return norm(a)===norm(b);const x=geo(a),y=geo(b);return norm(x.n)===norm(y.n)&&(!x.kind||!y.kind||x.kind===y.kind)};
-/* alliteration: a point per word that starts with the letter, when two or more do */
-const allit=(v,cat,L)=>{if(endsCat(cat))return 1;const n=core(v,cat).split(/[\s\-\/]+/).filter(w=>w.replace(/[^A-Za-z0-9]/g,"").toUpperCase().startsWith(L)).length;return n>1?n:1};
+/* alliteration: a point per word that starts with the letter, when two or more do.
+   "ends with" categories: one bonus point for also starting with the letter, like Anna for A */
+const allit=(v,cat,L)=>{if(endsCat(cat)){const a=strip(v).toUpperCase();return a.length>1&&a.startsWith(L)&&fits(v,cat,L)?2:1}const n=core(v,cat).split(/[\s\-\/]+/).filter(w=>w.replace(/[^A-Za-z0-9]/g,"").toUpperCase().startsWith(L)).length;return n>1?n:1};
 const ordinal=n=>{const s=["th","st","nd","rd"],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])};
 function paintLetter(){
   const t=$("letterTxt");if(!t)return;
@@ -513,11 +514,11 @@ function renderSheet(){
 function cardLabel(r,L,ends){
   if(r.why==="blank")return"Left Blank";
   if(r.adj)return r.adj>0?"Bumped Up By Host":"Docked By Host";
-  if(r.ov===1)return r.p>1?"Allowed By Host · Alliteration":"Allowed By Host";
+  if(r.ov===1)return r.p>1?"Allowed By Host · "+(ends?"Starts With "+L+" Too":"Alliteration"):"Allowed By Host";
   if(r.ov===-1)return"Ruled Out By Host";
   if(r.why==="letter")return(ends?"Doesn't End With ":"Doesn't Start With ")+L;
   if(r.why==="dup")return"Same As "+r.same.join(" & ");
-  return r.p>1?`Alliteration · ${r.p} Words`:"Unique Answer";
+  return r.p>1?ends?`Starts With ${L} Too`:`Alliteration · ${r.p} Words`:"Unique Answer";
 }
 function renderReview(el){
   const i=H.rv,cat=H.cats[i],L=H.letter,ends=endsCat(cat),rows=judge(i);
@@ -770,7 +771,7 @@ function renderPhone(){
     :acked===rdKey()?(ackOk?"Answers Sent. Waiting For The Host To Start Scoring.":"Your Answers Didn't Reach The TV Before Scoring Started.")
     :"Time's Up. Sending Your Answers To The TV…";
   list.innerHTML=G.cats.map((c,i)=>{
-    const s=sc[i],res=s?`<span class="pt${s[0]?" ok":""}">${s[0]?"+"+s[0]:"0"}</span><span class="why${s[0]?" ok":""}">${esc(s[1]==="ok"&&s[0]>1?"Alliteration Bonus":WHY[s[1]]||"")}</span>`:`<svg class="mk" id="m${i}" viewBox="0 0 24 24" aria-hidden="true"></svg>`;
+    const s=sc[i],res=s?`<span class="pt${s[0]?" ok":""}">${s[0]?"+"+s[0]:"0"}</span><span class="why${s[0]?" ok":""}">${esc(s[1]==="ok"&&s[0]>1?(endsCat(c)?"Starts With "+G.letter+" Too":"Alliteration Bonus"):WHY[s[1]]||"")}</span>`:`<svg class="mk" id="m${i}" viewBox="0 0 24 24" aria-hidden="true"></svg>`;
     return`<li${ph==="review"&&i===G.rv?' class="now"':""}><span class="num">${i+1}</span><span class="cat">${esc(c)}</span><input id="a${i}" data-i="${i}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="next" aria-label="Answer ${i+1}: ${esc(c)}" placeholder="${G.letter?(on?(endsCat(c)?"…"+esc(G.letter):esc(G.letter)+"…"):""):"Waiting For A Letter"}" ${on&&!pz?"":"disabled"}>${res}</li>`;
   }).join("");
   for(let i=0;i<N;i++){$("a"+i).value=answers[i]||"";mark(i)}
