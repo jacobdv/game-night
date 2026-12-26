@@ -110,6 +110,13 @@ body.tv main{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;m
 .pl .bar i{display:block;height:100%;background:var(--ok);width:var(--w);transition:width .4s}
 .pl .ct{font:800 14px Figtree,sans-serif;color:var(--mut);min-width:3.2em;text-align:right}
 .pl.off{opacity:.45}
+@media(min-width:900px){
+ /* scoreboard: text grows to fill the panel for however many players there are */
+ .players.board .plist{flex:1;min-height:0;container-type:size}
+ .players.board .pl,.players.board .pl .ct{font-size:clamp(20px,calc(100cqh/var(--n)/1.5),32px)}
+ .players.board .pl{line-height:1.2}
+ .players.board h3{font-size:24px}
+}
 .status{font-size:14px;color:var(--mut);font-weight:600}
 .status.bad{color:var(--red)}
 @media(max-width:899px){
@@ -120,6 +127,18 @@ body.tv main{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;m
 }
 
 .pl .ct.in{color:var(--ok)}
+
+/* ---------- house rules drawer ---------- */
+.duo{display:flex;gap:10px;flex:none}
+.rules{position:fixed;inset:0 0 0 auto;margin:0;width:min(480px,92vw);height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:var(--card);color:var(--ink);box-shadow:-2px 0 0 var(--red)}
+.rules[open]{display:flex;flex-direction:column;animation:drawer .28s cubic-bezier(.2,.8,.3,1)}
+.rules::backdrop{background:rgba(20,5,8,.6)}
+.rules .rhead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px 14px;border-bottom:3px double var(--red);flex:none}
+.rules .rhead h2{margin:0;font:400 28px/1.1 Rye,Georgia,serif;color:var(--red)}
+.rules ul{margin:0;padding:18px 26px 28px 42px;overflow:auto;display:flex;flex-direction:column;gap:16px;font-size:19px;line-height:1.4}
+.rules li::marker{color:var(--red)}
+.rules li b{display:block;font-weight:800}
+@keyframes drawer{from{transform:translateX(100%)}}
 
 /* ---------- scoring (TV) ---------- */
 .rvbar{display:flex;align-items:center;gap:14px;padding-bottom:10px;border-bottom:3px double var(--red);flex:none}
@@ -196,13 +215,16 @@ body.tv main{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;m
 .ab:hover{background:color-mix(in srgb,var(--red) 12%,transparent)}.ab:disabled{opacity:.3;cursor:default}.ab:focus-visible{outline:none;box-shadow:inset 0 0 0 4px var(--navy)}
 .stand .rd{min-width:2.4em;text-align:center;font-weight:800;font-size:clamp(15px,2.2vh,20px);color:var(--ok)}
 .stand .tot{font:800 clamp(26px,4.4vh,42px)/1 Figtree,sans-serif;color:var(--red);min-width:2em;text-align:right;font-variant-numeric:tabular-nums}
+.stand.lg li{grid-template-columns:clamp(72px,10.5vh,108px) minmax(0,1fr) auto auto}
+.stand.lg .rk{font-size:clamp(28px,5vh,46px)}.stand.lg .sw b{font-size:clamp(24px,4.4vh,42px)}.stand.lg .rd{font-size:clamp(20px,3.3vh,32px)}.stand.lg .tot{font-size:clamp(34px,6vh,58px)}
 
 /* ---------- phone ---------- */
 .ph{max-width:620px;margin:0 auto;padding:0 14px 30px;display:flex;flex-direction:column;gap:12px}
 .ptop{display:flex;align-items:center;gap:10px;padding:12px 0 2px}.ptop h1{margin-right:auto}
 .ptop h1{font-size:clamp(22px,7vw,30px);white-space:nowrap}
-.ptop .code{padding:4px 10px;gap:6px}.ptop .code span{font-size:12px;max-width:6em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ptop .code b{font-size:19px}
+.pinfo .code{padding:4px 10px;gap:6px}.pinfo .code span{font-size:14px;max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pinfo .code b{font-size:19px}
 .ptop .icon{width:40px;height:40px}
+.pinfo{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .conn{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--mut)}
 .conn i{width:10px;height:10px;border-radius:50%;background:#c9a227}
 .conn.live i{background:var(--ok)}.conn.bad i{background:var(--red)}
@@ -232,7 +254,7 @@ body.tv main{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;m
 .pme span{font-weight:700}.pme strong{font-size:22px}
 .pme em{font-style:normal;font-weight:800;color:var(--ok);margin-left:auto}
 .pstand{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.pstand li{display:grid;grid-template-columns:44px 1fr auto;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-weight:700}
+.pstand li{display:grid;grid-template-columns:52px 1fr auto;gap:8px;padding:8px 0;font-size:20px;border-top:1px solid var(--line);font-weight:700}
 .pstand li.me{color:var(--red)}
 .pvote{background:var(--card);box-shadow:0 0 0 3px var(--red);padding:14px;border-radius:12px 12px 0 12px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;position:sticky;top:8px;z-index:3}
 .pvote[hidden]{display:none}
@@ -253,10 +275,10 @@ body.tv main{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;m
 <script type="module">
 import { host, join, newCode, validCode, clientId, qrSvg, joinUrl, esc, ls } from "../shared/net.js";
 
-const CATS=["Professional Athletes","Dog Breeds","U.S. Cities","Foreign Cities","Cars","Song Titles","Colors","Plants","Names That End With The Letter","Pro Sports Teams","Movies","Occupations","Personality Traits","Musical Groups","Articles Of Clothing","5-Letter Words","Birds","Villains And Monsters","-Ologies","Elements","Actors And Actresses","Geographical Names (By Name)","Games","Book Titles","Snack Brands","Countries Or States","Cocktails","Aquatic Animals","Nicknames","TV Shows","Fictional Characters","Geographical Features","Things Within Eyesight","Non-English Words","Pizza Toppings","Restaurant Chains","Candy","Famous Duos","Fictional Places","Historical Figures","Hobbies","Apps And Websites","Things With Buttons","Things That Need Batteries","Slang Words","Words Of Four Or More Syllables"];
+const CATS=["Professional Athletes","Dog Breeds","U.S. Cities","Foreign Cities","Cars","Song Titles","Colors","Plants","Names That End With The Letter","Pro Sports Teams","Movies","Occupations","Personality Traits","Musical Groups","Articles Of Clothing","5-Letter Words","Birds","Villains And Monsters","-Ologies","Elements","Actors And Actresses","Geographical Names (By Name)","Games","Book Titles","Snack Brands","Countries Or States","Cocktails","Aquatic Animals","Nicknames","TV Shows","Fictional Characters","Geographical Features","Things Within Eyesight","Non-English Words","Pizza Toppings","Restaurant Chains","Candy","Famous Duos","Fictional Places","Historical Figures","Hobbies","Apps And Websites","Things With Buttons","Things That Need Batteries","Slang Words","Words Of Four Or More Syllables","Clothing Brands"];
 const DIE="ABCDEFGHIJKLMNOPRSTW".split(""),DUR=180000,N=12,C=578.05;
 const app=document.getElementById("app"),$=id=>document.getElementById(id);
-const THEME_BTN=`<button class="icon themeBtn" type="button" aria-label="Switch Theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`;
+const THEME_BTN=`<span class="duo"><button class="icon themeBtn" type="button" aria-label="Switch Theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button class="icon rulesBtn" type="button" title="House Rules" aria-label="House Rules" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9a4 4 0 1 1 5.7 3.6c-1.1.6-1.7 1.3-1.7 2.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="19.4" r="1.5" fill="currentColor"/></svg></button></span>`;
 let theme=ls.get("gnTheme")||"dark";
 function applyTheme(){document.documentElement.dataset.theme=theme;document.querySelector('meta[name=theme-color]').content=theme==="dark"?"#2a0d13":"#a8182c";document.querySelectorAll(".themeBtn").forEach(b=>{b.classList.toggle("dark",theme==="dark");const l=theme==="dark"?"Switch To Light Mode":"Switch To Dark Mode";b.setAttribute("aria-label",l);b.title=l})}
 applyTheme();
@@ -313,6 +335,8 @@ const fits=(v,cat,L)=>{const a=core(v,cat).toUpperCase().replace(/[^A-Z0-9]+$/,"
 const norm=v=>{let k=strip(v||"").toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"");if(k.length>3&&k.endsWith("s"))k=k.slice(0,-1);return k};
 /* by name, Superior matches Lake Superior, but Lake Victoria and Victoria Falls are different places */
 const sameAns=(a,b,cat)=>{if(!byName(cat))return norm(a)===norm(b);const x=geo(a),y=geo(b);return norm(x.n)===norm(y.n)&&(!x.kind||!y.kind||x.kind===y.kind)};
+/* the most one answer can score, host adjustments included */
+const MAX_PTS=3;
 /* alliteration: a point per word that starts with the letter, when two or more do.
    "ends with" categories: one bonus point for also starting with the letter, like Anna for A */
 const allit=(v,cat,L)=>{if(endsCat(cat)){const a=strip(v).toUpperCase();return a.length>1&&a.startsWith(L)&&fits(v,cat,L)?2:1}const n=strip(v).split(/[\s\-\/]+/).filter(w=>w.replace(/[^A-Za-z0-9]/g,"").toUpperCase().startsWith(L)).length;return n>1?n:1};
@@ -349,6 +373,20 @@ function chime(){
 document.addEventListener("pointerdown",()=>{if(!audio){try{audio=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}else if(audio.state==="suspended")audio.resume().catch(()=>{})},{passive:true});
 
 /* ================= TV / HOST ================= */
+/* House rules, shown in the "?" drawer on the TV and phones. When a rule changes or gets added, update this list too. */
+const RULES=[
+  ["Start With The Letter","A, An and The at the front of an answer don't count."],
+  ["Same Answer, No Points","If two or more people write the same thing, none of them score."],
+  ["Alliteration Bonus","One point for each word that starts with the letter. Salton Sea gets 2 on S."],
+  ["Three Points Max","No single answer can score more than 3."],
+  ["Names That End With The Letter","One bonus point if the name starts with it too. Anna gets 2 on A."],
+  ["Geographical Names","Go by the name, not the kind of place. Lake Superior works for S, not L."],
+  ["Settling Arguments","Put it to a vote. A tie keeps the point, and the host has the final say."]
+];
+const rulesEl=document.createElement("dialog");rulesEl.className="rules";rulesEl.setAttribute("aria-labelledby","rulesH");
+rulesEl.innerHTML=`<div class="rhead"><h2 id="rulesH">House Rules</h2><button class="icon" id="rulesX" type="button" title="Close" aria-label="Close House Rules"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div><ul>${RULES.map(([t,d])=>`<li><b>${esc(t)}</b>${esc(d)}</li>`).join("")}</ul>`;
+document.body.append(rulesEl);
+document.addEventListener("click",e=>{if(e.target.closest(".rulesBtn"))rulesEl.showModal();else if(e.target===rulesEl||e.target.closest("#rulesX"))rulesEl.close()});
 /* Round flow on the TV: idle → play (clock running) → collect (time's up, sheets arrive) → review (one category at a time) → summary (standings).
    Scores: bank = totals from finished rounds. This round's points come from the answer sheets plus any host calls, and only count for categories the host has revealed. */
 let net=null,H=null,players=new Map(),netStatus="claiming",lastRvKey="",lastStandKey="";
@@ -426,6 +464,7 @@ function startHost(fresh){
   }).then(n=>{net=n;if(!n){netStatus="failed";renderNet()}});
 }
 document.addEventListener("keydown",e=>{
+  if(rulesEl.open)return;
   if(!H||document.body.className!=="tv"||H.phase!=="review"||live()||e.target.closest("input"))return;
   if(H.vote){if(e.key==="Escape"&&!H.vote.done)setHost({vote:null});return}
   if(e.key==="ArrowRight"){e.preventDefault();goRv(H.rv+1)}
@@ -449,8 +488,8 @@ function judge(i){
     const why=!r.a||!r.k?"blank":!fits(r.a,cat,L)?"letter":same(r).length?"dup":"ok";
     const ov=why==="blank"?undefined:((H.ov[r.cid]||{})[i]);
     const good=ov===1?true:ov===-1?false:why==="ok";
-    const base=good?(H.allit?allit(r.a,cat,L):1):0,adj=((H.adj||{})[r.cid]||{})[i]||0,p=Math.max(0,base+adj);
-    return{...r,why,ov,good:p>0,base,adj,p,same:why==="dup"?same(r):[]};
+    const raw=good?(H.allit?allit(r.a,cat,L):1):0,base=Math.min(MAX_PTS,raw),adj=((H.adj||{})[r.cid]||{})[i]||0,p=Math.min(MAX_PTS,Math.max(0,base+adj));
+    return{...r,why,ov,good:p>0,raw,base,adj,p,same:why==="dup"?same(r):[]};
   });
 }
 const judgeAll=()=>H.cats.map((_,i)=>judge(i));
@@ -518,14 +557,14 @@ function cardLabel(r,L,ends){
   if(r.ov===-1)return"Ruled Out By Host";
   if(r.why==="letter")return(ends?"Doesn't End With ":"Doesn't Start With ")+L;
   if(r.why==="dup")return"Same As "+r.same.join(" & ");
-  return r.p>1?ends?`Starts With ${L} Too`:`Alliteration · ${r.p} Words`:"Unique Answer";
+  return r.p>1?ends?`Starts With ${L} Too`:r.raw>MAX_PTS?`Alliteration · ${MAX_PTS} Point Max`:`Alliteration · ${r.p} Words`:"Unique Answer";
 }
 function renderReview(el){
   const i=H.rv,cat=H.cats[i],L=H.letter,ends=endsCat(cat),rows=judge(i);
   const key=H.seed+"-"+H.round+"-"+i,anim=key!==lastRvKey;lastRvKey=key;
   const cards=rows.length?rows.map((r,k)=>{
     const blank=r.why==="blank",lab=cardLabel(r,L,ends),cls=blank?"blank":r.good?"good":"bad";
-    return`<div class="acard ${cls}${r.adj?" edited":""}${anim?" in":""}" style="--d:${Math.min(k,14)*90}ms"><button class="amain" type="button" data-cid="${esc(r.cid)}" ${blank?"disabled":""} aria-label="${esc(r.nm)}: ${esc(blank?"No Answer":r.a)}. ${esc(lab)}. ${r.p} ${r.p===1?"Point":"Points"}.${blank?"":" Select To Overrule."}"><span class="who">${esc(r.nm)}</span><span class="ans">${blank?"No Answer":esc(r.a)}</span><span class="why">${esc(lab)}</span></button><span class="pts"><button class="ab" type="button" data-adj="${esc(r.cid)}" data-d="-1" aria-label="Take A Point From ${esc(r.nm)}" ${r.p>0?"":"disabled"}>−</button><b>${r.p?"+"+r.p:"0"}</b><button class="ab" type="button" data-adj="${esc(r.cid)}" data-d="1" aria-label="Give ${esc(r.nm)} A Point">+</button></span><button class="vb" type="button" data-vote="${esc(r.cid)}" title="Put It To A Vote" aria-label="Put ${esc(r.nm)}'s Answer To A Vote" ${blank?"disabled":""}>${BALLOT}</button></div>`;
+    return`<div class="acard ${cls}${r.adj?" edited":""}${anim?" in":""}" style="--d:${Math.min(k,14)*90}ms"><button class="amain" type="button" data-cid="${esc(r.cid)}" ${blank?"disabled":""} aria-label="${esc(r.nm)}: ${esc(blank?"No Answer":r.a)}. ${esc(lab)}. ${r.p} ${r.p===1?"Point":"Points"}.${blank?"":" Select To Overrule."}"><span class="who">${esc(r.nm)}</span><span class="ans">${blank?"No Answer":esc(r.a)}</span><span class="why">${esc(lab)}</span></button><span class="pts"><button class="ab" type="button" data-adj="${esc(r.cid)}" data-d="-1" aria-label="Take A Point From ${esc(r.nm)}" ${r.p>0?"":"disabled"}>−</button><b>${r.p?"+"+r.p:"0"}</b><button class="ab" type="button" data-adj="${esc(r.cid)}" data-d="1" aria-label="Give ${esc(r.nm)} A Point" ${r.p<MAX_PTS?"":"disabled"}>+</button></span><button class="vb" type="button" data-vote="${esc(r.cid)}" title="Put It To A Vote" aria-label="Put ${esc(r.nm)}'s Answer To A Vote" ${blank?"disabled":""}>${BALLOT}</button></div>`;
   }).join(""):`<p class="note">No answer sheets came in this round.</p>`;
   el.innerHTML=`<div class="rvbar"><span class="num">${i+1}</span><div class="rvt"><h2>${esc(cat)}</h2><span>Category ${i+1} Of ${N} · ${ends?"Ends With":"Starts With"} ${esc(L)}</span></div>
       <div class="nav"><button class="btn sec" id="rvPrev" type="button" ${i?"":"disabled"}>Back</button><button class="btn" id="rvNext" type="button">${i===N-1?"See Standings":"Next Category"}</button></div></div>
@@ -538,7 +577,7 @@ function renderSummary(el){
   const rows=standings(),key=H.seed+"-"+H.round,anim=key!==lastStandKey;lastStandKey=key;
   const max=Math.max(1,...rows.map(r=>r.total)),lead=rows.filter(r=>r.rk===1);
   el.innerHTML=`<div class="shead"><h2>Round ${H.played||H.round} Standings</h2><p>${rows.length?(lead.length>1?"Tied At The Top":esc(lead[0].nm)+" Leads"):""}</p></div>
-    <ol class="stand">${rows.map((r,k)=>`<li class="${r.rk===1?"top":""}${anim?" in":""}" style="--d:${Math.min(k,12)*110}ms"><span class="rk">${ordinal(r.rk)}</span><div class="sw"><b>${esc(r.nm)}</b><span class="bar" aria-hidden="true"><i style="--w:${Math.round(r.total/max*100)}%"></i></span></div><span class="rd">+${r.round}</span><span class="tot">${r.total}</span></li>`).join("")||`<li><span></span><div class="sw"><b>No Scores Yet</b></div></li>`}</ol>
+    <ol class="stand${rows.length<=6?" lg":""}">${rows.map((r,k)=>`<li class="${r.rk===1?"top":""}${anim?" in":""}" style="--d:${Math.min(k,12)*110}ms"><span class="rk">${ordinal(r.rk)}</span><div class="sw"><b>${esc(r.nm)}</b><span class="bar" aria-hidden="true"><i style="--w:${Math.round(r.total/max*100)}%"></i></span></div><span class="rd">+${r.round}</span><span class="tot">${r.total}</span></li>`).join("")||`<li><span></span><div class="sw"><b>No Scores Yet</b></div></li>`}</ol>
     <div class="rvfoot"><button class="btn sec sm" id="rvBack" type="button">Back To Scoring</button><button class="btn sec sm" id="resetBtn" type="button">Reset Scores</button><button class="btn" id="sumRoll" type="button">Roll Next Letter</button></div>`;
 }
 function rerollCat(i){
@@ -574,7 +613,7 @@ function onSheet(e){
   if(t.dataset.rr!=null)return rerollCat(+t.dataset.rr);
   if(t.dataset.adj!=null){
     if(H.phase!=="review")return;
-    const cid=t.dataset.adj,d=+t.dataset.d,r=judge(H.rv).find(x=>x.cid===cid);if(!r||(d<0&&r.p<=0))return;
+    const cid=t.dataset.adj,d=+t.dataset.d,r=judge(H.rv).find(x=>x.cid===cid);if(!r||(d<0&&r.p<=0)||(d>0&&r.p>=MAX_PTS))return;
     const ad={...((H.adj||{})[cid]||{})},nv=(ad[H.rv]||0)+d;if(nv)ad[H.rv]=nv;else delete ad[H.rv];
     setHost({adj:{...H.adj,[cid]:ad}});
     const b=document.querySelector(`.ab[data-adj="${CSS.escape(cid)}"][data-d="${d}"]`);b&&!b.disabled&&b.focus();return;
@@ -640,6 +679,7 @@ function renderPlayers(){
   const ps=[...players.values()].sort((a,b)=>sc&&ph!=="play"?((sc[b.cid]||{}).total||0)-((sc[a.cid]||{}).total||0)||a.nm.localeCompare(b.nm):(b.on-a.on)||a.nm.localeCompare(b.nm));
   const n=ps.filter(p=>p.on).length;
   $("pHead").textContent=sc&&ph!=="play"?"Scoreboard":n?`${n} ${n===1?"Player":"Players"} In`:"Waiting For Players";
+  el.parentElement.classList.toggle("board",!!sc&&ph!=="play"&&ps.length>0);el.style.setProperty("--n",Math.max(1,ps.length));
   el.innerHTML=ps.length?ps.map(p=>{
     let right;
     if(ph==="play")right=`<span class="bar" aria-hidden="true"><i style="--w:${Math.round((p.n||0)/N*100)}%"></i></span><span class="ct">${p.n||0}/${N}</span>`;
@@ -685,8 +725,8 @@ function startPhone(code){
   history.replaceState(null,"","?join="+code);
   G=null;
   app.innerHTML=`<section class="ph">
-    <div class="ptop"><h1>Scattergories</h1><span class="code"><span>${esc(me.nm)}</span><b>${esc(code)}</b></span>${THEME_BTN}</div>
-    <span class="conn" id="conn"><i></i><span>Connecting…</span></span>
+    <div class="ptop"><h1>Scattergories</h1>${THEME_BTN}</div>
+    <div class="pinfo"><span class="conn" id="conn"><i></i><span>Connecting…</span></span><span class="code"><span>${esc(me.nm)}</span><b>${esc(code)}</b></span></div>
     <div class="prow">${crestHTML()}${timerHTML()}</div>
     <p class="pnote" id="pnote">Waiting For The TV…</p>
     <div class="pvote" id="pvote" hidden></div>
